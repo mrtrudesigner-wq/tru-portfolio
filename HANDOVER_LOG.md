@@ -774,3 +774,36 @@ Bằng chứng đọc từ DOM Framer và kết quả đối chiếu tài nguyê
   * HTTP 200 tải tệp hình ảnh web và trang HTML trên máy chủ cục bộ.
   * `git diff --check` sạch hoàn toàn.
 * **Trạng thái:** Đã đóng gói, commit và push lên nhánh `main` để Vercel tự động deploy.
+
+---
+
+## 30. CHUẨN HÓA CLEAN URLS TOÀN BỘ HỆ THỐNG VÀ CẤU HÌNH VERCEL ROUTING — 29/11/2026
+* **Bối cảnh & Vấn đề xử lý:**
+  * Người dùng chụp ảnh thanh địa chỉ trình duyệt hiển thị `mrtrudesigner.vercel.app/index.html` và đặt câu hỏi về góc nhìn của lập trình viên chuyên nghiệp đối với đường dẫn này.
+  * Việc để lộ tên file vật lý `/index.html` hay `.html` làm giảm cảm giác chuyên nghiệp (perceived craftsmanship) của một Product Designer cao cấp. Cần chuẩn hóa toàn diện Clean URLs:
+    - Trang chủ: `mrtrudesigner.vercel.app/` (loại bỏ hoàn toàn `/index.html`).
+    - Trang dự án: `/shortpeek`, `/yen`, `/iq-myth`, `/momo` (loại bỏ đuôi `.html`).
+* **Các công việc đã thực hiện:**
+  1. **Khởi tạo tệp cấu hình `vercel.json`:**
+     ```json
+     {
+       "cleanUrls": true,
+       "trailingSlash": false
+     }
+     ```
+     - Tự động chuyển hướng vĩnh viễn (308 Permanent Redirect) các truy cập có đuôi `/index.html` về root `/`.
+     - Tự động bỏ phần mở rộng `.html` ở mọi trang con (`/shortpeek.html` → `/shortpeek`).
+  2. **Chuẩn hóa toàn bộ liên kết nội bộ trong 6 tệp HTML:**
+     - `index.html`: Chuyển đổi toàn bộ `data-url`, nút liên kết chân trang và `drawerData` sang dạng Clean URL: `/shortpeek`, `/yen`, `/iq-myth`, `/momo`.
+     - `shortpeek.html`, `yen.html`, `iq-myth.html`, `momo.html`, `404.html`: Chuyển đổi các thẻ `<a href="index.html">` thành `href="/"`, `<a href="index.html#work">` thành `href="/#work"`, `<a href="index.html#contact">` thành `href="/#contact"`, và liên kết qua lại giữa các case study thành `/shortpeek`, `/yen`, `/iq-myth`, `/momo`.
+  3. **Nâng cấp Engine điều hướng chuyển trang (`assets/js/interactive-fx.js`):**
+     - Cập nhật hàm `getCurrentPageFile()` để nhận diện đường dẫn sạch: khi `pathname` là `/` thì map về `index.html`, khi là `/shortpeek` thì map về `shortpeek.html`.
+     - Cập nhật sự kiện chặn click toàn cục (`document.addEventListener('click')`): Hỗ trợ nhận diện các route không có đuôi mở rộng (`!url.pathname.includes('.')`) và tự động kích hoạt hiệu ứng rèm ToyFight chuyển trang mượt mà trước khi chuyển hướng.
+     - Đồng bộ menu điều hướng toàn cục (`openMenuOverlay`): Các liên kết mục trang chủ và 4 thẻ case study đều dùng Clean URLs.
+* **Kiểm thử trực quan qua Browser subagent:**
+  - Browser subagent đã kiểm chứng toàn bộ luồng điều hướng:
+    - `http://localhost:3459/` hiển thị sạch sẽ, `pathname: "/"`.
+    - Click `01. SHORTPEEK ↗`: rèm ToyFight chuyển động mượt mà với huy hiệu `01. SHORTPEEK`, chuyển sang `http://localhost:3459/shortpeek` (không có `.html`).
+    - Click `DỰ ÁN TIẾP THEO: YÊN`: rèm ToyFight chuyển tiếp sang `http://localhost:3459/yen` (không có `.html`).
+    - Click logo `TRỨ`: rèm ToyFight kéo về trang chủ `http://localhost:3459/`.
+* **Trạng thái:** Đã hoàn tất kiểm thử, sẵn sàng đóng gói và đẩy lên nhánh `main` để Vercel triển khai tự động.

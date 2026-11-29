@@ -219,7 +219,7 @@
   <!-- HEADER -->
   <header class="sticky top-0 z-40 site-header hairline-b">
     <div class="max-w-[1400px] mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between gap-2">
-      <a href="index.html" class="flex items-center gap-2 group shrink-0">
+      <a href="/" class="flex items-center gap-2 group shrink-0">
         <span class="font-extrabold text-xl sm:text-2xl uppercase font-sans">TRỨ</span>
         <span class="font-mono text-xs text-[var(--text-muted)] border border-[var(--border-color)] px-2 py-0.5 rounded hidden sm:inline-block">
           PRODUCT DESIGNER
@@ -250,7 +250,7 @@
           <span id="mobile-theme-text" class="font-bold">LGT</span>
         </button>
 
-        <a href="index.html#contact" class="hidden sm:flex font-mono text-xs uppercase px-4 py-2 rounded hairline-all bg-[var(--text-primary)] text-[var(--bg-primary)] font-semibold" data-i18n="btn-contact">
+        <a href="/#contact" class="hidden sm:flex font-mono text-xs uppercase px-4 py-2 rounded hairline-all bg-[var(--text-primary)] text-[var(--bg-primary)] font-semibold" data-i18n="btn-contact">
           Liên hệ
         </a>
 
@@ -298,7 +298,7 @@
       <!-- ACTION BUTTONS -->
       <div class="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
         <!-- Return Home -->
-        <a href="index.html" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold font-mono text-xs uppercase tracking-mono hover:scale-105 transition-all shadow-lg group">
+        <a href="/" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold font-mono text-xs uppercase tracking-mono hover:scale-105 transition-all shadow-lg group">
           <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
           <span data-i18n="btn-home">Về trang chủ</span>
         </a>
@@ -310,7 +310,7 @@
         </button>
 
         <!-- Previous Page -->
-        <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='index.html'" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full hairline-all bg-[var(--bg-secondary)] text-[var(--text-primary)] font-mono text-xs uppercase tracking-mono hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-all">
+        <button onclick="window.history.length > 1 ? window.history.back() : window.location.href='/'" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full hairline-all bg-[var(--bg-secondary)] text-[var(--text-primary)] font-mono text-xs uppercase tracking-mono hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-all">
           <i data-lucide="corner-up-left" class="w-4 h-4"></i>
           <span data-i18n="btn-back">Trang trước</span>
         </button>
@@ -330,7 +330,7 @@
           <span class="w-2 h-2 rounded-full status-dot shrink-0"></span>
           <span data-i18n="works-tag">[ CÁC CASE STUDY CHỌN LỌC // SELECTED WORK ]</span>
         </div>
-        <a href="index.html#work" class="font-mono text-xs uppercase tracking-mono hover:text-[var(--accent-highlight)] transition-colors bracket-hover" data-i18n="btn-view-all">
+        <a href="/#work" class="font-mono text-xs uppercase tracking-mono hover:text-[var(--accent-highlight)] transition-colors bracket-hover" data-i18n="btn-view-all">
           Xem tất cả dự án
         </a>
       </div>
@@ -338,7 +338,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         <!-- Work 01: Shortpeek -->
-        <a href="shortpeek.html" data-cursor-vi="[ ĐỌC CASE STUDY → ]" data-cursor-en="[ READ CASE STUDY → ]" class="p-6 sm:p-8 rounded-2xl hairline-all surface-card hover:-translate-y-1 transition-all group flex flex-col justify-between space-y-6 shadow-sm">
+        <a href="/shortpeek" data-cursor-vi="[ ĐỌC CASE STUDY → ]" data-cursor-en="[ READ CASE STUDY → ]" class="p-6 sm:p-8 rounded-2xl hairline-all surface-card hover:-translate-y-1 transition-all group flex flex-col justify-between space-y-6 shadow-sm">
           <div class="space-y-3">
             <div class="flex items-center justify-between font-mono text-[10px] text-orange-600 dark:text-[#F97039] font-bold uppercase tracking-mono">
               <span data-i18n="w1-tag">[ 01 // CROSS-PLATFORM ] · APP &amp; WEB</span>
@@ -355,7 +355,7 @@
         </a>
 
         <!-- Work 02: Yên — Chăm Sóc Bố Mẹ Từ Xa -->
-        <a href="yen.html" data-cursor-vi="[ ĐỌC CASE STUDY → ]" data-cursor-en="[ READ CASE STUDY → ]" class="p-6 sm:p-8 rounded-2xl hairline-all surface-card hover:-translate-y-1 transition-all group flex flex-col justify-between space-y-6 shadow-sm">
+        <a href="/yen" data-cursor-vi="[ ĐỌC CASE STUDY → ]" data-cursor-en="[ READ CASE STUDY → ]" class="p-6 sm:p-8 rounded-2xl hairline-all surface-card hover:-translate-y-1 transition-all group flex flex-col justify-between space-y-6 shadow-sm">
           <div class="space-y-3">
             <div class="flex items-center justify-between font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-mono">
               <span data-i18n="w2-tag">[ 02 // AGING-TECH ] · DUAL APP</span>
@@ -375,7 +375,7 @@
         </a>
 
         <!-- Work 03: IQ Myth -->
-        <a href="iq-myth.html" data-cursor-vi="[ ĐỌC CASE STUDY → ]" data-cursor-en="[ READ CASE STUDY → ]" class="p-6 sm:p-8 rounded-2xl hairline-all surface-card hover:-translate-y-1 transition-all group flex flex-col justify-between space-y-6 shadow-sm">
+        <a href="/iq-myth" data-cursor-vi="[ ĐỌC CASE STUDY → ]" data-cursor-en="[ READ CASE STUDY → ]" class="p-6 sm:p-8 rounded-2xl hairline-all surface-card hover:-translate-y-1 transition-all group flex flex-col justify-between space-y-6 shadow-sm">
           <div class="space-y-3">
             <div class="flex items-center justify-between font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-mono">
               <span data-i18n="w3-tag">[ 03 // EDTECH ] · BEHAVIORAL UI</span>
@@ -395,7 +395,7 @@
         </a>
 
         <!-- Work 04: MoMo -->
-        <a href="momo.html" data-cursor-vi="[ ĐỌC CASE STUDY → ]" data-cursor-en="[ READ CASE STUDY → ]" class="p-6 sm:p-8 rounded-2xl hairline-all surface-card hover:-translate-y-1 transition-all group flex flex-col justify-between space-y-6 shadow-sm">
+        <a href="/momo" data-cursor-vi="[ ĐỌC CASE STUDY → ]" data-cursor-en="[ READ CASE STUDY → ]" class="p-6 sm:p-8 rounded-2xl hairline-all surface-card hover:-translate-y-1 transition-all group flex flex-col justify-between space-y-6 shadow-sm">
           <div class="space-y-3">
             <div class="flex items-center justify-between font-mono text-[10px] text-pink-600 font-bold uppercase tracking-mono">
               <span data-i18n="w4-tag">[ 04 // FINTECH ] · USER RESEARCH</span>
@@ -431,7 +431,7 @@
     <div class="flex items-center gap-4">
       <a href="mailto:mr.tru.designer@gmail.com" class="hover:text-[var(--text-primary)] transition-colors">mr.tru.designer@gmail.com</a>
       <span>·</span>
-      <a href="index.html" class="hover:text-[var(--text-primary)] transition-colors" data-i18n="foot-home">Về trang chủ</a>
+      <a href="/" class="hover:text-[var(--text-primary)] transition-colors" data-i18n="foot-home">Về trang chủ</a>
     </div>
   </footer>
 
@@ -440,16 +440,16 @@
     // 1. Escape shortcut to Home
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        window.location.href = 'index.html';
+        window.location.href = '/';
       }
     });
 
     // 2. Case Study Roulette (Surprise Me)
     const projects = [
-      { name: 'Shortpeek · Mobile App & Desktop Web', url: 'shortpeek.html' },
-      { name: 'Yên — Chăm Sóc Bố Mẹ Từ Xa', url: 'yen.html' },
-      { name: 'IQ Myth — Trải Nghiệm Bài Test', url: 'iq-myth.html' },
-      { name: 'MoMo Transfer Redesign', url: 'momo.html' }
+      { name: 'Shortpeek · Mobile App & Desktop Web', url: '/shortpeek' },
+      { name: 'Yên — Chăm Sóc Bố Mẹ Từ Xa', url: '/yen' },
+      { name: 'IQ Myth — Trải Nghiệm Bài Test', url: '/iq-myth' },
+      { name: 'MoMo Transfer Redesign', url: '/momo' }
     ];
 
     function spinRoulette() {

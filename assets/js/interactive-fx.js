@@ -664,7 +664,7 @@
         ['footer button[onclick*="scrollTo"]', '[ LÊN ĐẦU TRANG ↑ ]', '[ BACK TO TOP ↑ ]'],
         ['.page-next-link', '[ MỞ TRANG TIẾP THEO → ]', '[ NEXT PAGE → ]'],
         ['.page-prev-link', '[ QUAY LẠI ← ]', '[ PREVIOUS ← ]'],
-        ['main section:last-of-type a[href$=".html"]:not([href="index.html"]):not(.page-prev-link)', '[ ĐỌC TIẾP → ]', '[ CONTINUE → ]']
+        ['main section:last-of-type a:not([href="/"]):not([href="index.html"]):not(.page-prev-link)', '[ ĐỌC TIẾP → ]', '[ CONTINUE → ]']
       ];
 
       mappings.forEach(([sel, viLbl, enLbl]) => {
@@ -799,7 +799,7 @@
   function getCurrentPageFile() {
     const cleaned = window.location.pathname.replace(/\/+$/, '');
     let file = (cleaned.split('/').pop() || '').trim();
-    if (!file) file = 'index.html';
+    if (!file || file === 'index') file = 'index.html';
     if (!file.endsWith('.html')) file = file + '.html';
     return file;
   }
@@ -909,18 +909,18 @@
         'fixed inset-0 z-50 bg-[var(--bg-primary)] hidden flex-col justify-between overflow-y-auto overscroll-contain transition-colors';
 
       const pages = [
-        { num: '00/', key: 'home', href: 'index.html' },
-        { num: '01/', key: 'work', href: 'index.html#work' },
-        { num: '02/', key: 'craft', href: 'index.html#craft' },
-        { num: '03/', key: 'experience', href: 'index.html#experience' },
-        { num: '04/', key: 'story', href: 'index.html#story' },
-        { num: '05/', key: 'contact', href: 'index.html#contact' }
+        { num: '00/', key: 'home', href: '/' },
+        { num: '01/', key: 'work', href: '/#work' },
+        { num: '02/', key: 'craft', href: '/#craft' },
+        { num: '03/', key: 'experience', href: '/#experience' },
+        { num: '04/', key: 'story', href: '/#story' },
+        { num: '05/', key: 'contact', href: '/#contact' }
       ];
 
       overlay.innerHTML = `
         <div class="hairline-b px-4 sm:px-6 md:px-12 lg:px-16 py-4 sm:py-6 flex items-center justify-between flex-shrink-0 bg-[var(--bg-primary)] sticky top-0 z-20">
           <div class="flex items-center gap-4">
-            <a href="index.html" class="font-extrabold text-2xl md:text-3xl tracking-tighter uppercase font-sans">TRỨ</a>
+            <a href="/" class="font-extrabold text-2xl md:text-3xl tracking-tighter uppercase font-sans">TRỨ</a>
             <span data-menu-i18n="navOverview" class="font-mono text-xs text-[var(--text-muted)] tracking-mono uppercase hidden sm:inline-block border border-[var(--border-color)] px-2.5 py-1 rounded">ĐIỀU HƯỚNG</span>
           </div>
           <div class="flex items-center gap-2 sm:gap-4">
@@ -966,28 +966,28 @@
                 <span class="font-mono">04 CASES</span>
               </div>
               <div class="space-y-2.5 font-mono text-xs uppercase">
-                <a href="shortpeek.html" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
+                <a href="/shortpeek" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
                   <div>
                     <span class="font-bold text-sm block font-sans">01. SHORTPEEK</span>
                     <span class="text-[11px] text-[var(--text-muted)] normal-case">Mobile App · UX Audit & UI Redesign</span>
                   </div>
                   <span>↗</span>
                 </a>
-                <a href="yen.html" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
+                <a href="/yen" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
                   <div>
                     <span class="font-bold text-sm block font-sans">02. YÊN</span>
                     <span class="text-[11px] text-[var(--text-muted)] normal-case">Aging-Tech · Healthcare Dual App</span>
                   </div>
                   <span>↗</span>
                 </a>
-                <a href="iq-myth.html" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
+                <a href="/iq-myth" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
                   <div>
                     <span class="font-bold text-sm block font-sans">03. IQ MYTH</span>
                     <span class="text-[11px] text-[var(--text-muted)] normal-case">EdTech Web App · Conversion Design</span>
                   </div>
                   <span>↗</span>
                 </a>
-                <a href="momo.html" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
+                <a href="/momo" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
                   <div>
                     <span class="font-bold text-sm block font-sans">04. MOMO TRANSFER</span>
                     <span class="text-[11px] text-[var(--text-muted)] normal-case">Fintech Concept · User Research & UI Redesign</span>
@@ -1141,10 +1141,15 @@
         return;
       }
       if (url.origin !== window.location.origin) return;
-      if (!url.pathname.endsWith('.html') && url.pathname !== '/') return;
 
-      const rawSeg = url.pathname.replace(/\/+$/, '').split('/').pop() || 'index.html';
+      // Determine if destination is an internal HTML/page route
+      const cleanPath = url.pathname.replace(/\/+$/, '') || '/';
+      const isHtmlPage = url.pathname.endsWith('.html') || url.pathname === '/' || !url.pathname.includes('.');
+      if (!isHtmlPage) return;
+
+      const rawSeg = cleanPath === '/' ? 'index' : cleanPath.split('/').pop();
       const destFile = rawSeg.endsWith('.html') ? rawSeg : rawSeg + '.html';
+
       // If clicking link to the exact same current page, close menu and scroll if hash exists
       if (destFile === curFile) {
         e.preventDefault();
