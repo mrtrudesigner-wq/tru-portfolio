@@ -25,7 +25,7 @@
       if (favicon && isDark) {
         favicon.href = 'favicon-dark.png';
       }
-      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches && window.innerWidth >= 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('has-fire-cursor');
       }
     })();
@@ -34,7 +34,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&amp;family=JetBrains+Mono:ital,wght@0,300..700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -61,7 +61,7 @@
 
   <style>
     /* Suppress native OS cursor when Black Fire Trail is active on pointer:fine */
-    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @media (pointer: fine) and (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
       html.has-fire-cursor,
       html.has-fire-cursor *,
       html.has-fire-cursor *::before,
@@ -356,6 +356,7 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100002] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[var(--text-primary)] focus:text-[var(--bg-primary)] focus:font-mono focus:text-xs focus:font-bold focus:uppercase shadow-lg">Bỏ qua đến nội dung chính</a>
 
   <!-- TOYFIGHT-INSPIRED 5-COLUMN STAGGERED INTRO & TRANSITION CURTAIN -->
   <div id="tru-curtain-overlay" class="tru-curtain-overlay" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;display:flex;width:100vw;height:100vh;pointer-events:none;overflow:hidden;">
@@ -453,7 +454,7 @@
     </div>
   </header>
 
-  <main class="max-w-[1400px] mx-auto px-4 md:px-8 pt-6 pb-16 md:pt-12 md:pb-24 space-y-12 md:space-y-20">
+  <main id="main-content" class="max-w-[1400px] mx-auto px-4 md:px-8 pt-6 pb-16 md:pt-12 md:pb-24 space-y-12 md:space-y-20">
 
     <section class="shortpeek-intro" aria-labelledby="shortpeek-title">
       <div class="grid lg:grid-cols-12 gap-4 lg:gap-14 items-end">
@@ -525,7 +526,7 @@
         <!-- Desktop Unlock Overlay -->
         <figure class="space-y-4">
           <div class="rounded-2xl overflow-hidden hairline-all shadow-2xl bg-[#0D0E11] aspect-[16/9]">
-            <img src="assets/shortpeek/web-unlock.webp" alt="Modal mở khóa tập và nạp xu tối ưu cho màn hình Desktop Web" loading="lazy" decoding="async" class="w-full h-full object-cover">
+            <img src="assets/shortpeek/web-unlock.webp" width="1920" height="1080" alt="Modal mở khóa tập và nạp xu tối ưu cho màn hình Desktop Web" loading="lazy" decoding="async" class="w-full h-full object-cover">
           </div>
           <div class="space-y-1.5">
             <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="web-unlock-title">Hộp thoại mở tập</h3>
@@ -538,7 +539,7 @@
         <!-- Desktop Watch Player -->
         <figure class="space-y-4">
           <div class="rounded-2xl overflow-hidden hairline-all shadow-2xl bg-[#0D0E11] aspect-[16/9]">
-            <img src="assets/shortpeek/web-watch.webp" alt="Trình phát xem phim Desktop Web với Side Drawer chọn tập trực tiếp" loading="lazy" decoding="async" class="w-full h-full object-cover">
+            <img src="assets/shortpeek/web-watch.webp" width="1920" height="1080" alt="Trình phát xem phim Desktop Web với Side Drawer chọn tập trực tiếp" loading="lazy" decoding="async" class="w-full h-full object-cover">
           </div>
           <div class="space-y-1.5">
             <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="web-watch-title">Chọn tập bên cạnh video</h3>
@@ -552,7 +553,7 @@
       <!-- Web Showcase 1: Full-width Home & Billboard Stage -->
       <figure class="space-y-4 gsap-card">
         <div class="rounded-2xl overflow-hidden hairline-all shadow-2xl bg-[#0D0E11]">
-          <img src="assets/shortpeek/web-home.webp" alt="Trang chủ Shortpeek phiên bản Desktop Web (1920px) với Featured Cinematic Billboard và Ranked Rail Top 10" loading="lazy" decoding="async" class="w-full h-auto block object-cover">
+          <img src="assets/shortpeek/web-home.webp" width="1358" height="1920" alt="Trang chủ Shortpeek phiên bản Desktop Web (1920px) với Featured Cinematic Billboard và Ranked Rail Top 10" loading="lazy" decoding="async" class="w-full h-auto block object-cover">
         </div>
         <figcaption class="font-mono text-xs uppercase text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-3">
           <span data-i18n="web-cap-home1">Trang chủ web · Phim nổi bật và Top 10</span>
@@ -667,21 +668,21 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div class="lg:col-span-5 space-y-3">
-            <img src="assets/shortpeek/old-home-audit.webp" alt="Bản gốc Shortpeek màn hình Home dày banner và lưới thẻ" loading="lazy" decoding="async" class="w-full h-auto max-h-[340px] object-contain mx-auto rounded-lg">
+            <img src="assets/shortpeek/old-home-audit.webp" width="960" height="960" alt="Bản gốc Shortpeek màn hình Home dày banner và lưới thẻ" loading="lazy" decoding="async" class="w-full h-auto max-h-[340px] object-contain mx-auto rounded-lg">
             <span class="font-mono text-[10px] uppercase text-neutral-300 text-center block" data-i18n="old-cap1">Home · Banner và thẻ giảm giá</span>
           </div>
 
           <div class="lg:col-span-7 grid grid-cols-3 gap-4 items-end">
             <div class="space-y-3">
-              <img src="assets/shortpeek/old-foryou-audit.webp" alt="Bản gốc Shortpeek tab For you với nút cam lớn" loading="lazy" decoding="async" class="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain object-top mx-auto rounded-lg">
+              <img src="assets/shortpeek/old-foryou-audit.webp" width="540" height="1174" alt="Bản gốc Shortpeek tab For you với nút cam lớn" loading="lazy" decoding="async" class="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain object-top mx-auto rounded-lg">
               <span class="font-mono text-[9px] sm:text-[10px] uppercase text-neutral-300 text-center block" data-i18n="old-cap2">For You</span>
             </div>
             <div class="space-y-3">
-              <img src="assets/shortpeek/old-locked-audit.webp" alt="Bản gốc Shortpeek sheet mở khóa dồn nhiều gói" loading="lazy" decoding="async" class="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain object-top mx-auto rounded-lg">
+              <img src="assets/shortpeek/old-locked-audit.webp" width="540" height="1174" alt="Bản gốc Shortpeek sheet mở khóa dồn nhiều gói" loading="lazy" decoding="async" class="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain object-top mx-auto rounded-lg">
               <span class="font-mono text-[9px] sm:text-[10px] uppercase text-neutral-300 text-center block" data-i18n="old-cap3">Mở khóa tập</span>
             </div>
             <div class="space-y-3">
-              <img src="assets/shortpeek/old-topup-audit.webp" alt="Bản gốc Shortpeek trang Top up Coins chia hai dòng" loading="lazy" decoding="async" class="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain object-top mx-auto rounded-lg">
+              <img src="assets/shortpeek/old-topup-audit.webp" width="540" height="1729" alt="Bản gốc Shortpeek trang Top up Coins chia hai dòng" loading="lazy" decoding="async" class="w-full h-auto max-h-[300px] sm:max-h-[340px] object-contain object-top mx-auto rounded-lg">
               <span class="font-mono text-[9px] sm:text-[10px] uppercase text-neutral-300 text-center block" data-i18n="old-cap4">Nạp xu</span>
             </div>
           </div>
@@ -757,7 +758,7 @@
           </div>
 
           <div class="lg:col-span-7 rounded-2xl cinema-stage p-6 sm:p-10 flex flex-col justify-center gap-4 shadow-2xl">
-            <img src="assets/shortpeek/ui-home-new.webp" alt="Màn hình Home bản redesign của Shortpeek" loading="lazy" decoding="async" class="w-full h-auto rounded-xl shadow-2xl">
+            <img src="assets/shortpeek/ui-home-new.webp" width="960" height="960" alt="Màn hình Home bản redesign của Shortpeek" loading="lazy" decoding="async" class="w-full h-auto rounded-xl shadow-2xl">
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase text-neutral-400">
               <span data-i18n="d1-stage-cap1">Trái: Đầu trang Home mới</span>
               <span class="text-orange-400" data-i18n="d1-stage-cap2">Phải: Top 10, thẻ Premium &amp; Continue Watching</span>
@@ -800,11 +801,11 @@
             <div class="grid grid-cols-2 gap-6 w-full max-w-2xl items-start">
               <div class="space-y-3 text-center opacity-75">
                 <span class="inline-block font-mono text-[10px] uppercase text-neutral-400" data-i18n="clip-old-badge">Bản gốc · For you</span>
-                <img src="assets/shortpeek/old-foryou-audit.webp" alt="Bản gốc tab For you che nhiều vùng video" loading="lazy" decoding="async" class="w-full max-w-[260px] mx-auto h-auto rounded-xl">
+                <img src="assets/shortpeek/old-foryou-audit.webp" width="540" height="1174" alt="Bản gốc tab For you che nhiều vùng video" loading="lazy" decoding="async" class="w-full max-w-[260px] mx-auto h-auto rounded-xl">
               </div>
               <div class="space-y-3 text-center">
                 <span class="inline-block font-mono text-[10px] uppercase text-orange-400 font-bold" data-i18n="clip-new-badge">Bản mới · Clip</span>
-                <img src="assets/shortpeek/ui-clip-new.webp" alt="Màn hình Clip Feed bản redesign" loading="lazy" decoding="async" class="w-full max-w-[260px] mx-auto h-auto rounded-xl drop-shadow-2xl">
+                <img src="assets/shortpeek/ui-clip-new.webp" width="540" height="1174" alt="Màn hình Clip Feed bản redesign" loading="lazy" decoding="async" class="w-full max-w-[260px] mx-auto h-auto rounded-xl drop-shadow-2xl">
               </div>
             </div>
           </div>
@@ -859,22 +860,22 @@
 
             <div data-sub-panel="unlock" class="grid grid-cols-2 gap-6 items-start">
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-unlock-enough.webp" alt="Luồng mở khóa khi đủ xu" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-unlock-enough.webp" width="540" height="1174" alt="Luồng mở khóa khi đủ xu" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-emerald-400 block" data-i18n="sub-unlock-cap1">Đủ xu · Xác nhận mở tập</span>
               </div>
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-unlock-need.webp" alt="Luồng mở khóa khi thiếu xu với 2 tab Coins và Premium" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-unlock-need.webp" width="540" height="1907" alt="Luồng mở khóa khi thiếu xu với 2 tab Coins và Premium" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-orange-400 block" data-i18n="sub-unlock-cap2">Thiếu xu · Chọn nạp hoặc Premium</span>
               </div>
             </div>
 
             <div data-sub-panel="wallet" class="hidden grid grid-cols-2 gap-6 items-start">
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-wallet-new.webp" alt="Màn hình Coin Wallet mới" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-wallet-new.webp" width="540" height="1730" alt="Màn hình Coin Wallet mới" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-amber-400 block" data-i18n="sub-wallet-cap1">Coin Wallet: tổng xu thực nhận</span>
               </div>
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-premium-new.webp" alt="Màn hình Shortpeek Premium mới" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-premium-new.webp" width="540" height="1811" alt="Màn hình Shortpeek Premium mới" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-neutral-300 block" data-i18n="sub-wallet-cap2">Premium · Thanh toán và chính sách</span>
               </div>
             </div>
@@ -915,15 +916,15 @@
           <div class="lg:col-span-7 rounded-2xl cinema-stage p-6 sm:p-10 flex flex-col justify-center gap-4 shadow-2xl">
             <div class="grid grid-cols-3 gap-4 items-start">
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-mylist-saved.webp" alt="Màn hình My List tab Saved với Continue Watching và phim đã lưu" loading="lazy" decoding="async" class="w-full h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-mylist-saved.webp" width="540" height="1174" alt="Màn hình My List tab Saved với Continue Watching và phim đã lưu" loading="lazy" decoding="async" class="w-full h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-neutral-300 block">01 · Saved</span>
               </div>
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-mylist-history.webp" alt="Màn hình My List tab History hiển thị lịch sử xem và thanh Undo hoàn tác sau khi xóa" loading="lazy" decoding="async" class="w-full h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-mylist-history.webp" width="540" height="1174" alt="Màn hình My List tab History hiển thị lịch sử xem và thanh Undo hoàn tác sau khi xóa" loading="lazy" decoding="async" class="w-full h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-orange-400 block">02 · History + Undo</span>
               </div>
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-mylist-downloads.webp" alt="Màn hình My List tab Downloads quản lý tập đã tải" loading="lazy" decoding="async" class="w-full h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-mylist-downloads.webp" width="540" height="1174" alt="Màn hình My List tab Downloads quản lý tập đã tải" loading="lazy" decoding="async" class="w-full h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-neutral-300 block">03 · Downloads</span>
               </div>
             </div>
@@ -964,11 +965,11 @@
           <div class="lg:col-span-7 rounded-2xl cinema-stage p-6 sm:p-10 flex items-center justify-center shadow-2xl">
             <div class="grid grid-cols-2 gap-6 w-full max-w-2xl items-start">
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-profile-new.webp" alt="Màn hình Profile Premium member" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-profile-new.webp" width="540" height="1322" alt="Màn hình Profile Premium member" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-neutral-300 block">Profile (Premium Member)</span>
               </div>
               <div class="space-y-2.5 text-center">
-                <img src="assets/shortpeek/ui-rewards-new.webp" alt="Màn hình Earn Coins mới" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
+                <img src="assets/shortpeek/ui-rewards-new.webp" width="540" height="1784" alt="Màn hình Earn Coins mới" loading="lazy" decoding="async" class="w-full max-w-[270px] mx-auto h-auto block drop-shadow-xl">
                 <span class="font-mono text-[10px] uppercase text-orange-400 block">Earn Coins · Claimed / Claim / Go</span>
               </div>
             </div>
@@ -1133,14 +1134,14 @@
         </div>
 
         <div class="lg:col-span-7 rounded-2xl overflow-hidden bg-black shadow-2xl">
-          <img src="assets/shortpeek/app-icon-mockup.webp" alt="Shortpeek App Icon trên màn hình iPhone" loading="lazy" decoding="async" class="w-full h-auto block">
+          <img src="assets/shortpeek/app-icon-mockup.webp" width="1500" height="844" alt="Shortpeek App Icon trên màn hình iPhone" loading="lazy" decoding="async" class="w-full h-auto block">
         </div>
       </div>
 
       <!-- Beat D: 4-Screen Overview with Caption Outside -->
       <figure class="space-y-4 gsap-card">
         <div class="rounded-2xl overflow-hidden bg-[#0D0E11] shadow-2xl">
-          <img src="assets/shortpeek/shortpeek-hero.webp" alt="Toàn cảnh 4 màn hình cốt lõi Shortpeek bản redesign: Home, Clip, Unlock và Premium" loading="lazy" decoding="async" class="w-full h-auto block object-cover">
+          <img src="assets/shortpeek/shortpeek-hero.webp" width="1600" height="960" alt="Toàn cảnh 4 màn hình cốt lõi Shortpeek bản redesign: Home, Clip, Unlock và Premium" loading="lazy" decoding="async" class="w-full h-auto block object-cover">
         </div>
         <figcaption class="font-mono text-xs uppercase text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-2">
           <span data-i18n="bento-hero-cap1">Home · Clip · Mở khóa · Premium</span>
@@ -1196,7 +1197,7 @@
         <!-- Right Single Dark Showcase (No nested boxes) -->
         <div class="lg:col-span-8 rounded-2xl cinema-stage p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-3 gap-6 items-start gsap-card shadow-2xl">
           <div class="space-y-4">
-            <img src="assets/shortpeek/edge-signin-ios.webp" alt="Màn hình đăng nhập iOS với tùy chọn Not now" loading="lazy" decoding="async" class="max-w-[220px] w-full mx-auto h-auto block">
+            <img src="assets/shortpeek/edge-signin-ios.webp" width="540" height="1174" alt="Màn hình đăng nhập iOS với tùy chọn Not now" loading="lazy" decoding="async" class="max-w-[220px] w-full mx-auto h-auto block">
             <div class="space-y-1">
               <h3 class="font-bold text-sm uppercase text-white" data-i18n="edge1-title">Đăng nhập hoặc xem trước</h3>
               <p class="text-xs text-neutral-400 leading-relaxed" data-i18n="edge1-desc">Lần đầu đăng nhập được 20 xu. Người muốn xem trước có thể chọn Not now.</p>
@@ -1204,7 +1205,7 @@
           </div>
 
           <div class="space-y-4">
-            <img src="assets/shortpeek/edge-offline.webp" alt="Màn hình báo ngoại tuyến dẫn tới View Downloads" loading="lazy" decoding="async" class="max-w-[220px] w-full mx-auto h-auto block">
+            <img src="assets/shortpeek/edge-offline.webp" width="540" height="1174" alt="Màn hình báo ngoại tuyến dẫn tới View Downloads" loading="lazy" decoding="async" class="max-w-[220px] w-full mx-auto h-auto block">
             <div class="space-y-1">
               <h3 class="font-bold text-sm uppercase text-white" data-i18n="edge2-title">Mở thẳng tập đã tải</h3>
               <p class="text-xs text-neutral-400 leading-relaxed" data-i18n="edge2-desc">Khi mất mạng, View Downloads dẫn tới tập đã tải.</p>
@@ -1212,7 +1213,7 @@
           </div>
 
           <div class="space-y-4">
-            <img src="assets/shortpeek/edge-drm.webp" alt="Cảnh báo bảo vệ nội dung khi phát hiện quay màn hình" loading="lazy" decoding="async" class="max-w-[220px] w-full mx-auto h-auto block">
+            <img src="assets/shortpeek/edge-drm.webp" width="540" height="1174" alt="Cảnh báo bảo vệ nội dung khi phát hiện quay màn hình" loading="lazy" decoding="async" class="max-w-[220px] w-full mx-auto h-auto block">
             <div class="space-y-1">
               <h3 class="font-bold text-sm uppercase text-white" data-i18n="edge3-title">Lỗi phát và bảo vệ nội dung</h3>
               <p class="text-xs text-neutral-400 leading-relaxed" data-i18n="edge3-desc">Màn hình cho lỗi phát, tải video và cảnh báo quay màn hình.</p>

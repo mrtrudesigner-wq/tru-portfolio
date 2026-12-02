@@ -16,14 +16,49 @@
   const prefersReducedMotion = () =>
     Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  const hasFinePointer = () =>
-    Boolean(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+  const canUseDesktopCursor = () =>
+    Boolean(
+      window.matchMedia &&
+        window.matchMedia('(pointer: fine) and (hover: hover)').matches &&
+        window.innerWidth >= 1024
+    );
+
+  function injectA11yFocusStyles() {
+    if (document.getElementById('tru-a11y-focus-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'tru-a11y-focus-styles';
+    style.textContent = `
+      :where(a, button, summary, [tabindex], input, select, textarea):focus-visible {
+        outline: 2px solid var(--accent-display, #CF254A);
+        outline-offset: 2px;
+      }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function disableCustomCursor() {
+    if (document.documentElement) {
+      document.documentElement.classList.remove('has-custom-cursor', 'has-fire-cursor');
+    }
+    if (document.body) {
+      document.body.classList.remove('has-custom-cursor', 'has-fire-cursor');
+    }
+    const trail = document.getElementById('tru-trail-cursor-container');
+    if (trail) trail.style.opacity = '0';
+    const pill = document.getElementById('tru-cursor-pill');
+    if (pill) pill.style.opacity = '0';
+  }
+
+  window.addEventListener('touchstart', disableCustomCursor, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!canUseDesktopCursor()) disableCustomCursor();
+  }, { passive: true });
 
   const getLang = () => (localStorage.getItem('tru_lang') === 'en' ? 'en' : 'vi');
   const getTheme = () => document.documentElement.getAttribute('data-theme') || 'light';
 
-  // Proactively hide native OS cursor on fine-pointer devices when custom cursor is enabled
-  if (hasFinePointer() && !prefersReducedMotion()) {
+  // Proactively hide native OS cursor on desktop hover+fine-pointer devices when custom cursor is enabled
+  if (canUseDesktopCursor() && !prefersReducedMotion()) {
     injectInversionCursorStyles();
     if (document.documentElement) {
       document.documentElement.classList.add('has-custom-cursor', 'has-fire-cursor');
@@ -377,7 +412,7 @@
     const style = document.createElement('style');
     style.id = 'tru-inversion-cursor-styles';
     style.textContent = `
-      @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      @media (pointer: fine) and (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
         html.has-custom-cursor,
         html.has-custom-cursor *,
         html.has-custom-cursor *::before,
@@ -429,7 +464,7 @@
   const initBlackFireCursorTrail = initInversionCursor;
 
   function initInversionCursor() {
-    if (!hasFinePointer() || prefersReducedMotion()) return;
+    if (!canUseDesktopCursor() || prefersReducedMotion()) return;
 
     injectInversionCursorStyles();
     if (document.documentElement) {
@@ -473,13 +508,13 @@
     let initialized = false;
     let isVisible = false;
     let isClicking = false;
+    let isOverInteractive = false;
     let rafId = null;
 
     const showContainer = () => {
-      if (!isVisible) {
-        isVisible = true;
-        container.style.opacity = '1';
-      }
+      if (!canUseDesktopCursor()) return;
+      isVisible = true;
+      container.style.opacity = isOverInteractive ? '0.35' : '1';
     };
 
     const hideContainer = () => {
@@ -492,8 +527,17 @@
     window.addEventListener(
       'mousemove',
       (e) => {
+        if (!canUseDesktopCursor()) {
+          disableCustomCursor();
+          return;
+        }
         coords.x = e.clientX;
         coords.y = e.clientY;
+        isOverInteractive = Boolean(
+          e.target &&
+            e.target.closest &&
+            e.target.closest('a, button, summary, [role="button"], .proto-hotspot, input, select, textarea')
+        );
 
         if (!initialized) {
           initialized = true;
@@ -517,6 +561,7 @@
     });
 
     document.addEventListener('mouseenter', (e) => {
+      if (!canUseDesktopCursor()) return;
       coords.x = e.clientX;
       coords.y = e.clientY;
       showContainer();
@@ -540,8 +585,10 @@
       let curY = coords.y;
       let maxDelta = 0;
 
-      // Keep constant natural size without expanding on hover; subtle feedback on click
-      const multiplier = isClicking ? 1.15 : 1.0;
+      // Shrink & soften when resting over interactive controls so labels stay legible
+      const multiplier = isOverInteractive
+        ? (isClicking ? 0.68 : 0.55)
+        : (isClicking ? 1.15 : 1.0);
 
       for (let i = 0; i < circles.length; i++) {
         const circle = circles[i];
@@ -576,7 +623,7 @@
    * 4. FLOATING MAGNETIC MONOSPACE CURSOR PILL & CIPHER HOVERS
    * ========================================================================== */
   function initCursorPillAndHovers() {
-    if (!hasFinePointer()) return;
+    if (!canUseDesktopCursor()) return;
 
     const pill = document.createElement('div');
     pill.id = 'tru-cursor-pill';
@@ -1383,6 +1430,7 @@
    * 7. BOOTSTRAP
    * ========================================================================== */
   const boot = () => {
+    injectA11yFocusStyles();
     initSlotMachineRollers();
     initUniversalMenuAndTransitions();
     initToyFightCurtain();

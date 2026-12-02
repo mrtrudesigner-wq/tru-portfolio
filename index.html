@@ -25,7 +25,7 @@
       if (favicon && isDark) {
         favicon.href = 'favicon-dark.png';
       }
-      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches && window.innerWidth >= 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('has-fire-cursor');
       }
     })();
@@ -34,7 +34,7 @@
   <!-- Google Fonts: Bricolage Grotesque & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -81,7 +81,7 @@
 
   <style>
     /* Suppress native OS cursor when Black Fire Trail is active on pointer:fine */
-    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @media (pointer: fine) and (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
       html.has-fire-cursor,
       html.has-fire-cursor *,
       html.has-fire-cursor *::before,
@@ -191,6 +191,16 @@
     }
     .case-row:hover {
       background-color: var(--surface-hover);
+    }
+    .case-row-trigger::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    .case-row:has(.case-row-trigger:focus-visible) {
+      outline: 2px solid var(--accent-display);
+      outline-offset: 2px;
     }
     .status-dot {
       background-color: var(--status-dot);
@@ -323,6 +333,7 @@
   </style>
 </head>
 <body class="selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100002] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[var(--text-primary)] focus:text-[var(--bg-primary)] focus:font-mono focus:text-xs focus:font-bold focus:uppercase shadow-lg">Bỏ qua đến nội dung chính</a>
 
   <!-- TOYFIGHT-INSPIRED 5-COLUMN STAGGERED INTRO & TRANSITION CURTAIN -->
   <div id="tru-curtain-overlay" class="tru-curtain-overlay" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;display:flex;width:100vw;height:100vh;pointer-events:none;overflow:hidden;">
@@ -356,7 +367,7 @@
 
   <!-- FLOATING CURSOR IMAGE PREVIEW (Enhanced GSAP Thumbnail) -->
   <div id="cursor-preview" class="rounded-2xl overflow-hidden border hairline-all bg-black hidden lg:block backdrop-blur-md">
-    <img id="cursor-preview-img" src="assets/covers/pulsera-mobile.webp" alt="Case Preview" decoding="async" class="w-full h-full object-cover">
+    <img id="cursor-preview-img" src="assets/covers/pulsera-mobile.webp" width="1280" height="800" alt="Case Preview" decoding="async" class="w-full h-full object-cover">
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
       <div class="flex items-center justify-between">
         <span id="cursor-preview-tag" class="font-mono text-[10px] uppercase tracking-mono bg-white/20 backdrop-blur-md px-2.5 py-1 rounded">
@@ -376,8 +387,8 @@
   <div class="hairline-b font-mono text-[10px] sm:text-[11px] tracking-mono uppercase py-2 sm:py-2.5 px-4 sm:px-6 md:px-12 flex items-center justify-between bg-[var(--bg-secondary)] transition-colors gap-2 overflow-hidden">
     <div class="flex items-center gap-2 sm:gap-3 min-w-0 truncate">
       <span class="relative flex h-2 w-2 shrink-0">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--status-dot);"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: var(--status-dot);"></span>
       </span>
       <span class="font-semibold text-[var(--text-primary)] truncate" data-i18n="status-available">
         AVAILABLE FOR PRODUCT DESIGN ROLES
@@ -389,8 +400,8 @@
     <div class="flex items-center gap-3 sm:gap-4 shrink-0">
       <span id="live-time" class="text-[var(--text-muted)] font-mono hidden md:inline">00:00:00 GMT+7</span>
       <div class="hidden md:block h-3 w-[1px] bg-[var(--border-color)]"></div>
-      
-      <a href="assets/TRU_Product_Designer_CV.pdf" target="_blank" class="hover:underline flex items-center gap-1 font-semibold text-[var(--text-primary)] magnetic-btn">
+
+      <a href="assets/TRU_Product_Designer_CV.pdf" target="_blank" class="hover:underline inline-flex items-center gap-1 font-semibold text-[var(--text-primary)] magnetic-btn py-1.5 px-1 -my-1 min-h-[30px]">
         <span>RESUME</span> <i data-lucide="arrow-down-right" class="w-3 h-3"></i>
       </a>
     </div>
@@ -399,7 +410,7 @@
   <!-- MAIN NAVIGATION (Sticky & Always Visible at top) -->
   <header class="sticky top-0 z-40 site-header hairline-b transition-colors">
     <div class="max-w-[1680px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 h-16 sm:h-20 md:h-24 flex items-center justify-between gap-2">
-      
+
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2 group shrink-0">
         <span class="font-extrabold text-xl sm:text-2xl md:text-3xl tracking-tighter uppercase font-sans">
@@ -412,26 +423,26 @@
 
       <!-- Sticky Controls: Language Switcher + Theme Switcher + Contact Button + Fullscreen Menu -->
       <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-        
+
         <!-- LANGUAGE TOGGLE (Sticky & Always Visible while scrolling) -->
         <div class="flex items-center p-0.5 sm:p-1 rounded-full hairline-all bg-[var(--bg-secondary)] gap-0.5 sm:gap-1 text-xs">
-          <button onclick="setLang('vi')" class="lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]" title="Tiếng Việt">
+          <button onclick="setLang('vi')" class="lang-btn-vi px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]" title="Tiếng Việt">
             VI
           </button>
-          <button onclick="setLang('en')" class="lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="English">
+          <button onclick="setLang('en')" class="lang-btn-en px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="English">
             EN
           </button>
         </div>
 
         <!-- 3-Theme Switchers: Desktop (sm+) -->
         <div class="hidden sm:flex items-center p-0.5 sm:p-1 rounded-full hairline-all bg-[var(--bg-secondary)] gap-0.5 sm:gap-1 text-xs">
-          <button onclick="setTheme('light')" class="theme-btn px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] uppercase transition-all" data-target="light">Light</button>
-          <button onclick="setTheme('dark')" class="theme-btn px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] uppercase transition-all" data-target="dark">Dark</button>
-          <button onclick="setTheme('pink')" class="theme-btn px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] uppercase transition-all" data-target="pink">Pink</button>
+          <button onclick="setTheme('light')" class="theme-btn px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] uppercase transition-all" data-target="light">Light</button>
+          <button onclick="setTheme('dark')" class="theme-btn px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] uppercase transition-all" data-target="dark">Dark</button>
+          <button onclick="setTheme('pink')" class="theme-btn px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] uppercase transition-all" data-target="pink">Pink</button>
         </div>
 
         <!-- Single-Click Theme Cycle Button: Mobile only (<sm) -->
-        <button onclick="cycleTheme()" class="sm:hidden flex items-center gap-1 px-2 py-1 rounded-full hairline-all bg-[var(--bg-secondary)] font-mono text-[9px] uppercase tracking-mono hover:text-[var(--text-primary)] transition-all" title="Đổi giao diện (Light / Dark / Pink)">
+        <button onclick="cycleTheme()" class="sm:hidden flex items-center gap-1 px-2.5 py-1.5 min-h-[30px] rounded-full hairline-all bg-[var(--bg-secondary)] font-mono text-[10px] uppercase tracking-mono hover:text-[var(--text-primary)] transition-all" title="Đổi giao diện (Light / Dark / Pink)">
           <span id="mobile-theme-icon">☀️</span>
           <span id="mobile-theme-text" class="font-bold">LGT</span>
         </button>
@@ -445,7 +456,7 @@
         </a>
 
         <!-- FULLSCREEN OVERLAY MENU TRIGGER -->
-        <button onclick="openMenuOverlay()" class="font-mono text-[11px] sm:text-xs uppercase tracking-mono px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-all font-bold flex items-center gap-1.5 sm:gap-2.5 magnetic-btn cursor-pointer shrink-0" title="Open Menu">
+        <button onclick="openMenuOverlay()" class="font-mono text-[11px] sm:text-xs uppercase tracking-mono px-3 sm:px-4 py-2 sm:py-2.5 min-h-[34px] rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-all font-bold flex items-center gap-1.5 sm:gap-2.5 magnetic-btn cursor-pointer shrink-0" title="Open Menu">
           <span data-i18n="btn-menu">MENU</span>
           <div class="w-3 sm:w-3.5 h-2.5 sm:h-3 flex flex-col justify-between">
             <span class="w-full h-[1.5px] bg-current"></span>
@@ -457,9 +468,10 @@
     </div>
   </header>
 
+  <main id="main-content">
   <!-- HERO SECTION (Increased Whitespace & Bold Editorial Typography) -->
   <section class="max-w-[1680px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 pt-16 sm:pt-20 md:pt-36 pb-20 sm:pb-24 md:pb-40 hairline-b">
-    
+
     <div class="flex items-center justify-between font-mono text-[11px] sm:text-xs uppercase tracking-mono text-[var(--text-muted)] mb-10 sm:mb-12">
       <span class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full status-dot shrink-0"></span>
@@ -488,7 +500,7 @@
 
     <!-- Manifesto Row with Generous Spacing -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-16 md:mt-28 pt-12 hairline-t items-start">
-      
+
       <div class="lg:col-span-4 font-mono text-[11px] sm:text-xs uppercase tracking-mono text-[var(--text-muted)] space-y-4">
         <div>
           <span class="text-[var(--text-primary)] font-bold block mb-1" data-hero-scramble>[ POSITION & ROLES ]</span>
@@ -508,7 +520,7 @@
         <p class="text-2xl sm:text-3xl md:text-4xl font-medium leading-relaxed tracking-tight" data-i18n="hero-quote">
           Tôi thiết kế sản phẩm số rõ ràng về thông tin, mạch lạc trong thao tác.
         </p>
-        
+
         <p class="text-base sm:text-xl text-[var(--text-muted)] leading-relaxed max-w-4xl" data-i18n="hero-desc">
           Tôi là Trứ, Product Designer với nền tảng Graphic Design. Tôi làm rõ bài toán, thiết kế luồng thao tác, giao diện và prototype cùng Product và Engineering.
         </p>
@@ -553,7 +565,7 @@
 
   <!-- SELECTED WORK SECTION (Spacious Interactive Case Index with Hover Preview) -->
   <section id="work" class="max-w-[1680px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-20 sm:py-24 md:py-40 hairline-b">
-    
+
     <!-- Section Header & Filter Tabs -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 md:mb-24">
       <div class="space-y-3">
@@ -568,13 +580,13 @@
 
       <!-- Filters -->
       <div class="flex flex-wrap gap-2.5 font-mono text-xs uppercase tracking-mono" id="case-filters">
-        <button onclick="filterCases('all')" class="case-filter-btn px-4 py-2 rounded hairline-all bg-[var(--text-primary)] text-[var(--bg-primary)] font-semibold" data-filter="all">
+        <button onclick="filterCases('all')" class="case-filter-btn px-4 py-2.5 min-h-[42px] rounded hairline-all bg-[var(--text-primary)] text-[var(--bg-primary)] font-semibold" data-filter="all">
           [ ALL (5) ]
         </button>
-        <button onclick="filterCases('product')" class="case-filter-btn px-4 py-2 rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-colors" data-filter="product">
+        <button onclick="filterCases('product')" class="case-filter-btn px-4 py-2.5 min-h-[42px] rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-colors" data-filter="product">
           [ PRODUCT DISCOVERY ]
         </button>
-        <button onclick="filterCases('redesign')" class="case-filter-btn px-4 py-2 rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-colors" data-filter="redesign">
+        <button onclick="filterCases('redesign')" class="case-filter-btn px-4 py-2.5 min-h-[42px] rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-colors" data-filter="redesign">
           [ UX AUDIT &amp; REDESIGN ]
         </button>
       </div>
@@ -592,7 +604,7 @@
            data-fallback-image="assets/pulsera/pulsera-hero.webp"
            data-title="Pulsera · Camera Heart Rate App &amp; Landing Page"
            data-tag="HEALTHCARE · MOBILE APP &amp; LANDING PAGE"
-           onclick="openCaseDrawer('pulsera')">
+           >
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -601,7 +613,7 @@
               01/
             </span>
             <div>
-              <button type="button" onclick="event.stopPropagation(); openCaseDrawer('pulsera')" class="text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer">
+              <button type="button" onclick="openCaseDrawer('pulsera')" class="case-row-trigger text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer focus:outline-none">
                 PULSERA
               </button>
               <p class="font-mono text-xs text-[var(--text-muted)] uppercase tracking-mono mt-2" data-i18n="pulsera-subtitle">
@@ -612,7 +624,7 @@
 
           <!-- Mobile Showcase Image -->
           <div class="lg:hidden w-full rounded-xl overflow-hidden hairline-all shadow-sm bg-[var(--bg-secondary)] aspect-[16/10] my-1">
-            <img src="assets/covers/pulsera-mobile.webp"
+            <img src="assets/covers/pulsera-mobile.webp" width="1280" height="800"
                  onerror="this.onerror=null;this.src='assets/pulsera/pulsera-hero.webp'"
                  alt="Pulsera · Camera Heart Rate App &amp; Landing Page"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -661,7 +673,7 @@
            data-fallback-image="assets/shortpeek/shortpeek-hero.webp"
            data-title="Shortpeek · Mobile App &amp; Desktop Web Redesign"
            data-tag="CROSS-PLATFORM · MOBILE &amp; DESKTOP WEB"
-           onclick="openCaseDrawer('shortpeek')">
+           >
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -670,7 +682,7 @@
               02/
             </span>
             <div>
-              <button type="button" onclick="event.stopPropagation(); openCaseDrawer('shortpeek')" class="text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer">
+              <button type="button" onclick="openCaseDrawer('shortpeek')" class="case-row-trigger text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer focus:outline-none">
                 SHORTPEEK
               </button>
               <p class="font-mono text-xs text-[var(--text-muted)] uppercase tracking-mono mt-2" data-i18n="shortpeek-subtitle">
@@ -681,7 +693,7 @@
 
           <!-- Mobile Showcase Image -->
           <div class="lg:hidden w-full rounded-xl overflow-hidden hairline-all shadow-sm bg-[var(--bg-secondary)] aspect-[16/10] my-1">
-            <img src="assets/covers/shortpeek-mobile.webp"
+            <img src="assets/covers/shortpeek-mobile.webp" width="1280" height="800"
                  onerror="this.onerror=null;this.src='assets/shortpeek/shortpeek-hero.webp'"
                  alt="Shortpeek · Mobile App &amp; Desktop Web Redesign"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -730,17 +742,17 @@
            data-fallback-image="https://framerusercontent.com/images/aLl14WIk5qVx41xzZRfZavVIco.png"
            data-title="Yên — Chăm Sóc Bố Mẹ Từ Xa"
            data-tag="AGING-TECH · HEALTHCARE DUAL APP"
-           onclick="openCaseDrawer('yen')">
-        
+           >
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
+
           <!-- Number & Project Title -->
           <div class="lg:col-span-5 flex items-baseline gap-6 md:gap-8">
             <span class="font-mono text-lg md:text-xl text-[var(--text-muted)] group-hover:text-[var(--accent-highlight)] font-bold transition-colors">
               03/
             </span>
             <div>
-              <button type="button" onclick="event.stopPropagation(); openCaseDrawer('yen')" class="text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer">
+              <button type="button" onclick="openCaseDrawer('yen')" class="case-row-trigger text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer focus:outline-none">
                 YÊN
               </button>
               <p class="font-mono text-xs text-[var(--text-muted)] uppercase tracking-mono mt-2" data-i18n="yen-subtitle">
@@ -751,10 +763,10 @@
 
           <!-- Mobile Showcase Image (Visible on mobile/touch < lg where cursor hover is absent) -->
           <div class="lg:hidden w-full rounded-xl overflow-hidden hairline-all shadow-sm bg-[var(--bg-secondary)] aspect-[16/10] my-1">
-            <img src="assets/covers/yen-mobile.webp" 
-                 onerror="this.src='https://framerusercontent.com/images/aLl14WIk5qVx41xzZRfZavVIco.png'" 
-                 alt="Yên — Chăm Sóc Bố Mẹ Từ Xa" 
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            <img src="assets/covers/yen-mobile.webp" width="960" height="507"
+                 onerror="this.src='https://framerusercontent.com/images/aLl14WIk5qVx41xzZRfZavVIco.png'"
+                 alt="Yên — Chăm Sóc Bố Mẹ Từ Xa"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                  loading="lazy" decoding="async">
           </div>
 
@@ -801,16 +813,16 @@
            data-fallback-image="https://framerusercontent.com/images/vSHVKtsQ2LSUe7IqF3TMT2L7KTI.png"
            data-title="IQ Myth — Trải Nghiệm Kiểm Tra Trí Tuệ"
            data-tag="EDTECH · WEB APP · CONVERSION DESIGN"
-           onclick="openCaseDrawer('iq')">
-        
+           >
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
+
           <div class="lg:col-span-5 flex items-baseline gap-6 md:gap-8">
             <span class="font-mono text-lg md:text-xl text-[var(--text-muted)] group-hover:text-[var(--accent-highlight)] font-bold transition-colors">
               04/
             </span>
             <div>
-              <button type="button" onclick="event.stopPropagation(); openCaseDrawer('iq')" class="text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer">
+              <button type="button" onclick="openCaseDrawer('iq')" class="case-row-trigger text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer focus:outline-none">
                 IQ MYTH
               </button>
               <p class="font-mono text-xs text-[var(--text-muted)] uppercase tracking-mono mt-2" data-i18n="iq-subtitle">
@@ -821,10 +833,10 @@
 
           <!-- Mobile Showcase Image (Visible on mobile/touch < lg where cursor hover is absent) -->
           <div class="lg:hidden w-full rounded-xl overflow-hidden hairline-all shadow-sm bg-[var(--bg-secondary)] aspect-[16/10] my-1">
-            <img src="assets/covers/iq-mobile.webp" 
-                 onerror="this.src='https://framerusercontent.com/images/vSHVKtsQ2LSUe7IqF3TMT2L7KTI.png'" 
-                 alt="IQ Myth — Trải Nghiệm Bài Test" 
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            <img src="assets/covers/iq-mobile.webp" width="960" height="720"
+                 onerror="this.src='https://framerusercontent.com/images/vSHVKtsQ2LSUe7IqF3TMT2L7KTI.png'"
+                 alt="IQ Myth — Trải Nghiệm Bài Test"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                  loading="lazy" decoding="async">
           </div>
 
@@ -870,16 +882,16 @@
            data-fallback-image="https://framerusercontent.com/images/Ypa7QLaRDKwD7MW17ISYAQWEc.png"
            data-title="MoMo Transfer — Tái Cấu Trúc Luồng Chuyển Tiền"
            data-tag="FINTECH · UX RESEARCH & REDESIGN"
-           onclick="openCaseDrawer('momo')">
-        
+           >
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
+
           <div class="lg:col-span-5 flex items-baseline gap-6 md:gap-8">
             <span class="font-mono text-lg md:text-xl text-[var(--text-muted)] group-hover:text-[var(--accent-highlight)] font-bold transition-colors">
               05/
             </span>
             <div>
-              <button type="button" onclick="event.stopPropagation(); openCaseDrawer('momo')" class="text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer">
+              <button type="button" onclick="openCaseDrawer('momo')" class="case-row-trigger text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter group-hover:translate-x-3 transition-transform duration-300 block text-left hover:underline cursor-pointer focus:outline-none">
                 MOMO TRANSFER
               </button>
               <p class="font-mono text-xs text-[var(--text-muted)] uppercase tracking-mono mt-2" data-i18n="momo-subtitle">
@@ -890,10 +902,10 @@
 
           <!-- Mobile Showcase Image (Visible on mobile/touch < lg where cursor hover is absent) -->
           <div class="lg:hidden w-full rounded-xl overflow-hidden hairline-all shadow-sm bg-[var(--bg-secondary)] aspect-[16/10] my-1">
-            <img src="assets/covers/momo-mobile.webp" 
-                 onerror="this.src='https://framerusercontent.com/images/Ypa7QLaRDKwD7MW17ISYAQWEc.png'" 
-                 alt="MoMo Transfer Redesign" 
-                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            <img src="assets/covers/momo-mobile.webp" width="960" height="631"
+                 onerror="this.src='https://framerusercontent.com/images/Ypa7QLaRDKwD7MW17ISYAQWEc.png'"
+                 alt="MoMo Transfer Redesign"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                  loading="lazy" decoding="async">
           </div>
 
@@ -936,7 +948,7 @@
 
   <!-- PRODUCT CRAFT & METHODOLOGY (Spacious 3-Column Editorial Grid) -->
   <section id="craft" class="max-w-[1680px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-20 sm:py-24 md:py-40 hairline-b">
-    
+
     <div class="flex items-center justify-between font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] mb-12">
       <span class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full status-dot shrink-0"></span>
@@ -957,7 +969,7 @@
 
     <!-- 3-Column Grid with Deep Padding (Stacks cleanly on tablet < lg to avoid cramped headings) -->
     <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-color)] hairline-all rounded-2xl overflow-hidden surface-card">
-      
+
       <!-- Col 1 -->
       <div class="p-7 sm:p-10 lg:p-10 xl:p-14 flex flex-col justify-between space-y-10 craft-col">
         <div class="space-y-6">
@@ -1018,9 +1030,9 @@
 
   <!-- EXPERIENCE & TIMELINE -->
   <section id="experience" class="max-w-[1680px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-20 sm:py-24 md:py-40 hairline-b">
-    
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-      
+
       <div class="lg:col-span-4 space-y-4">
         <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] flex items-center gap-2">
           <span class="w-2 h-2 rounded-full status-dot shrink-0"></span>
@@ -1035,7 +1047,7 @@
       </div>
 
       <div class="lg:col-span-8 divide-y divide-[var(--border-color)] hairline-t hairline-b">
-        
+
         <!-- Role 1 -->
         <div class="py-10 flex flex-col sm:flex-row sm:items-baseline justify-between gap-6">
           <div class="space-y-2">
@@ -1098,13 +1110,13 @@
 
   <!-- STORY & ETHOS SECTION ("Chuyện là...") -->
   <section id="story" class="max-w-[1680px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-20 sm:py-24 md:py-40 hairline-b">
-    
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-      
+
       <!-- Portrait / Visual Card with Parallax -->
       <div class="lg:col-span-5 relative">
         <div class="rounded-2xl overflow-hidden hairline-all relative bg-neutral-900 group shadow-2xl">
-          <img id="story-img" src="assets/tru-portrait.png" onerror="this.src='https://framerusercontent.com/images/5GNAMQrKiYWFVMKW5klkynCA20.png'" alt="Trứ Portrait" loading="lazy" decoding="async" class="w-full h-[520px] md:h-[620px] object-cover object-[center_20%] grayscale contrast-110 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700">
+          <img id="story-img" src="assets/tru-portrait.png" width="1000" height="751" onerror="this.src='https://framerusercontent.com/images/5GNAMQrKiYWFVMKW5klkynCA20.png'" alt="Trứ Portrait" loading="lazy" decoding="async" class="w-full h-[520px] md:h-[620px] object-cover object-[center_20%] grayscale contrast-110 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
             <span class="font-mono text-xs uppercase tracking-mono text-neutral-400">
               TRỨ // HANOI, VIETNAM
@@ -1122,7 +1134,7 @@
           <span class="w-2 h-2 rounded-full status-dot shrink-0"></span>
           <span data-i18n="story-tag">[ 04 // CHUYỆN LÀ... ]</span>
         </div>
-        
+
         <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tighter" data-i18n="story-h2">
           TỪ GRAPHIC DESIGN ĐẾN PRODUCT DESIGN
         </h2>
@@ -1150,6 +1162,8 @@
     </div>
 
   </section>
+
+  </main>
 
   <!-- DARK EDITORIAL FOOTER & CONTACT -->
   <footer id="contact" class="footer-dark">
@@ -1204,7 +1218,7 @@
                   </a>
                 </dd>
               </div>
-              <button onclick="if(window.copyEmail){window.copyEmail(this);}else{copyEmail();}" class="footer-email-btn slot-roll-btn group self-start sm:self-center px-4 py-2 rounded-lg border border-white/25 hover:border-[#C4FF00] hover:bg-[#C4FF00] hover:text-[#141416] transition-all font-mono text-[11px] uppercase tracking-mono font-bold flex items-center gap-2 cursor-pointer shrink-0">
+              <button onclick="if(window.copyEmail){window.copyEmail(this);}else{copyEmail();}" class="footer-email-btn slot-roll-btn group self-start sm:self-center px-4 py-2.5 min-h-[40px] rounded-lg border border-white/25 hover:border-[#C4FF00] hover:bg-[#C4FF00] hover:text-[#141416] transition-all font-mono text-[11px] uppercase tracking-mono font-bold flex items-center gap-2 cursor-pointer shrink-0">
                 <span class="slot-icon w-3.5 h-3.5 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 </span>
@@ -1226,7 +1240,7 @@
                   (+84) 357 458 457
                 </dd>
               </div>
-              <a href="tel:+84357458457" class="self-start sm:self-center px-4 py-2 rounded-lg border border-white/25 hover:bg-[#F5F5F0] hover:text-[#141416] transition-colors font-mono text-[11px] uppercase tracking-mono font-bold flex items-center gap-2 shrink-0">
+              <a href="tel:+84357458457" class="self-start sm:self-center px-4 py-2.5 min-h-[40px] rounded-lg border border-white/25 hover:bg-[#F5F5F0] hover:text-[#141416] transition-colors font-mono text-[11px] uppercase tracking-mono font-bold flex items-center gap-2 shrink-0">
                 <i data-lucide="phone" class="w-3.5 h-3.5"></i>
                 <span data-i18n="btn-call">Gọi điện trực tiếp</span>
               </a>
@@ -1245,7 +1259,7 @@
                   Hỗ trợ làm việc On-site hoặc Remote
                 </p>
               </div>
-              <a href="assets/TRU_Product_Designer_CV.pdf" target="_blank" class="self-start sm:self-center px-4 py-2 rounded-lg bg-[#C4FF00] text-[#141416] hover:opacity-90 transition-opacity font-mono text-[11px] uppercase tracking-mono font-extrabold flex items-center gap-2 shrink-0">
+              <a href="assets/TRU_Product_Designer_CV.pdf" target="_blank" class="self-start sm:self-center px-4 py-2.5 min-h-[40px] rounded-lg bg-[#C4FF00] text-[#141416] hover:opacity-90 transition-opacity font-mono text-[11px] uppercase tracking-mono font-extrabold flex items-center gap-2 shrink-0">
                 <span>RESUME PDF</span>
                 <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
               </a>
@@ -1277,7 +1291,7 @@
       <!-- Bottom sub-bar -->
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] sm:text-xs uppercase tracking-mono text-neutral-400 text-center sm:text-left">
         <span>© 2026 NGUYỄN CÔNG TRỨ · HANOI, VIETNAM.</span>
-        <button onclick="lenis.scrollTo(0)" class="hover:text-[#C4FF00] text-[#F5F5F0] transition-colors flex items-center gap-1.5 font-bold cursor-pointer">
+        <button onclick="lenis.scrollTo(0)" class="hover:text-[#C4FF00] text-[#F5F5F0] transition-colors inline-flex items-center gap-1.5 font-bold cursor-pointer py-2.5 px-2 -my-2 min-h-[40px]">
           <span data-i18n="btn-top">VỀ ĐẦU TRANG</span>
           <i data-lucide="arrow-up" class="w-4 h-4"></i>
         </button>
@@ -1287,7 +1301,7 @@
 
   <!-- FULL SCREEN OVERLAY MENU (EDITORIAL NEO-GROTESQUE) -->
   <div id="menu-overlay" data-lenis-prevent="true" class="fixed inset-0 z-50 bg-[var(--bg-primary)] hidden flex-col justify-between overflow-y-auto overscroll-contain transition-colors">
-    
+
     <!-- Top Bar inside Menu Overlay -->
     <div class="hairline-b px-4 sm:px-6 md:px-12 lg:px-16 py-4 sm:py-6 flex items-center justify-between flex-shrink-0 bg-[var(--bg-primary)] sticky top-0 z-20">
       <div class="flex items-center gap-4">
@@ -1315,7 +1329,7 @@
 
     <!-- Main Navigation Body (Split Layout) -->
     <div class="max-w-[1680px] w-full mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-8 sm:py-12 md:py-20 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
-      
+
       <!-- Primary Large Nav Links (Col 7) -->
       <nav class="lg:col-span-7 space-y-4 md:space-y-6">
         <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] mb-4 flex items-center gap-2">
@@ -1386,7 +1400,7 @@
 
       <!-- Secondary Info & Direct Case Study Access (Col 5) -->
       <div class="lg:col-span-5 space-y-8 menu-right-col">
-        
+
         <!-- Case Studies Quick Jump -->
         <div class="p-6 rounded-2xl hairline-all bg-[var(--bg-secondary)] space-y-4">
           <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] font-bold flex items-center justify-between">
@@ -1480,7 +1494,7 @@
     <div id="case-drawer-panel"
          data-lenis-prevent="true"
          class="w-full max-w-4xl h-full max-h-screen bg-[var(--bg-primary)] hairline-l transform translate-x-full transition-transform duration-500 ease-out relative flex flex-col overflow-hidden">
-      
+
       <!-- Drawer Top Bar (Fixed Header at top of panel, solid bg, 100% opaque, no text can ever bleed above it) -->
       <div class="px-4 sm:px-12 py-4 sm:py-5 hairline-b bg-[var(--bg-primary)] flex items-center justify-between gap-3 flex-shrink-0 z-30 transition-colors shadow-sm">
         <div class="font-mono text-[10px] sm:text-xs uppercase tracking-mono text-[var(--text-muted)] flex items-center gap-2 min-w-0 whitespace-nowrap">
@@ -1858,10 +1872,10 @@
       });
 
       // Update active pill button across all language switchers (preserving compact mobile padding)
-      const viActive = 'lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
-      const viInactive = 'lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
-      const enActive = 'lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
-      const enInactive = 'lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
+      const viActive = 'lang-btn-vi px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
+      const viInactive = 'lang-btn-vi px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
+      const enActive = 'lang-btn-en px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
+      const enInactive = 'lang-btn-en px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
 
       document.querySelectorAll('.lang-btn-vi').forEach(btn => {
         btn.className = (lang === 'vi') ? viActive : viInactive;
@@ -2181,9 +2195,9 @@
 
           <!-- Context & Problem -->
           <div class="space-y-3">
-            <h4 class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] font-bold">
+            <h3 class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] font-bold">
               [ ${isVi ? 'BỐI CẢNH & VẤN ĐỀ' : 'CONTEXT & PROBLEM'} ]
-            </h4>
+            </h3>
             <p class="text-base sm:text-lg text-[var(--text-primary)] leading-relaxed font-sans">
               ${data.problem}
             </p>
@@ -2191,9 +2205,9 @@
 
           <!-- Core HMW Callout Box -->
           <div class="p-6 sm:p-8 rounded-2xl hairline-all bg-[var(--bg-secondary)] border-l-4 shadow-sm" style="border-left-color: var(--status-dot);">
-            <h4 class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] mb-2.5 font-bold">
+            <h3 class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] mb-2.5 font-bold">
               [ ${isVi ? 'CÂU HỎI THIẾT KẾ CỐT LÕI (HMW)' : 'CORE HOW MIGHT WE'} ]
-            </h4>
+            </h3>
             <p class="text-lg sm:text-xl font-bold leading-snug text-[var(--text-primary)]">
               ${data.hmw}
             </p>
@@ -2201,13 +2215,13 @@
 
           <!-- Key Pillars -->
           <div class="space-y-4">
-            <h4 class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] font-bold">
+            <h3 class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] font-bold">
               [ ${isVi ? 'GIẢI PHÁP TRỌNG TÂM' : 'CORE PILLARS'} ]
-            </h4>
+            </h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               ${data.pillars.map(p => `
                 <div class="p-5 rounded-xl hairline-all surface-card hover:bg-[var(--bg-secondary)] transition-colors">
-                  <h5 class="font-bold text-xs uppercase mb-2 text-[var(--text-primary)] tracking-tight">${p.title}</h5>
+                  <h4 class="font-bold text-xs uppercase mb-2 text-[var(--text-primary)] tracking-tight">${p.title}</h4>
                   <p class="text-xs text-[var(--text-muted)] leading-relaxed">${p.desc}</p>
                 </div>
               `).join('')}
@@ -2216,9 +2230,9 @@
 
           <!-- Execution Highlights -->
           <div class="space-y-3">
-            <h4 class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] font-bold">
+            <h3 class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] font-bold">
               [ ${isVi ? 'VAI TRÒ CỦA TÔI' : 'MY ROLE'} ]
-            </h4>
+            </h3>
             <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
               ${data.execution}
             </p>
@@ -2315,8 +2329,8 @@
       if (typeof lenis !== 'undefined' && lenis) lenis.stop();
       if (typeof cursorPreview !== 'undefined') gsap.to(cursorPreview, { opacity: 0, duration: 0.1 });
 
-      gsap.fromTo('#menu-overlay', 
-        { y: '-100%' }, 
+      gsap.fromTo('#menu-overlay',
+        { y: '-100%' },
         { y: '0%', duration: 0.55, ease: 'power4.out' }
       );
 

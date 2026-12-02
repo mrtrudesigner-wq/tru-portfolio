@@ -25,7 +25,7 @@
       if (favicon && isDark) {
         favicon.href = 'favicon-dark.png';
       }
-      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches && window.innerWidth >= 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('has-fire-cursor');
       }
     })();
@@ -34,7 +34,7 @@
   <!-- Google Fonts: Bricolage Grotesque & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -64,7 +64,7 @@
 
   <style>
     /* Suppress native OS cursor when Black Fire Trail is active on pointer:fine */
-    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @media (pointer: fine) and (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
       html.has-fire-cursor,
       html.has-fire-cursor *,
       html.has-fire-cursor *::before,
@@ -185,9 +185,19 @@
       opacity: 1;
       color: var(--accent-highlight);
     }
+    [data-theme="pink"] button[onclick="spinRoulette()"] {
+      background-color: rgba(18, 18, 18, 0.08);
+      color: #121212;
+      border-color: rgba(18, 18, 18, 0.32);
+    }
+    [data-theme="pink"] button[onclick="spinRoulette()"]:hover {
+      background-color: #121212;
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100002] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[var(--text-primary)] focus:text-[var(--bg-primary)] focus:font-mono focus:text-xs focus:font-bold focus:uppercase shadow-lg">Bỏ qua đến nội dung chính</a>
 
   <!-- TOYFIGHT-INSPIRED 5-COLUMN STAGGERED INTRO & TRANSITION CURTAIN -->
   <div id="tru-curtain-overlay" class="tru-curtain-overlay" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;display:flex;width:100vw;height:100vh;pointer-events:none;overflow:hidden;">
@@ -267,7 +277,7 @@
   </header>
 
   <!-- MAIN 404 CONTENT (SWISS MODERNIST MINIMALISM - OPTION C) -->
-  <main class="flex-grow max-w-[1400px] w-full mx-auto px-4 md:px-8 py-12 md:py-24 flex flex-col justify-center">
+  <main id="main-content" class="flex-grow max-w-[1400px] w-full mx-auto px-4 md:px-8 py-12 md:py-24 flex flex-col justify-center">
 
     <!-- HERO SECTION (CENTERED & REFINED) -->
     <div class="max-w-4xl mx-auto text-center space-y-8 md:space-y-10">

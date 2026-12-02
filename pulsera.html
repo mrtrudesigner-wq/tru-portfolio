@@ -25,7 +25,7 @@
       if (favicon && isDark) {
         favicon.href = 'favicon-dark.png';
       }
-      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches && window.innerWidth >= 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('has-fire-cursor');
       }
     })();
@@ -34,7 +34,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -60,7 +60,7 @@
   </script>
 
   <style>
-    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @media (pointer: fine) and (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
       html.has-fire-cursor,
       html.has-fire-cursor *,
       html.has-fire-cursor *::before,
@@ -220,6 +220,7 @@
     .proto-viewport {
       position: relative;
       flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
       overscroll-behavior: contain;
@@ -252,11 +253,15 @@
       padding: 0;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .proto-hotspot:hover,
-    .proto-hotspot:focus-visible {
+    .proto-hotspot:hover {
       background: rgba(207, 37, 74, 0.08);
       border-color: rgba(207, 37, 74, 0.45);
-      outline: none;
+    }
+    .proto-hotspot:focus-visible {
+      background: rgba(207, 37, 74, 0.12);
+      border-color: #CF254A;
+      outline: 2px solid #CF254A;
+      outline-offset: -2px;
     }
     .proto-hotspot.is-selected {
       background: rgba(255, 69, 104, 0.08);
@@ -291,7 +296,7 @@
       padding: 5px 2px;
       border-radius: 16px;
       color: #42515F;
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Bricolage Grotesque', system-ui, sans-serif;
       font-size: 10px;
       font-weight: 600;
       cursor: pointer;
@@ -301,13 +306,13 @@
       color: #CF254A;
       background: #FFF0F3;
     }
-    .proto-tab-btn:focus,
-    .proto-fab-btn:focus {
+    .proto-tab-btn:focus:not(:focus-visible),
+    .proto-fab-btn:focus:not(:focus-visible) {
       outline: none;
     }
     .proto-tab-btn:focus-visible,
     .proto-fab-btn:focus-visible {
-      outline: 2px solid rgba(207, 37, 74, 0.45);
+      outline: 2px solid #CF254A;
       outline-offset: 2px;
     }
     .proto-fab-btn {
@@ -345,7 +350,7 @@
       align-items: center;
       gap: 10px;
       padding: 6px 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
       font-size: 13px;
       line-height: 1.4;
       color: var(--text-muted);
@@ -410,6 +415,27 @@
     [data-theme="pink"] .text-rose-600 {
       color: #121212 !important;
     }
+    [data-theme="pink"] #lp-demo-cta {
+      background-color: #121212;
+      color: #FFFFFF;
+    }
+    [data-theme="pink"] #lp-demo-cta:hover {
+      background-color: #232D38;
+    }
+    [data-theme="pink"] .mobile-toc-pill[aria-current="true"] {
+      background-color: #121212;
+      border-color: #121212;
+      color: #FFFFFF;
+    }
+    [data-theme="pink"] .hmw-banner {
+      border: 2px solid rgba(18, 18, 18, 0.28);
+    }
+    [data-theme="dark"] .soft-plate,
+    [data-theme="dark"] .soft-plate-blush,
+    [data-theme="dark"] .browser-shell {
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+    }
 
     section[id] { scroll-margin-top: 104px; }
     h1, h2, h3 { text-wrap: balance; }
@@ -432,6 +458,7 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100002] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[var(--text-primary)] focus:text-[var(--bg-primary)] focus:font-mono focus:text-xs focus:font-bold focus:uppercase shadow-lg">Bỏ qua đến nội dung chính</a>
 
   <!-- TOYFIGHT-INSPIRED 5-COLUMN STAGGERED INTRO & TRANSITION CURTAIN -->
   <div id="tru-curtain-overlay" class="tru-curtain-overlay" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;display:flex;width:100vw;height:100vh;pointer-events:none;overflow:hidden;">
@@ -465,7 +492,7 @@
 
   <!-- TOP BAR -->
   <div class="hairline-b font-mono text-[10px] sm:text-[11px] tracking-mono uppercase py-2 sm:py-2.5 px-4 md:px-8 flex items-center justify-between bg-[var(--bg-secondary)] gap-2 overflow-hidden">
-    <a href="/#work" class="flex items-center gap-1.5 hover:underline font-bold magnetic-btn shrink-0">
+    <a href="/#work" class="inline-flex items-center gap-1.5 hover:underline font-bold magnetic-btn shrink-0 py-1.5 px-1 -my-1 min-h-[30px]">
       <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
       <span class="hidden sm:inline" data-i18n="top-back">QUAY LẠI DANH SÁCH DỰ ÁN</span>
       <span class="sm:hidden" data-i18n="top-back-mobile">QUAY LẠI</span>
@@ -489,23 +516,23 @@
       <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <!-- LANGUAGE TOGGLE -->
         <div class="flex items-center p-0.5 sm:p-1 rounded-full hairline-all bg-[var(--bg-secondary)] gap-0.5 sm:gap-1 text-xs">
-          <button onclick="setLang('vi')" class="lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]" title="Tiếng Việt">
+          <button onclick="setLang('vi')" class="lang-btn-vi px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]" title="Tiếng Việt">
             VI
           </button>
-          <button onclick="setLang('en')" class="lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="English">
+          <button onclick="setLang('en')" class="lang-btn-en px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="English">
             EN
           </button>
         </div>
 
         <!-- Theme Switchers: Desktop -->
         <div class="hidden sm:flex items-center p-1 rounded-full hairline-all bg-[var(--bg-secondary)] gap-1 text-xs">
-          <button onclick="setTheme('light')" class="theme-btn px-2.5 py-1 rounded-full font-mono text-[10px] uppercase" data-target="light">Light</button>
-          <button onclick="setTheme('dark')" class="theme-btn px-2.5 py-1 rounded-full font-mono text-[10px] uppercase" data-target="dark">Dark</button>
-          <button onclick="setTheme('pink')" class="theme-btn px-2 py-1 rounded-full font-mono text-[10px] uppercase" data-target="pink">Pink</button>
+          <button onclick="setTheme('light')" class="theme-btn px-2.5 py-1 min-h-[28px] rounded-full font-mono text-[10px] uppercase" data-target="light">Light</button>
+          <button onclick="setTheme('dark')" class="theme-btn px-2.5 py-1 min-h-[28px] rounded-full font-mono text-[10px] uppercase" data-target="dark">Dark</button>
+          <button onclick="setTheme('pink')" class="theme-btn px-2.5 py-1 min-h-[28px] rounded-full font-mono text-[10px] uppercase" data-target="pink">Pink</button>
         </div>
 
         <!-- Theme Switcher: Mobile Cycle Button -->
-        <button onclick="cycleTheme()" class="sm:hidden flex items-center gap-1 px-2 py-1 rounded-full hairline-all bg-[var(--bg-secondary)] font-mono text-[9px] uppercase tracking-mono hover:text-[var(--text-primary)] transition-all" title="Đổi giao diện">
+        <button onclick="cycleTheme()" class="sm:hidden flex items-center gap-1 px-2.5 py-1.5 min-h-[30px] rounded-full hairline-all bg-[var(--bg-secondary)] font-mono text-[10px] uppercase tracking-mono hover:text-[var(--text-primary)] transition-all" title="Đổi giao diện">
           <span id="mobile-theme-icon">☀️</span>
           <span id="mobile-theme-text" class="font-bold">LGT</span>
         </button>
@@ -517,7 +544,7 @@
           </span>
         </a>
 
-        <button type="button" onclick="openMenuOverlay()" class="font-mono text-[11px] sm:text-xs uppercase tracking-mono px-2.5 sm:px-4 py-1.5 sm:py-2 rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-all font-bold flex items-center gap-1.5 sm:gap-2 magnetic-btn cursor-pointer shrink-0" title="Open Menu">
+        <button type="button" onclick="openMenuOverlay()" class="font-mono text-[11px] sm:text-xs uppercase tracking-mono px-3 sm:px-4 py-2 sm:py-2.5 min-h-[34px] rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-all font-bold flex items-center gap-1.5 sm:gap-2 magnetic-btn cursor-pointer shrink-0" title="Open Menu">
           <span data-menu-i18n="btnMenu">MENU</span>
           <span class="w-3 sm:w-3.5 h-2.5 sm:h-3 flex flex-col justify-between" aria-hidden="true">
             <span class="w-full h-[1.5px] bg-current"></span>
@@ -529,7 +556,7 @@
     </div>
   </header>
 
-  <main class="max-w-[1400px] mx-auto px-4 md:px-8 py-12 md:py-20 space-y-20 md:space-y-28">
+  <main id="main-content" class="max-w-[1400px] mx-auto px-4 md:px-8 py-12 md:py-20 space-y-20 md:space-y-28">
 
     <div class="flex flex-col xl:flex-row gap-10 xl:gap-16 items-start">
       <!-- STICKY LEFT TOC (Desktop >= 1280px) -->
@@ -598,13 +625,13 @@
 
       <!-- Mobile / Tablet Chapter Jump Bar -->
       <nav id="mobile-chapter-nav" class="xl:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 font-mono text-[11px] uppercase" aria-label="Quick section jump">
-        <a href="#problem" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="problem" data-i18n="mob-problem">Bài toán</a>
-        <a href="#users" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="users" data-i18n="mob-users">Người dùng</a>
-        <a href="#process" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="process" data-i18n="mob-process">Quá trình</a>
-        <a href="#final-app" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="final-app" data-i18n="mob-app">App UI</a>
-        <a href="#prototype" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="prototype" data-i18n="mob-proto">Dùng thử</a>
-        <a href="#landing-page" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="landing-page" data-i18n="mob-lp">Landing Page</a>
-        <a href="#learnings" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="learnings" data-i18n="mob-learn">Đúc kết</a>
+        <a href="#problem" class="mobile-toc-pill px-3.5 py-2.5 min-h-[40px] inline-flex items-center rounded-full" data-toc-target="problem" data-i18n="mob-problem">Bài toán</a>
+        <a href="#users" class="mobile-toc-pill px-3.5 py-2.5 min-h-[40px] inline-flex items-center rounded-full" data-toc-target="users" data-i18n="mob-users">Người dùng</a>
+        <a href="#process" class="mobile-toc-pill px-3.5 py-2.5 min-h-[40px] inline-flex items-center rounded-full" data-toc-target="process" data-i18n="mob-process">Quá trình</a>
+        <a href="#final-app" class="mobile-toc-pill px-3.5 py-2.5 min-h-[40px] inline-flex items-center rounded-full" data-toc-target="final-app" data-i18n="mob-app">App UI</a>
+        <a href="#prototype" class="mobile-toc-pill px-3.5 py-2.5 min-h-[40px] inline-flex items-center rounded-full" data-toc-target="prototype" data-i18n="mob-proto">Dùng thử</a>
+        <a href="#landing-page" class="mobile-toc-pill px-3.5 py-2.5 min-h-[40px] inline-flex items-center rounded-full" data-toc-target="landing-page" data-i18n="mob-lp">Landing Page</a>
+        <a href="#learnings" class="mobile-toc-pill px-3.5 py-2.5 min-h-[40px] inline-flex items-center rounded-full" data-toc-target="learnings" data-i18n="mob-learn">Đúc kết</a>
       </nav>
 
       <!-- Editorial Introduction & Role -->
@@ -849,7 +876,7 @@
 
         <figure class="space-y-3 gsap-card">
           <div class="rounded-3xl overflow-hidden soft-plate">
-            <img src="assets/pulsera/scene2-home-overview.webp" alt="Trang chủ Pulsera, biểu đồ nhịp tim 7 ngày, sổ ghi chỉ số thủ công và danh sách lịch sử lần đo" loading="lazy" decoding="async" class="w-full h-auto block">
+            <img src="assets/pulsera/scene2-home-overview.webp" width="1600" height="960" alt="Trang chủ Pulsera, biểu đồ nhịp tim 7 ngày, sổ ghi chỉ số thủ công và danh sách lịch sử lần đo" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
           <figcaption class="font-mono text-xs uppercase text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-2">
             <span data-i18n="s2-cap1">Trang chủ Pulsera · Biểu đồ 7 ngày và sổ ghi chỉ số · Lịch sử lần đo</span>
@@ -873,7 +900,7 @@
       <div id="camera-measure-row" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 equal-card-row gsap-card">
         <figure class="lg:col-span-5 flex flex-col gap-3">
           <div class="relative rounded-3xl overflow-hidden soft-plate-blush h-full flex items-center justify-center">
-            <img src="assets/pulsera/scene3-camera-hand.webp" alt="Ảnh bàn tay đặt ngón trỏ lên cụm camera sau iPhone" loading="lazy" decoding="async" class="w-full h-auto lg:absolute lg:inset-0 lg:w-full lg:h-full object-cover object-bottom block">
+            <img src="assets/pulsera/scene3-camera-hand.webp" width="1200" height="900" alt="Ảnh bàn tay đặt ngón trỏ lên cụm camera sau iPhone" loading="lazy" decoding="async" class="w-full h-auto lg:absolute lg:inset-0 lg:w-full lg:h-full object-cover object-bottom block">
           </div>
           <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] self-start" data-i18n="s3-cap-hand">
             Đặt nhẹ ngón trỏ phủ kín ống kính sau để camera đọc nhịp mạch
@@ -882,7 +909,7 @@
 
         <figure class="lg:col-span-7 flex flex-col gap-3">
           <div class="rounded-3xl overflow-hidden soft-plate h-full flex items-center">
-            <img src="assets/pulsera/scene3-measure-trio.webp" alt="Ba bước đo nhịp tim: chọn Fast hoặc Advanced · Plus, đang đo qua camera và xem kết quả Advanced · Plus" loading="lazy" decoding="async" class="w-full h-auto block">
+            <img src="assets/pulsera/scene3-measure-trio.webp" width="1600" height="920" alt="Ba bước đo nhịp tim: chọn Fast hoặc Advanced · Plus, đang đo qua camera và xem kết quả Advanced · Plus" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
           <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] flex flex-wrap justify-between gap-2 self-start w-full">
             <span data-i18n="s3-cap-trio1">01 · Chọn Fast hoặc Advanced · Plus</span>
@@ -896,7 +923,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center gsap-card">
         <figure class="lg:col-span-8 space-y-3">
           <div class="rounded-3xl overflow-hidden soft-plate">
-            <img src="assets/pulsera/scene3-waveform-trio.webp" alt="Ba trạng thái sóng nhịp tim: Detecting phẳng xám, Signal detected xanh lá và Weak signal màu hổ phách" loading="lazy" decoding="async" class="w-full h-auto block">
+            <img src="assets/pulsera/scene3-waveform-trio.webp" width="1600" height="420" alt="Ba trạng thái sóng nhịp tim: Detecting phẳng xám, Signal detected xanh lá và Weak signal màu hổ phách" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
         </figure>
         <div class="lg:col-span-4 space-y-3">
@@ -921,7 +948,7 @@
       <!-- Wide Feature Plate: Care AI + Your Plate + 4 Soft 3D Assistants -->
       <figure class="space-y-3 gsap-card">
         <div class="rounded-3xl overflow-hidden soft-plate">
-          <img src="assets/pulsera/scene4-care-ai-meal.webp" alt="Màn hình trò chuyện Care AI, quét ảnh bữa ăn Your plate kèm cảnh báo kiểm tra và 4 trợ lý Soft 3D" loading="lazy" decoding="async" class="w-full h-auto block">
+          <img src="assets/pulsera/scene4-care-ai-meal.webp" width="1600" height="900" alt="Màn hình trò chuyện Care AI, quét ảnh bữa ăn Your plate kèm cảnh báo kiểm tra và 4 trợ lý Soft 3D" loading="lazy" decoding="async" class="w-full h-auto block">
         </div>
         <figcaption class="font-mono text-xs uppercase text-[var(--text-muted)] flex flex-wrap justify-between gap-2">
           <span data-i18n="s4-cap1">Care AI Chat · Your plate (ước lượng calo, macro &amp; cảnh báo kiểm tra) · 4 trợ lý Soft 3D</span>
@@ -933,7 +960,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 gsap-card">
         <figure class="space-y-4">
           <div class="rounded-3xl overflow-hidden soft-plate-blush">
-            <img src="assets/pulsera/scene4-plan-habits.webp" alt="Thử thách tim mạch 7 ngày và danh sách thói quen nhỏ hằng ngày trên Pulsera" loading="lazy" decoding="async" class="w-full h-auto block">
+            <img src="assets/pulsera/scene4-plan-habits.webp" width="1100" height="860" alt="Thử thách tim mạch 7 ngày và danh sách thói quen nhỏ hằng ngày trên Pulsera" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
           <div class="space-y-1.5">
             <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="s4-c2-title">Kế hoạch 7 ngày dễ theo</h3>
@@ -945,7 +972,7 @@
 
         <figure class="space-y-4">
           <div class="rounded-3xl overflow-hidden soft-plate">
-            <img src="assets/pulsera/scene4-widgets-reminders.webp" alt="Widget 4x2 hiển thị 4 chỉ số sức khỏe, Widget 2x2 và màn hình chỉnh sửa xóa nhắc nhở" loading="lazy" decoding="async" class="w-full h-auto block">
+            <img src="assets/pulsera/scene4-widgets-reminders.webp" width="1100" height="860" alt="Widget 4x2 hiển thị 4 chỉ số sức khỏe, Widget 2x2 và màn hình chỉnh sửa xóa nhắc nhở" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
           <div class="space-y-1.5">
             <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="s4-c3-title">Widget màn hình chính &amp; nhắc giờ đo</h3>
@@ -971,7 +998,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 equal-card-row gsap-card">
         <figure class="lg:col-span-5 flex flex-col gap-3">
           <div class="relative rounded-3xl overflow-hidden soft-plate-blush h-full flex items-center justify-center">
-            <img src="assets/pulsera/scene5-paywall-plus.webp" alt="Màn hình Pulsera Plus hiển thị gói Yearly $39.99 và Weekly $7.99 gọn trong một khung nhìn" loading="lazy" decoding="async" class="w-full h-auto lg:absolute lg:inset-0 lg:w-full lg:h-full object-cover block">
+            <img src="assets/pulsera/scene5-paywall-plus.webp" width="1000" height="880" alt="Màn hình Pulsera Plus hiển thị gói Yearly $39.99 và Weekly $7.99 gọn trong một khung nhìn" loading="lazy" decoding="async" class="w-full h-auto lg:absolute lg:inset-0 lg:w-full lg:h-full object-cover block">
           </div>
           <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] self-start" data-i18n="s5-cap1">
             Màn hình Pulsera Plus (Yearly $39.99 · Weekly $7.99) gói gọn trong một khung nhìn
@@ -980,7 +1007,7 @@
 
         <figure class="lg:col-span-7 flex flex-col gap-3">
           <div class="rounded-3xl overflow-hidden soft-plate h-full flex items-center">
-            <img src="assets/pulsera/scene5-edge-states.webp" alt="Ba tình huống xử lý lỗi của Pulsera: xin quyền Camera, khôi phục tín hiệu yếu và Trang chủ khi chưa có dữ liệu" loading="lazy" decoding="async" class="w-full h-auto block">
+            <img src="assets/pulsera/scene5-edge-states.webp" width="1400" height="880" alt="Ba tình huống xử lý lỗi của Pulsera: xin quyền Camera, khôi phục tín hiệu yếu và Trang chủ khi chưa có dữ liệu" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
           <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] self-start" data-i18n="s5-cap2">
             Xin quyền Camera (không lưu ảnh) · Khôi phục tín hiệu yếu · Trang chủ khi chưa có lần đo
@@ -1002,11 +1029,11 @@
         </p>
       </div>
 
-      <div class="rounded-3xl soft-plate-blush p-5 sm:p-8 lg:p-10 gsap-card">
+      <div class="rounded-3xl soft-plate-blush p-3 sm:p-8 lg:p-10 gsap-card">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Interactive iPhone Device -->
           <div class="lg:col-span-6 flex justify-center">
-            <div class="proto-phone-frame w-[312px] sm:w-[348px] h-[655px] sm:h-[733px] shrink-0">
+            <div class="proto-phone-frame w-full max-w-[312px] sm:w-[348px] aspect-[348/733] sm:aspect-auto sm:h-[733px] shrink-0">
               <div class="proto-phone-inner" id="pulsera-proto-phone">
                 <!-- Fixed iOS Status Bar & Dynamic Island (matches 402x59 System Bar aspect) -->
                 <div id="proto-statusbar" class="proto-statusbar" aria-hidden="true">
@@ -1022,7 +1049,7 @@
                 <!-- Scrollable App Screen Viewport -->
                 <div class="proto-viewport" id="proto-screen-viewport" data-lenis-prevent>
                   <div class="proto-screen-wrap" id="proto-screen-stage">
-                    <img id="proto-screen-img" class="proto-screen-img" src="assets/pulsera/proto/home.webp" alt="Pulsera interactive screen" decoding="async">
+                    <img id="proto-screen-img" class="proto-screen-img" src="assets/pulsera/proto/home.webp" width="402" height="2548" alt="Pulsera interactive screen" decoding="async">
                     <!-- Dynamic hotspots & live measure overlays injected by JS -->
                     <div id="proto-hotspot-layer" class="absolute inset-0 z-20"></div>
                   </div>
@@ -1246,7 +1273,7 @@
 
     <!-- FOOTER NAV -->
     <section class="pt-12 hairline-t flex flex-col sm:flex-row items-center justify-between gap-6 font-mono text-xs uppercase tracking-mono">
-      <a href="/" class="flex items-center gap-2 hover:underline magnetic-btn">
+      <a href="/" class="inline-flex items-center gap-2 hover:underline magnetic-btn py-2.5 px-2 -my-1 min-h-[40px]">
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
         <span data-i18n="foot-back">VỀ TRANG CHỦ</span>
       </a>
@@ -2546,10 +2573,10 @@
         }
       });
       if (typeof updateProtoLabel === 'function') updateProtoLabel();
-      const viActive = 'lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
-      const viInactive = 'lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
-      const enActive = 'lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
-      const enInactive = 'lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
+      const viActive = 'lang-btn-vi px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
+      const viInactive = 'lang-btn-vi px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
+      const enActive = 'lang-btn-en px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
+      const enInactive = 'lang-btn-en px-2.5 py-1.5 sm:py-1 min-h-[28px] rounded-full font-mono text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
       document.querySelectorAll('.lang-btn-vi').forEach(btn => { btn.className = (lang === 'vi') ? viActive : viInactive; });
       document.querySelectorAll('.lang-btn-en').forEach(btn => { btn.className = (lang === 'en') ? enActive : enInactive; });
       requestAnimationFrame(refreshLayoutEngine);
