@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JDFWHXT8Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-0JDFWHXT8Q');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULSERA: Ứng Dụng Đo Nhịp Tim &amp; Landing Page | Case Study · Trứ</title>
+  <meta name="description" content="Case study Pulsera tại Marchi Lab: thiết kế ứng dụng đo nhịp tim qua camera điện thoại, Care AI, kế hoạch 7 ngày, Prototype tương tác và Desktop Landing Page.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="favicon-light.png">
+  <script>
+    (function() {
+      const isDark = (localStorage.getItem('tru_theme') === 'dark') ||
+        (!localStorage.getItem('tru_theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const favicon = document.getElementById('dynamic-favicon');
+      if (favicon && isDark) {
+        favicon.href = 'favicon-dark.png';
+      }
+      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('has-fire-cursor');
+      }
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      html.has-fire-cursor,
+      html.has-fire-cursor *,
+      html.has-fire-cursor *::before,
+      html.has-fire-cursor *::after,
+      body.has-fire-cursor,
+      body.has-fire-cursor *,
+      body.has-fire-cursor *::before,
+      body.has-fire-cursor *::after {
+        cursor: none !important;
+      }
+    }
+
+    :root {
+      --bg-primary: #F5F5F0;
+      --bg-secondary: #EAEAE4;
+      --header-bg: rgba(245, 245, 240, 0.94);
+      --text-primary: #0E0E0E;
+      --text-muted: #5F5F59;
+      --border-color: rgba(14, 14, 14, 0.13);
+      --pl-accent: #CF254A;
+      --accent-display: #CF254A;
+      --surface-hover: rgba(14, 14, 14, 0.06);
+      --stage-border: rgba(35, 45, 56, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg-primary: #0C0C0D;
+      --bg-secondary: #161618;
+      --header-bg: rgba(12, 12, 13, 0.94);
+      --text-primary: #F5F5F0;
+      --text-muted: #93939A;
+      --border-color: rgba(245, 245, 240, 0.14);
+      --pl-accent: #FF4568;
+      --accent-display: #FF4568;
+      --surface-hover: rgba(245, 245, 240, 0.08);
+      --stage-border: rgba(255, 255, 255, 0.1);
+    }
+    [data-theme="pink"] {
+      --bg-primary: #FF7096;
+      --bg-secondary: #FF85A7;
+      --header-bg: rgba(255, 112, 150, 0.94);
+      --text-primary: #121212;
+      --text-muted: #3D1220;
+      --border-color: rgba(18, 18, 18, 0.2);
+      --pl-accent: #121212;
+      --accent-display: #121212;
+      --surface-hover: rgba(18, 18, 18, 0.08);
+      --stage-border: rgba(18, 18, 18, 0.16);
+    }
+
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+    html {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: clip;
+      max-width: 100%;
+      position: relative;
+    }
+    .hairline-b { border-bottom: 1px solid var(--border-color); }
+    .hairline-t { border-top: 1px solid var(--border-color); }
+    .hairline-all { border: 1px solid var(--border-color); }
+
+    .site-header {
+      background-color: var(--header-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .pulsera-accent {
+      color: var(--pl-accent);
+    }
+
+    /* Bright Soft Depth gallery frames tailored to Pulsera's light identity */
+    .soft-plate {
+      background: linear-gradient(180deg, #F8FAFD 0%, #F1F5FA 100%);
+      border: 1px solid var(--stage-border);
+      box-shadow: 0 24px 60px -28px rgba(21, 32, 43, 0.16);
+    }
+    .soft-plate-blush {
+      background: linear-gradient(180deg, #FFF6F8 0%, #F4F6FB 100%);
+      border: 1px solid var(--stage-border);
+      box-shadow: 0 24px 60px -28px rgba(207, 37, 74, 0.12);
+    }
+    .browser-shell {
+      background-color: #FFFFFF;
+      border: 1px solid var(--stage-border);
+      box-shadow: 0 28px 68px -28px rgba(21, 32, 43, 0.18);
+    }
+    .proto-pill {
+      color: #5B6976;
+      background: #FFFFFF;
+      border: 1px solid rgba(35, 45, 56, 0.12);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+    }
+    .proto-pill:hover {
+      color: #232D38;
+      border-color: rgba(35, 45, 56, 0.28);
+    }
+    .proto-pill:active {
+      transform: scale(0.97);
+    }
+    .proto-pill[aria-pressed="true"] {
+      background: #CF254A;
+      color: #FFFFFF;
+      border-color: #CF254A;
+    }
+
+    /* Native 0ms interactive iPhone prototype stage */
+    .proto-phone-frame {
+      position: relative;
+      border-radius: 44px;
+      padding: 10px;
+      background: linear-gradient(145deg, #252E3A 0%, #151B24 100%);
+      box-shadow: 0 32px 72px -24px rgba(17, 24, 39, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .proto-phone-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #FAFCFD;
+      color: #232D38;
+      display: flex;
+      flex-direction: column;
+    }
+    .proto-statusbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      width: 100%;
+      aspect-ratio: 402 / 59;
+      padding: 0 7.2%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250, 252, 254, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #11161D;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+    .proto-statusbar.is-hidden {
+      opacity: 0;
+    }
+    .proto-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      background: #FAFCFD;
+    }
+    .proto-viewport::-webkit-scrollbar { display: none; }
+    .proto-screen-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .proto-phone-inner img.proto-screen-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+    .proto-hotspot {
+      position: absolute;
+      z-index: 25;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .proto-hotspot:hover,
+    .proto-hotspot:focus-visible {
+      background: rgba(207, 37, 74, 0.08);
+      border-color: rgba(207, 37, 74, 0.45);
+      outline: none;
+    }
+    .proto-hotspot.is-selected {
+      background: rgba(255, 69, 104, 0.08);
+      border-color: #CF254A;
+    }
+    .proto-viewport.has-tabbar {
+      padding-bottom: 88px;
+    }
+    .proto-tabbar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 35;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px -6px rgba(35, 45, 56, 0.16), 0 0 0 1px rgba(35, 45, 56, 0.04);
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      gap: 2px;
+    }
+    .proto-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 16px;
+      color: #42515F;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .proto-tab-btn[aria-current="page"] {
+      color: #CF254A;
+      background: #FFF0F3;
+    }
+    .proto-tab-btn:focus,
+    .proto-fab-btn:focus {
+      outline: none;
+    }
+    .proto-tab-btn:focus-visible,
+    .proto-fab-btn:focus-visible {
+      outline: 2px solid rgba(207, 37, 74, 0.45);
+      outline-offset: 2px;
+    }
+    .proto-fab-btn {
+      width: 46px;
+      height: 46px;
+      margin: -26px auto 0;
+      border-radius: 9999px;
+      border: 3.5px solid #FFFFFF;
+      background: linear-gradient(135deg, #FF4D6D 0%, #E11D48 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.34);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .proto-fab-btn:hover { transform: scale(1.06); }
+    .proto-fab-btn:active { transform: scale(0.95); }
+    @keyframes pulseraWaveDash {
+      from { stroke-dashoffset: 180; }
+      to { stroke-dashoffset: 0; }
+    }
+    .proto-wave-path {
+      stroke-dasharray: 180;
+      animation: pulseraWaveDash 1.4s linear infinite;
+    }
+
+    /* Editorial reading measure & Rachel-style sticky chapter TOC */
+    .editorial-col {
+      max-width: 740px;
+    }
+    .case-toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .case-toc-link:hover {
+      color: var(--text-primary);
+    }
+    .case-toc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--border-color);
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+    .case-toc-link[aria-current="true"] {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .case-toc-link[aria-current="true"] .case-toc-dot {
+      background: var(--pl-accent);
+      transform: scale(1.25);
+    }
+    .hmw-banner {
+      background: linear-gradient(135deg, #CF254A 0%, #B81D3F 100%);
+      color: #FFFFFF;
+      box-shadow: 0 24px 52px -24px rgba(207, 37, 74, 0.45);
+    }
+    @media (min-width: 1024px) {
+      .equal-card-row {
+        grid-template-rows: auto auto;
+        align-items: stretch;
+      }
+      .equal-card-row > figure {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: 0.75rem;
+      }
+    }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .mobile-toc-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .mobile-toc-pill[aria-current="true"] {
+      background: #CF254A;
+      border-color: #CF254A;
+      color: #FFFFFF;
+    }
+
+    [data-theme="pink"] .text-emerald-600,
+    [data-theme="pink"] .text-amber-600,
+    [data-theme="pink"] .text-rose-600 {
+      color: #121212 !important;
+    }
+
+    section[id] { scroll-margin-top: 104px; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li, figcaption { text-wrap: pretty; }
+    main img, main iframe {
+      position: relative;
+      z-index: 32;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #CF254A, #FF4568, #FF8FA3);
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.08s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOYFIGHT-INSPIRED 5-COLUMN STAGGERED INTRO & TRANSITION CURTAIN -->
+  <div id="tru-curtain-overlay" class="tru-curtain-overlay" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;display:flex;width:100vw;height:100vh;pointer-events:none;overflow:hidden;">
+    <div class="tru-curtain-col" style="flex:1;height:100%;background-color:#0E0E0E;will-change:transform;"></div>
+    <div class="tru-curtain-col" style="flex:1;height:100%;background-color:#0E0E0E;will-change:transform;"></div>
+    <div class="tru-curtain-col" style="flex:1;height:100%;background-color:#0E0E0E;will-change:transform;"></div>
+    <div class="tru-curtain-col" style="flex:1;height:100%;background-color:#0E0E0E;will-change:transform;"></div>
+    <div class="tru-curtain-col" style="flex:1;height:100%;background-color:#0E0E0E;will-change:transform;"></div>
+    <div id="tru-curtain-badge" class="tru-curtain-badge-wrap" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:100000;display:flex;align-items:center;gap:8px;pointer-events:none;user-select:none;">
+      <div class="tru-curtain-badge" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.18);border-radius:9999px;padding:6px 14px;color:#F5F5F0;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;box-shadow:0 10px 28px rgba(0,0,0,0.45);">
+        <span style="width:6px;height:6px;border-radius:9999px;background:#10B981;display:inline-block;box-shadow:0 0 8px #10B981;"></span>
+        <span>TRỨ</span>
+      </div>
+      <div class="tru-curtain-badge" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.18);border-radius:9999px;padding:6px 14px;color:#F5F5F0;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 10px 28px rgba(0,0,0,0.45);">
+        <span>CASE STUDY</span>
+      </div>
+      <div class="tru-curtain-badge tru-curtain-badge-accent" style="background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(196,255,0,0.35);border-radius:9999px;padding:6px 14px;color:#C4FF00;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 10px 28px rgba(0,0,0,0.45);">
+        <span>01. PULSERA</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var _co = document.getElementById('tru-curtain-overlay');
+      if (_co) _co.remove();
+    }
+  </script>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scroll-progress"></div>
+
+  <!-- TOP BAR -->
+  <div class="hairline-b font-mono text-[10px] sm:text-[11px] tracking-mono uppercase py-2 sm:py-2.5 px-4 md:px-8 flex items-center justify-between bg-[var(--bg-secondary)] gap-2 overflow-hidden">
+    <a href="/#work" class="flex items-center gap-1.5 hover:underline font-bold magnetic-btn shrink-0">
+      <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+      <span class="hidden sm:inline" data-i18n="top-back">QUAY LẠI DANH SÁCH DỰ ÁN</span>
+      <span class="sm:hidden" data-i18n="top-back-mobile">QUAY LẠI</span>
+    </a>
+    <div class="flex items-center gap-2 truncate min-w-0">
+      <span class="text-[var(--text-muted)] hidden sm:inline" data-i18n="top-case-num">CASE 01 / 05</span>
+      <span class="font-bold pulsera-accent truncate" data-i18n="top-case-tag">PULSERA · APP &amp; LANDING PAGE</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 site-header hairline-b">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2 group shrink-0">
+        <span class="font-extrabold text-xl sm:text-2xl uppercase font-sans">TRỨ</span>
+        <span class="font-mono text-xs text-[var(--text-muted)] border border-[var(--border-color)] px-2 py-0.5 rounded hidden sm:inline-block">
+          PRODUCT DESIGNER
+        </span>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <!-- LANGUAGE TOGGLE -->
+        <div class="flex items-center p-0.5 sm:p-1 rounded-full hairline-all bg-[var(--bg-secondary)] gap-0.5 sm:gap-1 text-xs">
+          <button onclick="setLang('vi')" class="lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]" title="Tiếng Việt">
+            VI
+          </button>
+          <button onclick="setLang('en')" class="lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="English">
+            EN
+          </button>
+        </div>
+
+        <!-- Theme Switchers: Desktop -->
+        <div class="hidden sm:flex items-center p-1 rounded-full hairline-all bg-[var(--bg-secondary)] gap-1 text-xs">
+          <button onclick="setTheme('light')" class="theme-btn px-2.5 py-1 rounded-full font-mono text-[10px] uppercase" data-target="light">Light</button>
+          <button onclick="setTheme('dark')" class="theme-btn px-2.5 py-1 rounded-full font-mono text-[10px] uppercase" data-target="dark">Dark</button>
+          <button onclick="setTheme('pink')" class="theme-btn px-2 py-1 rounded-full font-mono text-[10px] uppercase" data-target="pink">Pink</button>
+        </div>
+
+        <!-- Theme Switcher: Mobile Cycle Button -->
+        <button onclick="cycleTheme()" class="sm:hidden flex items-center gap-1 px-2 py-1 rounded-full hairline-all bg-[var(--bg-secondary)] font-mono text-[9px] uppercase tracking-mono hover:text-[var(--text-primary)] transition-all" title="Đổi giao diện">
+          <span id="mobile-theme-icon">☀️</span>
+          <span id="mobile-theme-text" class="font-bold">LGT</span>
+        </button>
+
+        <a href="/#contact" class="hidden sm:flex font-mono text-xs uppercase px-4 py-2 rounded hairline-all bg-[var(--text-primary)] text-[var(--bg-primary)] font-semibold magnetic-btn group overflow-hidden">
+          <span class="slot-roller">
+            <span class="slot-line slot-line-default" data-i18n="btn-contact">Liên hệ</span>
+            <span class="slot-line slot-line-hover font-mono font-bold text-[var(--accent-display)]">mr.tru.designer@gmail.com ↗</span>
+          </span>
+        </a>
+
+        <button type="button" onclick="openMenuOverlay()" class="font-mono text-[11px] sm:text-xs uppercase tracking-mono px-2.5 sm:px-4 py-1.5 sm:py-2 rounded hairline-all bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-all font-bold flex items-center gap-1.5 sm:gap-2 magnetic-btn cursor-pointer shrink-0" title="Open Menu">
+          <span data-menu-i18n="btnMenu">MENU</span>
+          <span class="w-3 sm:w-3.5 h-2.5 sm:h-3 flex flex-col justify-between" aria-hidden="true">
+            <span class="w-full h-[1.5px] bg-current"></span>
+            <span class="w-full h-[1.5px] bg-current"></span>
+            <span class="w-full h-[1.5px] bg-current"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1400px] mx-auto px-4 md:px-8 py-12 md:py-20 space-y-20 md:space-y-28">
+
+    <div class="flex flex-col xl:flex-row gap-10 xl:gap-16 items-start">
+      <!-- STICKY LEFT TOC (Desktop >= 1280px) -->
+      <aside class="hidden xl:block w-[196px] shrink-0 sticky top-28">
+        <div class="space-y-4">
+          <div class="font-mono text-[10px] uppercase tracking-mono text-[var(--text-muted)] font-bold" data-i18n="toc-heading">
+            [ MỤC LỤC ]
+          </div>
+          <nav id="case-toc" class="flex flex-col border-l border-[var(--border-color)] pl-3.5" aria-label="Case study chapters">
+            <a href="#intro" class="case-toc-link" data-toc-target="intro" aria-current="true"><span class="case-toc-dot"></span><span data-i18n="toc-intro">Giới thiệu</span></a>
+            <a href="#problem" class="case-toc-link" data-toc-target="problem"><span class="case-toc-dot"></span><span data-i18n="toc-problem">Bài toán &amp; Mục tiêu</span></a>
+            <a href="#users" class="case-toc-link" data-toc-target="users"><span class="case-toc-dot"></span><span data-i18n="toc-users">Người dùng</span></a>
+            <a href="#process" class="case-toc-link" data-toc-target="process"><span class="case-toc-dot"></span><span data-i18n="toc-process">Quá trình 0→1</span></a>
+            <a href="#final-app" class="case-toc-link" data-toc-target="final-app"><span class="case-toc-dot"></span><span data-i18n="toc-app">Thiết kế App</span></a>
+            <a href="#prototype" class="case-toc-link" data-toc-target="prototype"><span class="case-toc-dot"></span><span data-i18n="toc-proto">Dùng thử 0ms</span></a>
+            <a href="#landing-page" class="case-toc-link" data-toc-target="landing-page"><span class="case-toc-dot"></span><span data-i18n="toc-lp">Landing Page</span></a>
+            <a href="#design-system" class="case-toc-link" data-toc-target="design-system"><span class="case-toc-dot"></span><span data-i18n="toc-sys">Hệ thống</span></a>
+            <a href="#learnings" class="case-toc-link" data-toc-target="learnings"><span class="case-toc-dot"></span><span data-i18n="toc-learn">Đúc kết</span></a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- MAIN EDITORIAL STORY & VISUAL SHOWCASE COLUMN -->
+      <div class="min-w-0 flex-1 w-full space-y-20 md:space-y-28">
+
+    <!-- CHAPTER 1 / HERO, METADATA & INTRO -->
+    <section id="intro" class="space-y-10 md:space-y-12">
+      <div class="editorial-col space-y-5">
+        <div class="font-mono text-[11px] sm:text-xs uppercase tracking-mono pulsera-accent inline-flex flex-wrap items-center gap-2 font-bold" data-i18n="hero-tag"><span>[ 01 // SELECTED WORK ]</span><span>·</span><span>HEALTHCARE · APP &amp; LANDING PAGE</span></div>
+
+        <h1 class="case-hero-title text-4xl sm:text-6xl font-extrabold uppercase tracking-tighter leading-[0.95]" data-i18n="hero-title">
+          PULSERA · APP ĐO NHỊP TIM &amp; LANDING PAGE
+        </h1>
+
+        <p class="case-hero-desc text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed" data-i18n="hero-desc">
+          Pulsera đo nhịp tim trực tiếp qua ống kính sau điện thoại mà không cần đồng hồ đeo tay, đi kèm sổ ghi chỉ số sức khỏe, Care AI và trang giới thiệu web. Tôi thiết kế sản phẩm này từ con số 0 tại Marchi Lab: luồng thao tác, giao diện app, hệ thống component dùng chung và Landing Page 1920px.
+        </p>
+      </div>
+
+      <!-- Full-column Lifestyle Hero Plate -->
+      <figure class="case-hero-img space-y-4">
+        <div class="rounded-3xl overflow-hidden soft-plate bg-[#EFECE8]">
+          <img src="assets/pulsera/pulsera-hero.webp?v=2" alt="Pulsera Lifestyle Hero hiển thị người dùng cầm điện thoại cùng giao diện Home Pulsera" width="1280" height="708" fetchpriority="high" decoding="async" class="w-full h-auto block object-cover">
+        </div>
+      </figure>
+
+      <!-- Clean 4-column Metadata Strip -->
+      <dl class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-7 hairline-t hairline-b font-mono text-xs case-meta-grid">
+        <div class="space-y-1.5">
+          <dt class="text-[var(--text-muted)] uppercase" data-i18n="meta-role-lbl">Vai trò</dt>
+          <dd class="font-bold text-sm" data-i18n="meta-role-val">Product Designer</dd>
+        </div>
+        <div class="space-y-1.5">
+          <dt class="text-[var(--text-muted)] uppercase" data-i18n="meta-type-lbl">Dự án</dt>
+          <dd class="font-bold text-sm" data-i18n="meta-type-val">Marchi Lab · 2026 (Chưa phát hành)</dd>
+        </div>
+        <div class="space-y-1.5">
+          <dt class="text-[var(--text-muted)] uppercase" data-i18n="meta-scope-lbl">Phạm vi</dt>
+          <dd class="font-bold text-sm" data-i18n="meta-scope-val">App · Landing Page · Prototype · System</dd>
+        </div>
+        <div class="space-y-1.5">
+          <dt class="text-[var(--text-muted)] uppercase" data-i18n="meta-plat-lbl">Nền tảng</dt>
+          <dd class="font-bold text-sm pulsera-accent" data-i18n="meta-plat-val">iOS · Android · Desktop Web</dd>
+        </div>
+      </dl>
+
+      <!-- Mobile / Tablet Chapter Jump Bar -->
+      <nav id="mobile-chapter-nav" class="xl:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 font-mono text-[11px] uppercase" aria-label="Quick section jump">
+        <a href="#problem" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="problem" data-i18n="mob-problem">Bài toán</a>
+        <a href="#users" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="users" data-i18n="mob-users">Người dùng</a>
+        <a href="#process" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="process" data-i18n="mob-process">Quá trình</a>
+        <a href="#final-app" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="final-app" data-i18n="mob-app">App UI</a>
+        <a href="#prototype" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="prototype" data-i18n="mob-proto">Dùng thử</a>
+        <a href="#landing-page" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="landing-page" data-i18n="mob-lp">Landing Page</a>
+        <a href="#learnings" class="mobile-toc-pill px-3.5 py-2 rounded-full" data-toc-target="learnings" data-i18n="mob-learn">Đúc kết</a>
+      </nav>
+
+      <!-- Editorial Introduction & Role -->
+      <div class="editorial-col space-y-4 pt-2 gsap-card">
+        <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight" data-i18n="intro-h2">Bối cảnh &amp; vai trò</h2>
+        <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="intro-p1">
+          Không phải ai cũng đeo đồng hồ thông minh hằng ngày, nhưng hầu như ai cũng cầm sẵn điện thoại trên tay. Pulsera được Marchi Lab xây dựng để biến ống kính camera sau và đèn flash thành công cụ theo dõi nhịp tim hằng ngày, kết hợp cùng thói quen ghi nhận sức khỏe.
+        </p>
+        <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="intro-p2">
+          Với vai trò Product Designer duy nhất của dự án, tôi trực tiếp đối chiếu sản phẩm trên thị trường, vạch ranh giới tính năng từ phần cứng camera, vẽ toàn bộ luồng app iOS/Android, Landing Page 1920px, bản dùng thử tương tác và bộ component dùng chung trước khi chuyển giao cho đội ngũ kỹ thuật.
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 / PROBLEM, HMW & GOALS -->
+    <section id="problem" class="space-y-10 md:space-y-12 pt-14 md:pt-16 hairline-t gsap-reveal">
+      <div class="editorial-col space-y-3">
+        <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="prob-tag">[ 01 // BÀI TOÁN &amp; MỤC TIÊU ]</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="prob-title">
+          BA RÀO CẢN KHI ĐO NHỊP TIM BẰNG CAMERA
+        </h2>
+        <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="prob-intro">
+          Khi tìm hiểu các ứng dụng đo nhịp tim phổ biến trên App Store, ba vấn đề lặp đi lặp lại khiến người mới dễ bỏ dở ngay trong ngày đầu tiên:
+        </p>
+      </div>
+
+      <div class="editorial-col hairline-t hairline-b divide-y divide-[var(--border-color)] gsap-card">
+        <div class="py-6 space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="p1-tag">PROBLEM 01 · PHẦN CỨNG</div>
+          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p1-title">Đặt lệch tay là rớt tín hiệu ngay lần đo đầu</h3>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="p1-desc">
+            Người dùng mới thường che lệch ống kính hoặc ấn ngón tay quá mạnh làm máu dưới da khó lưu thông. Nếu màn hình không phản hồi trạng thái sóng theo thời gian thực, họ dễ nghĩ app bị lỗi rồi thoát ra luôn.
+          </p>
+        </div>
+
+        <div class="py-6 space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="p2-tag">PROBLEM 02 · NIỀM TIN</div>
+          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p2-title">Mập mờ giới hạn đo &amp; cảm giác bệnh án lạnh lẽo</h3>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="p2-desc">
+            Camera điện thoại không tự đo được huyết áp hay đường huyết. Trộn chung chỉ số ước lượng với số nhập tay hoặc dùng giao diện y tế quá gắt dễ khiến người dùng hiểu lầm và lo lắng không cần thiết.
+          </p>
+        </div>
+
+        <div class="py-6 space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="p3-tag">PROBLEM 03 · THÓI QUEN</div>
+          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p3-title">Chỉ mở lên 30 giây rồi quên</h3>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="p3-desc">
+            Một con số BPM trơ trọi thiếu ngữ cảnh (đo lúc nghỉ hay vừa đi bộ) sẽ nhanh chóng bị bỏ quên, không tạo được lý do để người dùng quay lại mỗi ngày hay cân nhắc gói Plus.
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-col gsap-card">
+        <div class="hmw-banner rounded-3xl p-7 sm:p-10 space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-mono text-white/80 font-bold" data-i18n="hmw-tag">HOW MIGHT WE</div>
+          <p class="text-xl sm:text-2xl font-bold leading-snug text-white" data-i18n="hmw-quote">
+            “Làm sao giúp người không đeo đồng hồ thông minh đo nhịp tim qua camera điện thoại thành công ngay lần đầu, và đủ yên tâm để mở theo dõi sức khỏe mỗi ngày?”
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-col grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2 gsap-card">
+        <div class="space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-mono text-[var(--text-muted)] font-bold" data-i18n="goal-u-lbl">MỤC TIÊU NGƯỜI DÙNG</div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            <li data-i18n="goal-u-1">• Kiểm tra nhịp tim qua camera sau rõ ràng trong 30 giây mà không bối rối.</li>
+            <li data-i18n="goal-u-2">• Đọc hiểu con số theo bối cảnh sinh hoạt (nghỉ ngơi, đi bộ, làm việc) trên một giao diện dịu mắt.</li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="font-mono text-[11px] uppercase tracking-mono text-[var(--text-muted)] font-bold" data-i18n="goal-p-lbl">MỤC TIÊU SẢN PHẨM</div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            <li data-i18n="goal-p-1">• Giữ nhịp quay lại tự nhiên qua Care AI, kế hoạch 7 ngày, nhắc nhở và widget màn hình chính.</li>
+            <li data-i18n="goal-p-2">• Đặt ranh giới minh bạch giữa dữ liệu camera và phần ghi tay, trình bày gói Plus gọn trên một màn hình.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 / USERS & JOBS-TO-BE-DONE -->
+    <section id="users" class="space-y-8 md:space-y-10 pt-14 md:pt-16 hairline-t gsap-reveal">
+      <div class="editorial-col space-y-3">
+        <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="users-tag">[ 02 // NGƯỜI DÙNG ]</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="users-title">
+          BA NHÓM NGƯỜI DÙNG CHÍNH &amp; JOBS-TO-BE-DONE
+        </h2>
+        <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="users-intro">
+          Thay vì dựng chân dung chung chung, tôi bám sát ba tình huống thực tế mà người dùng tìm đến một ứng dụng đo nhịp tim trên điện thoại:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 gsap-card">
+        <article class="p-6 rounded-2xl hairline-all bg-[var(--bg-secondary)] flex flex-col justify-between space-y-5">
+          <div class="space-y-2.5">
+            <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="u1-tag">01 / KHÔNG ĐEO ĐỒNG HỒ</div>
+            <h3 class="text-lg font-bold" data-i18n="u1-title">Người kiểm tra nhanh</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="u1-desc">
+              Cần đo lại nhịp tim sau khi leo cầu thang, uống cà phê hoặc thấy hơi hồi hộp giữa giờ làm việc.
+            </p>
+          </div>
+          <div class="pt-4 hairline-t space-y-1.5">
+            <div class="font-mono text-[10px] uppercase tracking-mono text-[var(--text-muted)] font-bold">JOBS-TO-BE-DONE</div>
+            <p class="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed" data-i18n="u1-jtbd">
+              “Khi không đeo thiết bị theo dõi, tôi muốn đo xong nhịp tim trong 30 giây bằng camera để biết ngay mình có đang ổn không.”
+            </p>
+          </div>
+        </article>
+
+        <article class="p-6 rounded-2xl hairline-all bg-[var(--bg-secondary)] flex flex-col justify-between space-y-5">
+          <div class="space-y-2.5">
+            <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="u2-tag">02 / THEO DÕI HẰNG NGÀY</div>
+            <h3 class="text-lg font-bold" data-i18n="u2-title">Người ghi sổ sức khỏe</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="u2-desc">
+              Muốn gom nhịp tim cùng huyết áp, SpO₂, đường huyết và bữa ăn vào cùng một nơi để xem lại theo tuần.
+            </p>
+          </div>
+          <div class="pt-4 hairline-t space-y-1.5">
+            <div class="font-mono text-[10px] uppercase tracking-mono text-[var(--text-muted)] font-bold">JOBS-TO-BE-DONE</div>
+            <p class="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed" data-i18n="u2-jtbd">
+              “Khi lưu chỉ số mỗi sáng, tôi muốn gắn kèm hoạt động vừa làm để cuối tuần nhìn lại vẫn hiểu vì sao nhịp tim tăng hay giảm.”
+            </p>
+          </div>
+        </article>
+
+        <article class="p-6 rounded-2xl hairline-all bg-[var(--bg-secondary)] flex flex-col justify-between space-y-5">
+          <div class="space-y-2.5">
+            <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="u3-tag">03 / CẦN GIẢI THÍCH NHẸ NHÀNG</div>
+            <h3 class="text-lg font-bold" data-i18n="u3-title">Người dễ lo trước con số</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="u3-desc">
+              Dễ hoang mang nếu app hiển thị thuật ngữ y khoa dày đặc hoặc cảnh báo mơ hồ sau khi đo.
+            </p>
+          </div>
+          <div class="pt-4 hairline-t space-y-1.5">
+            <div class="font-mono text-[10px] uppercase tracking-mono text-[var(--text-muted)] font-bold">JOBS-TO-BE-DONE</div>
+            <p class="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed" data-i18n="u3-jtbd">
+              “Khi thấy một con số lạ, tôi muốn đọc lời giải thích dễ hiểu và các gợi ý thói quen nhỏ thay vì cảm giác đang xem bệnh án.”
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 / PROCESS: COMPETITIVE BOUNDARY MATRIX & CORE USER FLOW -->
+    <section id="process" class="space-y-8 md:space-y-10 pt-14 md:pt-16 hairline-t gsap-reveal">
+      <div class="editorial-col space-y-3">
+        <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="proc-tag">[ 03 // QUÁ TRÌNH 0→1 ]</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="proc-title">
+          ĐỐI CHIẾU 6 ỨNG DỤNG &amp; BẢN ĐỒ LUỒNG ĐO
+        </h2>
+        <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="proc-intro">
+          Trước khi dựng màn hình, tôi kiểm tra cách sáu sản phẩm sức khỏe vận hành gồm Instant Heart Rate, Welltory, Apple Health, Samsung Health, Oura và Polar Flow để chốt ranh giới tính năng cho Pulsera.
+        </p>
+      </div>
+
+      <div class="rounded-3xl soft-plate p-6 sm:p-8 space-y-5 text-[#232D38] gsap-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-4">
+          <span class="font-mono text-xs uppercase font-bold text-[#CF254A]" data-i18n="mat-tag">RANH GIỚI CHỈ SỐ TỪ 6 APP THAM CHIẾU</span>
+          <span class="font-mono text-[11px] text-[#5B6976]" data-i18n="mat-sub">Instant Heart Rate · Welltory · Apple Health · Samsung Health · Oura · Polar Flow</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-2">
+            <div class="font-mono text-[11px] font-bold uppercase text-[#CF254A]" data-i18n="m1-tag">01 · CAMERA ĐO TRỰC TIẾP</div>
+            <h3 class="text-base font-bold text-[#232D38]" data-i18n="m1-title">Nhịp tim &amp; chỉ số ước lượng</h3>
+            <p class="text-sm text-[#5B6976] leading-relaxed" data-i18n="m1-desc">
+              Chế độ Fast trả BPM trong 15–30 giây; Advanced bổ sung HRV, Stress, Energy kèm nhãn ghi rõ đây là ước lượng cá nhân.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[11px] font-bold uppercase text-[#232D38]" data-i18n="m2-tag">02 · GHI THỦ CÔNG MINH BẠCH</div>
+            <h3 class="text-base font-bold text-[#232D38]" data-i18n="m2-title">Huyết áp, SpO₂ &amp; Đường huyết</h3>
+            <p class="text-sm text-[#5B6976] leading-relaxed" data-i18n="m2-desc">
+              Không giả lập đo qua camera. Nhóm chỉ số này nằm trong thẻ sổ ghi tay có nhãn Manual entry tách biệt hoàn toàn.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <div class="font-mono text-[11px] font-bold uppercase text-[#232D38]" data-i18n="m3-tag">03 · ĐỒNG HÀNH PHI Y KHOA</div>
+            <h3 class="text-base font-bold text-[#232D38]" data-i18n="m3-title">Care AI &amp; Thói quen 7 ngày</h3>
+            <p class="text-sm text-[#5B6976] leading-relaxed" data-i18n="m3-desc">
+              Hỏi đáp theo 4 chủ đề, quét bữa ăn có khung vàng nhắc kiểm tra dị ứng, và kế hoạch nhỏ giữ nhịp sử dụng mỗi ngày.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl soft-plate-blush p-6 sm:p-8 space-y-5 text-[#232D38] gsap-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-4">
+          <span class="font-mono text-xs uppercase font-bold text-[#CF254A]" data-i18n="flow-tag">LUỒNG ĐO NHỊP TIM CỐT LÕI (CORE FLOW)</span>
+          <span class="font-mono text-[11px] text-[#5B6976]" data-i18n="flow-sub">Bao gồm nhánh khôi phục tín hiệu yếu</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="p-4 rounded-2xl bg-white border border-black/10 space-y-1.5">
+            <span class="font-mono text-[10px] font-bold text-[#CF254A] block">01</span>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-1-t">Trang chủ / FAB</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-1-d">Mở thẳng từ nút Measure heart rate hoặc nút tim giữa thanh đáy.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-black/10 space-y-1.5">
+            <span class="font-mono text-[10px] font-bold text-[#CF254A] block">02</span>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-2-t">Chọn Fast / Advanced</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-2-d">Chọn đo nhanh BPM hoặc đo kèm HRV, Stress và Energy.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-black/10 space-y-1.5">
+            <span class="font-mono text-[10px] font-bold text-[#CF254A] block">03</span>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-3-t">Xin quyền &amp; đặt tay</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-3-d">Giải thích không lưu ảnh, hướng dẫn phủ nhẹ lên camera sau.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-[#F59E0B]/45 space-y-1.5">
+            <span class="font-mono text-[10px] font-bold text-[#B45309] block">04</span>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-4-t">Bắt sóng 3 trạng thái</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-4-d">Xám đang dò, xanh bắt nhịp, vàng cảnh báo giữ ổn định nếu rớt sóng.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-[#CF254A]/35 space-y-1.5">
+            <span class="font-mono text-[10px] font-bold text-[#CF254A] block">05</span>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-5-t">Gắn thẻ &amp; Lưu</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-5-d">Chọn trạng thái (Resting, Walking, Working) rồi lưu vào Lịch sử.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 / FINAL APP DESIGN WALKTHROUGH -->
+    <section id="final-app" class="space-y-14 md:space-y-20 pt-14 md:pt-16 hairline-t gsap-reveal">
+      <div class="editorial-col space-y-3">
+        <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="app-tag">[ 04 // THIẾT KẾ ỨNG DỤNG ]</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="app-title">
+          GIAO DIỆN CHÍNH CỦA PULSERA
+        </h2>
+        <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="app-intro">
+          Toàn bộ giao diện giữ bảng màu sáng #FAFCFD kết hợp đỏ san hô để người dùng mở xem hằng ngày mà không thấy áp lực.
+        </p>
+      </div>
+
+      <!-- 5.1 Home Overview & Manual Log -->
+      <div class="space-y-6">
+        <div class="editorial-col space-y-2.5">
+          <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight" data-i18n="s2-title">
+            01 · Trang chủ dịu mắt và sổ ghi chỉ số
+          </h3>
+          <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s2-desc">
+            Trang chủ đặt số đo mới nhất cùng nút đo ngay trong tầm với. Ngay bên dưới là biểu đồ trung bình 7 ngày, sổ ghi thủ công (Huyết áp, SpO₂, Đường huyết) và màn hình Lịch sử cho phép lọc theo chế độ Fast hoặc Advanced.
+          </p>
+        </div>
+
+        <figure class="space-y-3 gsap-card">
+          <div class="rounded-3xl overflow-hidden soft-plate">
+            <img src="assets/pulsera/scene2-home-overview.webp" alt="Trang chủ Pulsera, biểu đồ nhịp tim 7 ngày, sổ ghi chỉ số thủ công và danh sách lịch sử lần đo" loading="lazy" decoding="async" class="w-full h-auto block">
+          </div>
+          <figcaption class="font-mono text-xs uppercase text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-2">
+            <span data-i18n="s2-cap1">Trang chủ Pulsera · Biểu đồ 7 ngày và sổ ghi chỉ số · Lịch sử lần đo</span>
+            <span class="pulsera-accent" data-i18n="s2-cap2">Nhịp tim · Huyết áp · SpO₂ · Đường huyết</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 5.2 Camera Measurement & Waveform States -->
+      <div class="space-y-8 pt-10 hairline-t">
+        <div class="editorial-col space-y-2.5">
+          <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight" data-i18n="s3-title">
+            02 · Đặt ngón tay lên ống kính sau và đọc sóng nhịp
+          </h3>
+          <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s3-desc">
+            Màn đo hiển thị đường sóng nhịp tim liên tục theo ba màu rõ rệt (xám đang dò, xanh đã bắt nhịp, vàng tín hiệu yếu) để người dùng biết ngay có cần chỉnh tay không, còn nút Stop measurement đặt ở mức phụ để tránh bấm nhầm giữa chừng.
+          </p>
+        </div>
+
+      <!-- Asymmetric 2-Column Visual Showcase: Photoreal Hand + 3-Screen Measure Flow -->
+      <div id="camera-measure-row" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 equal-card-row gsap-card">
+        <figure class="lg:col-span-5 flex flex-col gap-3">
+          <div class="relative rounded-3xl overflow-hidden soft-plate-blush h-full flex items-center justify-center">
+            <img src="assets/pulsera/scene3-camera-hand.webp" alt="Ảnh bàn tay đặt ngón trỏ lên cụm camera sau iPhone" loading="lazy" decoding="async" class="w-full h-auto lg:absolute lg:inset-0 lg:w-full lg:h-full object-cover object-bottom block">
+          </div>
+          <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] self-start" data-i18n="s3-cap-hand">
+            Phủ nhẹ ngón trỏ lên cụm ống kính sau để đọc biến thiên ánh sáng mao mạch
+          </figcaption>
+        </figure>
+
+        <figure class="lg:col-span-7 flex flex-col gap-3">
+          <div class="rounded-3xl overflow-hidden soft-plate h-full flex items-center">
+            <img src="assets/pulsera/scene3-measure-trio.webp" alt="Ba bước đo nhịp tim: chọn chế độ Fast hoặc Advanced, đang đo qua camera và kết quả chi tiết" loading="lazy" decoding="async" class="w-full h-auto block">
+          </div>
+          <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] flex flex-wrap justify-between gap-2 self-start w-full">
+            <span data-i18n="s3-cap-trio1">01 · Chọn Fast / Advanced</span>
+            <span data-i18n="s3-cap-trio2">02 · Đang đo</span>
+            <span class="pulsera-accent" data-i18n="s3-cap-trio3">03 · Kết quả HRV, Stress &amp; Energy</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Zoomed-in 3-State Pulse Waveform Strip + Context Note -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center gsap-card">
+        <figure class="lg:col-span-8 space-y-3">
+          <div class="rounded-3xl overflow-hidden soft-plate">
+            <img src="assets/pulsera/scene3-waveform-trio.webp" alt="Ba trạng thái sóng nhịp tim: Detecting phẳng xám, Signal detected xanh lá và Weak signal màu hổ phách" loading="lazy" decoding="async" class="w-full h-auto block">
+          </div>
+        </figure>
+        <div class="lg:col-span-4 space-y-3">
+          <span class="font-mono text-xs font-bold uppercase pulsera-accent block" data-i18n="s3-sub-tag">HAI CHẾ ĐỘ ĐO &amp; THẺ NGỮ CẢNH</span>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s3-sub-desc">
+            Chế độ Fast trả số BPM nhanh khi bận, còn Advanced ước lượng thêm HRV, Stress và Energy. Thẻ hoạt động vừa làm (Resting, Walking, Working) nằm ngay trên nút Save reading để tuần sau mở lịch sử ra, người dùng vẫn nhớ 84 BPM hôm đó là lúc đang ngồi nghỉ hay vừa đi bộ về.
+          </p>
+        </div>
+      </div>
+      </div>
+      <!-- 5.3 Care AI, 7-Day Plans & Widgets -->
+      <div class="space-y-8 pt-10 hairline-t">
+        <div class="editorial-col space-y-2.5">
+          <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight" data-i18n="s4-title">
+            03 · Care AI, kế hoạch 7 ngày và widget
+          </h3>
+          <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s4-desc">
+            Một lần đo chỉ tốn khoảng 30 giây, phần giữ người dùng quay lại nằm ở những tiện ích dùng trong ngày. Care AI chia sẵn bốn trợ lý theo từng nhóm câu hỏi (tim mạch, tinh thần, dinh dưỡng, vận động) và cho phép chụp ảnh bữa ăn để ước lượng calo, macro, luôn đi kèm khung cảnh báo vàng nhắc kiểm tra lại thành phần và dị ứng.
+          </p>
+        </div>
+
+      <!-- Wide Feature Plate: Care AI + Your Plate + 4 Soft 3D Assistants -->
+      <figure class="space-y-3 gsap-card">
+        <div class="rounded-3xl overflow-hidden soft-plate">
+          <img src="assets/pulsera/scene4-care-ai-meal.webp" alt="Màn hình trò chuyện Care AI, quét ảnh bữa ăn Your plate kèm cảnh báo kiểm tra và 4 trợ lý Soft 3D" loading="lazy" decoding="async" class="w-full h-auto block">
+        </div>
+        <figcaption class="font-mono text-xs uppercase text-[var(--text-muted)] flex flex-wrap justify-between gap-2">
+          <span data-i18n="s4-cap1">Care AI Chat · Your plate (ước lượng calo, macro &amp; cảnh báo kiểm tra) · 4 trợ lý Soft 3D</span>
+          <span class="pulsera-accent" data-i18n="s4-cap1-sub">Heart · Wellbeing · Nutrition · Fitness</span>
+        </figcaption>
+      </figure>
+
+      <!-- 2-Column Plate: 7-Day Plans + Widgets 2x2/4x2 & Edit/Delete Reminders -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 gsap-card">
+        <figure class="space-y-4">
+          <div class="rounded-3xl overflow-hidden soft-plate-blush">
+            <img src="assets/pulsera/scene4-plan-habits.webp" alt="Thử thách tim mạch 7 ngày và danh sách thói quen nhỏ hằng ngày trên Pulsera" loading="lazy" decoding="async" class="w-full h-auto block">
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="s4-c2-title">Thử thách 7 ngày vừa nhịp sống</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="s4-c2-desc">
+              Chia thành từng chặng ngắn (tim mạch, lối sống, vận động, chế độ ăn DASH) gồm bài đọc nhanh và bài tập ngắn, có hộp thoại hỏi xác nhận khi thoát giữa chừng.
+            </p>
+          </div>
+        </figure>
+
+        <figure class="space-y-4">
+          <div class="rounded-3xl overflow-hidden soft-plate">
+            <img src="assets/pulsera/scene4-widgets-reminders.webp" alt="Widget 4x2 hiển thị 4 chỉ số sức khỏe, Widget 2x2 và màn hình chỉnh sửa xóa nhắc nhở" loading="lazy" decoding="async" class="w-full h-auto block">
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="s4-c3-title">Widget màn hình chính &amp; lịch nhắc đo</h3>
+            <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="s4-c3-desc">
+              Widget 4×2 đưa thẳng nhịp tim, huyết áp, SpO₂ và đường huyết ra màn hình chính để xem nhanh không cần mở app, đi kèm luồng tạo, sửa và xóa giờ nhắc hằng ngày.
+            </p>
+          </div>
+        </figure>
+      </div>
+      </div>
+
+      <!-- 5.4 Compact Paywall & Edge Cases (Equal-height 2-col layout) -->
+      <div id="paywall-edges" class="space-y-8 pt-10 hairline-t">
+        <div class="editorial-col space-y-2.5">
+          <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight" data-i18n="s5-title">
+            04 · Gói trả phí gọn và các màn xử lý lỗi
+          </h3>
+          <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s5-desc">
+          Màn Pulsera Plus đặt cả hai gói giá ($39.99/năm và $7.99/tuần đầu) cùng một dòng tóm tắt quyền lợi trong đúng một khung hình không cần cuộn và không nhồi nhãn khuyến mãi ảo. Bên cạnh đó, ba tình huống dễ làm người mới bỏ ngang nhất đều có màn hướng dẫn riêng: xin quyền camera kèm cam kết không lưu ảnh, màn giữ ổn định khi tín hiệu yếu, và trang chủ trống dẫn thẳng vào lần đo đầu.
+          </p>
+        </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 equal-card-row gsap-card">
+        <figure class="lg:col-span-5 flex flex-col gap-3">
+          <div class="relative rounded-3xl overflow-hidden soft-plate-blush h-full flex items-center justify-center">
+            <img src="assets/pulsera/scene5-paywall-plus.webp" alt="Màn hình Pulsera Plus hiển thị gói Yearly $39.99 và Weekly $7.99 gọn trong một khung nhìn" loading="lazy" decoding="async" class="w-full h-auto lg:absolute lg:inset-0 lg:w-full lg:h-full object-cover block">
+          </div>
+          <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] self-start" data-i18n="s5-cap1">
+            Màn hình Pulsera Plus (Yearly $39.99 · Weekly $7.99) gói gọn trong một khung nhìn
+          </figcaption>
+        </figure>
+
+        <figure class="lg:col-span-7 flex flex-col gap-3">
+          <div class="rounded-3xl overflow-hidden soft-plate h-full flex items-center">
+            <img src="assets/pulsera/scene5-edge-states.webp" alt="Ba tình huống xử lý lỗi của Pulsera: xin quyền Camera, khôi phục tín hiệu yếu và Trang chủ khi chưa có dữ liệu" loading="lazy" decoding="async" class="w-full h-auto block">
+          </div>
+          <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] self-start" data-i18n="s5-cap2">
+            Xin quyền Camera (không lưu ảnh) · Khôi phục tín hiệu yếu · Trang chủ khi chưa có lần đo
+          </figcaption>
+        </figure>
+      </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 / INSTANT INTERACTIVE PULSERA PROTOTYPE (0MS LOAD) -->
+    <section id="prototype" class="space-y-8 md:space-y-10 pt-14 md:pt-16 hairline-t gsap-reveal">
+      <div class="editorial-col space-y-2.5">
+        <div class="font-mono text-xs uppercase tracking-mono pulsera-accent font-bold" data-i18n="proto-tag">[ 05 // DÙNG THỬ TƯƠNG TÁC ]</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="proto-title">
+          BẤM THỬ TRỰC TIẾP TRÊN MÀN HÌNH PULSERA
+        </h2>
+        <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="proto-desc">
+          Bản tương tác dựng trực tiếp từ các màn hình thật của Pulsera để bấm thử mượt ngay trên trang mà không phải chờ tải file nhúng nặng. Bạn có thể cuộn Trang chủ, bấm đo nhịp tim giả lập, mở Care AI hoặc chuyển nhanh từng luồng bên phải. Khi app lên App Store, khu vực này sẽ gắn thêm đường dẫn tải trực tiếp.
+        </p>
+      </div>
+
+      <div class="rounded-3xl soft-plate-blush p-5 sm:p-8 lg:p-10 gsap-card">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Interactive iPhone Device -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="proto-phone-frame w-[312px] sm:w-[348px] h-[655px] sm:h-[733px] shrink-0">
+              <div class="proto-phone-inner" id="pulsera-proto-phone">
+                <!-- Fixed iOS Status Bar & Dynamic Island (matches 402x59 System Bar aspect) -->
+                <div id="proto-statusbar" class="proto-statusbar" aria-hidden="true">
+                  <span class="font-sans text-[12px] sm:text-[13px] font-bold tracking-tight leading-none text-[#11161D] w-[28%] text-center">9:41</span>
+                  <div class="w-[31%] h-[58%] rounded-full bg-black shrink-0"></div>
+                  <div class="w-[28%] flex items-center justify-center gap-1.5 text-[#11161D]">
+                    <svg class="w-3.5 h-2.5" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.5" y="5" width="3" height="7" rx="0.8"/><rect x="9" y="3" width="3" height="9" rx="0.8"/><rect x="13.5" y="0.5" width="3" height="11.5" rx="0.8"/></svg>
+                    <svg class="w-3.5 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+                    <span class="w-5 h-2.5 rounded-[3px] border border-[#11161D]/75 p-[1px] inline-flex items-center"><span class="w-full h-full rounded-[1.5px] bg-[#11161D]"></span></span>
+                  </div>
+                </div>
+
+                <!-- Scrollable App Screen Viewport -->
+                <div class="proto-viewport" id="proto-screen-viewport" data-lenis-prevent>
+                  <div class="proto-screen-wrap" id="proto-screen-stage">
+                    <img id="proto-screen-img" class="proto-screen-img" src="assets/pulsera/proto/home.webp" alt="Pulsera interactive screen" decoding="async">
+                    <!-- Dynamic hotspots & live measure overlays injected by JS -->
+                    <div id="proto-hotspot-layer" class="absolute inset-0 z-20"></div>
+                  </div>
+                </div>
+
+                <!-- Sticky Save CTA Bar for scrollable Result screen -->
+                <div id="proto-result-sticky" class="hidden relative z-35 bg-white/95 backdrop-blur border-t border-black/5 px-4 pt-3 pb-2 shrink-0">
+                  <button type="button" id="proto-save-reading-btn" class="w-full py-3 rounded-2xl bg-[#CF254A] hover:bg-[#B81E40] text-white font-sans text-sm font-semibold transition-colors cursor-pointer">
+                    Save reading
+                  </button>
+                  <div class="w-28 h-1 rounded-full bg-[#232D38]/85 mx-auto mt-2.5" aria-hidden="true"></div>
+                </div>
+
+                <!-- Floating Rounded Pill Bottom Tab Bar (matches Figma Home/Care/Plan/Settings) -->
+                <nav id="proto-tabbar" class="proto-tabbar" aria-label="Pulsera App Navigation">
+                  <button type="button" class="proto-tab-btn" data-proto-tab="home" aria-current="page">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 16.2s-2.6-1.7-2.6-3.3a1.5 1.5 0 0 1 2.6-1 1.5 1.5 0 0 1 2.6 1c0 1.6-2.6 3.3-2.6 3.3z" stroke-width="1.5"/></svg>
+                    <span>Home</span>
+                  </button>
+                  <button type="button" class="proto-tab-btn" data-proto-tab="care">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 12.7s-2.3-1.5-2.3-2.9a1.35 1.35 0 0 1 2.3-.9 1.35 1.35 0 0 1 2.3.9c0 1.4-2.3 2.9-2.3 2.9z" stroke-width="1.5"/></svg>
+                    <span>Care AI</span>
+                  </button>
+                  <div class="flex justify-center">
+                    <button type="button" class="proto-fab-btn" data-proto-goto="mode" title="Measure heart rate" aria-label="Measure heart rate">
+                      <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 7.572"/><path d="M7.5 12h2l1.2-2.2 1.8 4.4 1.3-2.2h2.7" stroke-width="1.8"/></svg>
+                    </button>
+                  </div>
+                  <button type="button" class="proto-tab-btn" data-proto-tab="plan-hub">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M12 10v5M9.5 12.5h5"/></svg>
+                    <span>Plan</span>
+                  </button>
+                  <button type="button" class="proto-tab-btn" data-proto-tab="settings">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.74 0-1.25.4-1.51 1z"/></svg>
+                    <span>Settings</span>
+                  </button>
+                </nav>
+
+                <!-- In-phone confirmation toast -->
+                <div id="proto-toast" role="status" aria-live="polite" class="pointer-events-none absolute top-14 left-4 right-4 z-50 px-3.5 py-2.5 rounded-2xl bg-[#232D38] text-white text-xs font-sans font-medium text-center shadow-lg opacity-0 -translate-y-2 transition-all duration-200"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flow Switcher & Release Placeholder -->
+          <div class="lg:col-span-6 space-y-6 text-[#232D38]">
+            <div class="space-y-2">
+              <span class="font-mono text-[11px] uppercase font-bold tracking-mono text-[#CF254A] block" id="proto-current-label">Đang xem · Trang chủ Pulsera</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#232D38]" data-i18n="proto-panel-title">CHUYỂN NHANH CÁC LUỒNG CHÍNH</h3>
+              <p class="text-sm sm:text-base text-[#5B6976] leading-relaxed" data-i18n="proto-panel-desc">
+                Nhấn trực tiếp vào từng nút hoặc thẻ trên màn hình điện thoại bên cạnh để đi hết một vòng đo nhịp tim, gắn thẻ hoạt động, lưu lịch sử, hỏi Care AI hoặc xem màn Pulsera Plus.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs uppercase font-bold">
+              <button type="button" data-proto-goto="home" aria-pressed="true" class="proto-pill text-left px-4 py-3 rounded-xl cursor-pointer flex items-center justify-between" data-i18n="proto-btn-home">
+                <span>01 · Trang chủ</span><span>→</span>
+              </button>
+              <button type="button" data-proto-goto="mode" aria-pressed="false" class="proto-pill text-left px-4 py-3 rounded-xl cursor-pointer flex items-center justify-between" data-i18n="proto-btn-measure">
+                <span>02 · Đo nhịp tim</span><span>→</span>
+              </button>
+              <button type="button" data-proto-goto="care" aria-pressed="false" class="proto-pill text-left px-4 py-3 rounded-xl cursor-pointer flex items-center justify-between" data-i18n="proto-btn-care">
+                <span>03 · Care AI</span><span>→</span>
+              </button>
+              <button type="button" data-proto-goto="plan-hub" aria-pressed="false" class="proto-pill text-left px-4 py-3 rounded-xl cursor-pointer flex items-center justify-between" data-i18n="proto-btn-plan">
+                <span>04 · Kế hoạch 7 ngày</span><span>→</span>
+              </button>
+              <button type="button" data-proto-goto="paywall" aria-pressed="false" class="proto-pill text-left px-4 py-3 rounded-xl cursor-pointer flex items-center justify-between sm:col-span-2" data-i18n="proto-btn-plus">
+                <span>05 · Gói Pulsera Plus</span><span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 / DESKTOP LANDING PAGE (1920PX) -->
+    <section id="landing-page" class="space-y-10 md:space-y-12 pt-14 md:pt-16 hairline-t gsap-reveal">
+      <div class="editorial-col space-y-2.5">
+        <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="s6-tag">[ 06 // LANDING PAGE 1920PX ]</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="s6-title">
+          TRANG GIỚI THIỆU TRÊN DESKTOP
+        </h2>
+        <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s6-desc">
+          Trang web 1920px giữ bố cục thoáng với ảnh đời thường làm chủ đạo. Các khối giới thiệu đặt trực tiếp widget, thẻ chỉ số Advanced và hội thoại Care AI thật từ trong app để người xem thấy rõ giao diện trước khi cài, khép lại bằng khung cảnh đi bộ buổi sáng ngay trên cụm nút App Store và Google Play.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a id="lp-demo-cta" href="https://emoji-mono-02941453.figma.site" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#CF254A] hover:bg-[#B81E40] text-white font-mono text-xs uppercase tracking-mono font-bold transition-colors shadow-sm">
+            <span data-i18n="s6-demo-btn">Xem bản demo web tương tác</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+          <span class="font-mono text-[11px] uppercase text-[var(--text-muted)]" data-i18n="s6-demo-note">
+            Bản web xem trước · Sẽ cập nhật tên miền chính thức khi ra mắt
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 / UNIFIED DESIGN SYSTEM -->
+    <section id="design-system" class="space-y-8 pt-14 md:pt-16 hairline-t gsap-reveal">
+      <div class="editorial-col space-y-2.5">
+        <span class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] block" data-i18n="s7-tag">[ 07 // HỆ THỐNG THIẾT KẾ ]</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight" data-i18n="s7-title">BẢNG MÀU VÀ THANG CHỮ DÙNG CHUNG</h2>
+        <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s7-desc">
+          Cả Mobile App lẫn Desktop Landing Page dùng chung bộ chữ Plus Jakarta Sans theo thang bội 8 (30 kiểu chữ) và hệ màu đã kiểm tra độ tương phản tĩnh: nút đỏ chữ trắng 5.23:1, chữ phụ trên nền 5.48:1 và chữ chính trên thẻ trắng 13.96:1.
+        </p>
+      </div>
+
+      <div class="editorial-col grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs gsap-card">
+        <div class="p-4 rounded-2xl border border-black/10 bg-[#FAFCFD] text-[#232D38]">
+          <span class="font-bold block">#FAFCFD</span>
+          <span class="text-[10px] text-[#5B6976] block mt-1" data-i18n="c1-desc">Nền chính</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-black/10 bg-[#FFFFFF] text-[#232D38]">
+          <span class="font-bold block">#FFFFFF</span>
+          <span class="text-[10px] text-[#5B6976] block mt-1" data-i18n="c2-desc">Thẻ chỉ số</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-black/10 bg-[#F3F6F8] text-[#232D38]">
+          <span class="font-bold block">#F3F6F8</span>
+          <span class="text-[10px] text-[#5B6976] block mt-1" data-i18n="c3-desc">Khối nhập phụ</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-white/10 bg-[#232D38] text-white">
+          <span class="font-bold block">#232D38</span>
+          <span class="text-[10px] text-neutral-300 block mt-1" data-i18n="c4-desc">Chữ &amp; số BPM</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-black/10 bg-[#CF254A] text-white">
+          <span class="font-bold block">#CF254A</span>
+          <span class="text-[10px] text-rose-100 block mt-1" data-i18n="c5-desc">Nút chính · 5.23:1</span>
+        </div>
+        <div class="p-4 rounded-2xl border border-black/10 bg-[#FF4568] text-white">
+          <span class="font-bold block">#FF4568</span>
+          <span class="text-[10px] text-rose-100 block mt-1" data-i18n="c6-desc">Nhấn tim &amp; FAB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 / LEARNINGS, WHAT'S NEXT & PERSONAL SIGN-OFF -->
+    <section id="learnings" class="space-y-12 pt-14 md:pt-16 hairline-t gsap-reveal">
+      <div class="editorial-col space-y-8">
+        <div class="space-y-2.5">
+          <span class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] block" data-i18n="learn-tag">[ 08 // ĐÚC KẾT &amp; HƯỚNG ĐI ]</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="learn-title">ĐIỀU TÔI RÚT RA SAU DỰ ÁN</h2>
+        </div>
+
+        <div class="space-y-6">
+          <div class="space-y-1.5">
+            <h3 class="text-lg font-bold" data-i18n="lrn-1-t">Trung thực với giới hạn phần cứng giúp giữ niềm tin lâu dài</h3>
+            <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="lrn-1-d">
+              Người dùng sức khỏe rất nhạy cảm với những con số sai lệch. Tách bạch rõ chỉ số camera đo được khỏi phần nhập thủ công và nói thẳng Care AI không thay thế bác sĩ tạo cảm giác tin cậy ngay từ lần mở đầu tiên.
+            </p>
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-lg font-bold" data-i18n="lrn-2-t">Giá trị giữ chân nằm ngoài 30 giây đặt tay lên ống kính</h3>
+            <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="lrn-2-d">
+              Thẻ ngữ cảnh lúc lưu, widget ngay trên màn hình chính và thói quen 7 ngày ngắn giúp việc kiểm tra nhịp tim không chỉ dừng ở một công cụ đo rời rạc mà trở thành một phần gọn nhẹ của sinh hoạt hằng ngày.
+            </p>
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-lg font-bold" data-i18n="lrn-3-t">Gom hệ thống chữ và màu App lẫn Web từ đầu giảm rất nhiều công bàn giao</h3>
+            <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="lrn-3-d">
+              Khi Landing Page 1920px dùng chung thang chữ bội 8 và bảng màu Soft Depth với ứng dụng, trang web tự nhiên mang đúng nhịp của sản phẩm mà không tốn thêm một lớp minh họa tách rời.
+            </p>
+          </div>
+        </div>
+
+        <!-- What's Next -->
+        <div class="pt-8 hairline-t space-y-4">
+          <h3 class="text-xl font-bold uppercase tracking-tight" data-i18n="next-title">BƯỚC TIẾP THEO KHI RA MẮT</h3>
+          <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+            <li data-i18n="next-1">• Bàn giao đầy đủ bản dựng iOS/Android cùng Landing Page để đội kỹ thuật Marchi Lab hoàn thiện phát hành store.</li>
+            <li data-i18n="next-2">• Theo dõi tỷ lệ đo thành công ngay lần đầu và tần suất gắn thẻ hoạt động khi mở bản thử nghiệm người dùng thật.</li>
+            <li data-i18n="next-3">• Cập nhật liên kết tải trực tiếp trên App Store ngay tại khu vực dùng thử khi ứng dụng chính thức lên kệ.</li>
+          </ul>
+        </div>
+
+        <!-- Personal Sign-Off -->
+        <div class="pt-8 hairline-t">
+          <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="signoff-text">
+            Cảm ơn bạn đã dành thời gian đọc đến đây. Hy vọng câu chuyện thiết kế Pulsera mang lại góc nhìn rõ ràng về cách tôi suy nghĩ từ giới hạn phần cứng đến từng điểm chạm sản phẩm.
+          </p>
+        </div>
+      </div>
+    </section>
+
+      </div><!-- /main editorial column -->
+    </div><!-- /2-zone flex layout -->
+
+    <!-- CALLOUT CONTACT & COPY EMAIL -->
+    <section class="pt-10 pb-4 hairline-t gsap-reveal">
+      <div class="p-8 sm:p-10 rounded-2xl hairline-all bg-[var(--bg-secondary)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-mono text-[var(--accent-display)] flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent-display)]"></span>
+            <span data-i18n="cs-contact-tag">[ HỢP TÁC &amp; TRAO ĐỔI // GET IN TOUCH ]</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]" data-i18n="cs-contact-title">
+            BẠN CẦN PRODUCT DESIGNER CHO DỰ ÁN?
+          </h3>
+          <p class="text-sm sm:text-base text-[var(--text-muted)] max-w-xl leading-relaxed" data-i18n="cs-contact-desc">
+            Mình luôn sẵn sàng trao đổi về cơ hội hợp tác, thiết kế sản phẩm hoặc chia sẻ góc nhìn chuyên môn.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
+          <button onclick="if(window.copyEmail){window.copyEmail(this);}" class="slot-roll-btn group relative overflow-hidden px-5 py-3 rounded-xl hairline-all bg-[var(--text-primary)] text-[var(--bg-primary)] transition-all duration-300 font-mono text-xs uppercase tracking-mono font-bold flex items-center gap-2.5 cursor-pointer shrink-0 shadow-sm" title="Sao chép email mr.tru.designer@gmail.com">
+            <span class="slot-icon w-3.5 h-3.5 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="slot-roller">
+              <span class="slot-line slot-line-default" data-i18n="btn-copy-email">Sao chép địa chỉ email</span>
+              <span class="slot-line slot-line-hover text-[var(--accent-display)] font-mono font-semibold">mr.tru.designer@gmail.com ↗</span>
+              <span class="slot-line slot-line-success text-[#34D399] font-mono font-bold" data-i18n="btn-copied-email">✓ Đã sao chép email!</span>
+            </span>
+          </button>
+          <a href="mailto:mr.tru.designer@gmail.com" class="px-5 py-3 rounded-xl hairline-all bg-transparent hover:bg-[var(--surface-hover)] transition-all font-mono text-xs uppercase tracking-mono font-bold flex items-center gap-2 text-[var(--text-primary)]">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn-send-mail">Gửi thư</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER NAV -->
+    <section class="pt-12 hairline-t flex flex-col sm:flex-row items-center justify-between gap-6 font-mono text-xs uppercase tracking-mono">
+      <a href="/" class="flex items-center gap-2 hover:underline magnetic-btn">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span data-i18n="foot-back">VỀ TRANG CHỦ</span>
+      </a>
+      <a href="/shortpeek" class="px-6 py-3 rounded hairline-all bg-[var(--text-primary)] text-[var(--bg-primary)] font-bold flex items-center gap-2 hover:opacity-90 magnetic-btn page-next-link">
+        <span data-i18n="foot-next">DỰ ÁN TIẾP THEO: SHORTPEEK</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    // 1. Lenis Smooth Scroll
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      smoothWheel: true
+    });
+
+    gsap.registerPlugin(ScrollTrigger);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    function refreshLayoutEngine() {
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      if (typeof lenis !== 'undefined' && lenis && typeof lenis.resize === 'function') lenis.resize();
+    }
+
+    // 2. Instant 0ms Native Pulsera App Prototype Engine
+    const PROTO_SCREENS = {
+      home: {
+        img: 'assets/pulsera/proto/home.webp',
+        tabbar: true,
+        activeTab: 'home',
+        group: 'home',
+        labelVi: 'Đang xem · Trang chủ Pulsera',
+        labelEn: 'Viewing · Pulsera Home'
+      },
+      mode: {
+        img: 'assets/pulsera/proto/hr-mode.webp',
+        tabbar: false,
+        group: 'mode',
+        labelVi: 'Đang xem · Chọn chế độ đo',
+        labelEn: 'Viewing · Measurement mode'
+      },
+      measure: {
+        img: 'assets/pulsera/proto/hr-measure.webp',
+        tabbar: false,
+        group: 'mode',
+        labelVi: 'Đang xem · Đo qua camera sau',
+        labelEn: 'Viewing · Camera reading'
+      },
+      result: {
+        img: 'assets/pulsera/proto/hr-result.webp?v=2',
+        tabbar: false,
+        resultSticky: true,
+        group: 'mode',
+        labelVi: 'Đang xem · Kết quả & ngữ cảnh',
+        labelEn: 'Viewing · Reading & context'
+      },
+      history: {
+        img: 'assets/pulsera/proto/history.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Lịch sử lần đo',
+        labelEn: 'Viewing · Saved readings'
+      },
+      'bp-overview': {
+        img: 'assets/pulsera/proto/bp-overview.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Huyết áp (Tổng quan)',
+        labelEn: 'Viewing · Blood pressure overview'
+      },
+      'bp-trends': {
+        img: 'assets/pulsera/proto/bp-trends.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Xu hướng huyết áp',
+        labelEn: 'Viewing · Blood pressure trends'
+      },
+      'bp-history': {
+        img: 'assets/pulsera/proto/bp-history.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Lịch sử huyết áp',
+        labelEn: 'Viewing · Blood pressure history'
+      },
+      'bp-add': {
+        img: 'assets/pulsera/proto/bp-add.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Nhập huyết áp thủ công',
+        labelEn: 'Viewing · Log blood pressure'
+      },
+      'spo2-overview': {
+        img: 'assets/pulsera/proto/spo2-overview.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · SpO₂ (Tổng quan)',
+        labelEn: 'Viewing · Blood oxygen overview'
+      },
+      'spo2-trends': {
+        img: 'assets/pulsera/proto/spo2-trends.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Xu hướng SpO₂',
+        labelEn: 'Viewing · Blood oxygen trends'
+      },
+      'spo2-history': {
+        img: 'assets/pulsera/proto/spo2-history.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Lịch sử SpO₂',
+        labelEn: 'Viewing · Blood oxygen history'
+      },
+      'spo2-add': {
+        img: 'assets/pulsera/proto/spo2-add.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Nhập SpO₂ thủ công',
+        labelEn: 'Viewing · Log blood oxygen'
+      },
+      'glucose-overview': {
+        img: 'assets/pulsera/proto/glucose-overview.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Đường huyết (Tổng quan)',
+        labelEn: 'Viewing · Blood glucose overview'
+      },
+      'glucose-trends': {
+        img: 'assets/pulsera/proto/glucose-trends.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Xu hướng đường huyết',
+        labelEn: 'Viewing · Blood glucose trends'
+      },
+      'glucose-history': {
+        img: 'assets/pulsera/proto/glucose-history.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Lịch sử đường huyết',
+        labelEn: 'Viewing · Blood glucose history'
+      },
+      'glucose-add': {
+        img: 'assets/pulsera/proto/glucose-add.webp',
+        tabbar: false,
+        group: 'home',
+        labelVi: 'Đang xem · Nhập đường huyết thủ công',
+        labelEn: 'Viewing · Log blood glucose'
+      },
+      care: {
+        img: 'assets/pulsera/proto/care-hub.webp',
+        tabbar: true,
+        activeTab: 'care',
+        group: 'care',
+        labelVi: 'Đang xem · Care AI',
+        labelEn: 'Viewing · Care AI'
+      },
+      'care-chat': {
+        img: 'assets/pulsera/proto/care-chat.webp',
+        tabbar: false,
+        group: 'care',
+        labelVi: 'Đang xem · Trợ lý Heart health AI',
+        labelEn: 'Viewing · Heart health AI'
+      },
+      'care-plate': {
+        img: 'assets/pulsera/proto/care-plate.webp',
+        tabbar: false,
+        group: 'care',
+        labelVi: 'Đang xem · Quét bữa ăn Your plate',
+        labelEn: 'Viewing · Your plate'
+      },
+      'plan-hub': {
+        img: 'assets/pulsera/proto/plan-hub.webp?v=2',
+        tabbar: true,
+        activeTab: 'plan-hub',
+        group: 'plan-hub',
+        labelVi: 'Đang xem · Kế hoạch',
+        labelEn: 'Viewing · Plan'
+      },
+      plan: {
+        img: 'assets/pulsera/proto/plan.webp?v=2',
+        tabbar: false,
+        group: 'plan-hub',
+        labelVi: 'Đang xem · Kế hoạch 7 ngày',
+        labelEn: 'Viewing · 7-day heart plan'
+      },
+      'plan-tasks': {
+        img: 'assets/pulsera/proto/plan-tasks.webp',
+        tabbar: false,
+        group: 'plan-hub',
+        labelVi: 'Đang xem · Nhiệm vụ trong ngày',
+        labelEn: 'Viewing · Today steps'
+      },
+      settings: {
+        img: 'assets/pulsera/proto/settings.webp?v=2',
+        tabbar: true,
+        activeTab: 'settings',
+        group: 'settings',
+        labelVi: 'Đang xem · Cài đặt',
+        labelEn: 'Viewing · Settings'
+      },
+      'settings-signin': {
+        img: 'assets/pulsera/proto/settings-signin.webp',
+        tabbar: false,
+        group: 'settings',
+        labelVi: 'Đang xem · Đăng nhập tài khoản',
+        labelEn: 'Viewing · Sign in'
+      },
+      'settings-profile': {
+        img: 'assets/pulsera/proto/settings-profile.webp',
+        tabbar: false,
+        group: 'settings',
+        labelVi: 'Đang xem · Hồ sơ cá nhân',
+        labelEn: 'Viewing · My profile'
+      },
+      'settings-reminders': {
+        img: 'assets/pulsera/proto/settings-reminders.webp',
+        tabbar: false,
+        group: 'settings',
+        labelVi: 'Đang xem · Nhắc nhở hằng ngày',
+        labelEn: 'Viewing · Daily reminders'
+      },
+      'settings-widgets': {
+        img: 'assets/pulsera/proto/settings-widgets.webp',
+        tabbar: false,
+        group: 'settings',
+        labelVi: 'Đang xem · Widget màn hình chính',
+        labelEn: 'Viewing · Home screen widgets'
+      },
+      'settings-rate': {
+        img: 'assets/pulsera/proto/settings-rate.webp',
+        tabbar: false,
+        group: 'settings',
+        labelVi: 'Đang xem · Đánh giá Pulsera',
+        labelEn: 'Viewing · Rate Pulsera'
+      },
+      'settings-help': {
+        img: 'assets/pulsera/proto/settings-help.webp',
+        tabbar: false,
+        group: 'settings',
+        labelVi: 'Đang xem · Trợ giúp & Câu hỏi thường gặp',
+        labelEn: 'Viewing · Help & FAQs'
+      },
+      'settings-privacy': {
+        img: 'assets/pulsera/proto/settings-privacy.webp',
+        tabbar: false,
+        group: 'settings',
+        labelVi: 'Đang xem · Chính sách bảo mật',
+        labelEn: 'Viewing · Privacy Policy'
+      },
+      'settings-terms': {
+        img: 'assets/pulsera/proto/settings-terms.webp',
+        tabbar: false,
+        group: 'settings',
+        labelVi: 'Đang xem · Điều khoản sử dụng',
+        labelEn: 'Viewing · Terms of Use'
+      },
+      paywall: {
+        img: 'assets/pulsera/proto/paywall.webp',
+        tabbar: false,
+        group: 'paywall',
+        labelVi: 'Đang xem · Gói Pulsera Plus',
+        labelEn: 'Viewing · Pulsera Plus'
+      }
+    };
+
+    const protoState = {
+      screen: 'home',
+      prevScreen: 'home',
+      selectedMode: 'fast',
+      selectedContext: 'Resting',
+      measureInterval: null,
+      measureTimeout: null,
+      toastTimeout: null
+    };
+
+    const protoStatusbar = document.getElementById('proto-statusbar');
+    const protoViewport = document.getElementById('proto-screen-viewport');
+    const protoImg = document.getElementById('proto-screen-img');
+    const protoHotspotLayer = document.getElementById('proto-hotspot-layer');
+    const protoTabbar = document.getElementById('proto-tabbar');
+    const protoResultSticky = document.getElementById('proto-result-sticky');
+    const protoSaveBtn = document.getElementById('proto-save-reading-btn');
+    const protoToast = document.getElementById('proto-toast');
+    const protoCurrentLabel = document.getElementById('proto-current-label');
+
+    function clearMeasureTimers() {
+      if (protoState.measureInterval) {
+        clearInterval(protoState.measureInterval);
+        protoState.measureInterval = null;
+      }
+      if (protoState.measureTimeout) {
+        clearTimeout(protoState.measureTimeout);
+        protoState.measureTimeout = null;
+      }
+    }
+
+    function showProtoToast(viMsg, enMsg) {
+      if (!protoToast) return;
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'vi';
+      protoToast.textContent = lang === 'en' ? enMsg : viMsg;
+      protoToast.classList.remove('opacity-0', '-translate-y-2');
+      protoToast.classList.add('opacity-100', 'translate-y-0');
+      if (protoState.toastTimeout) clearTimeout(protoState.toastTimeout);
+      protoState.toastTimeout = setTimeout(() => {
+        protoToast.classList.remove('opacity-100', 'translate-y-0');
+        protoToast.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    function updateProtoLabel() {
+      const cfg = PROTO_SCREENS[protoState.screen];
+      if (!cfg || !protoCurrentLabel) return;
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'vi';
+      protoCurrentLabel.textContent = lang === 'en' ? cfg.labelEn : cfg.labelVi;
+    }
+
+    function renderHotspot(cfg) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'proto-hotspot' + (cfg.selected ? ' is-selected' : '');
+      btn.style.top = cfg.top;
+      btn.style.left = cfg.left;
+      btn.style.width = cfg.width;
+      btn.style.height = cfg.height;
+      if (cfg.rounded) btn.style.borderRadius = cfg.rounded;
+      btn.setAttribute('aria-label', cfg.label);
+      if (cfg.testId) btn.setAttribute('data-proto-hotspot', cfg.testId);
+      btn.addEventListener('click', cfg.onClick);
+      return btn;
+    }
+
+    function buildScreenHotspots(screenId) {
+      if (!protoHotspotLayer) return;
+      protoHotspotLayer.innerHTML = '';
+
+      if (screenId === 'home') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '2.2%', left: '72%', width: '24%', height: '2.2%', rounded: '9999px',
+          label: 'Open Pulsera Plus', testId: 'home-plus',
+          onClick: () => goToProtoScreen('paywall')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '13.4%', left: '10%', width: '80%', height: '2.8%', rounded: '16px',
+          label: 'Measure heart rate', testId: 'home-measure',
+          onClick: () => goToProtoScreen('mode')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '40.5%', left: '46%', width: '28%', height: '2.0%', rounded: '8px',
+          label: 'View history', testId: 'home-history',
+          onClick: () => goToProtoScreen('history')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '50.5%', left: '6%', width: '68%', height: '3.15%', rounded: '14px',
+          label: 'View Blood pressure', testId: 'home-bp',
+          onClick: () => goToProtoScreen('bp-overview')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '50.5%', left: '75%', width: '17%', height: '3.15%', rounded: '9999px',
+          label: 'Log Blood pressure', testId: 'home-bp-add',
+          onClick: () => goToProtoScreen('bp-add')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '53.7%', left: '6%', width: '68%', height: '3.15%', rounded: '14px',
+          label: 'View Blood oxygen', testId: 'home-spo2',
+          onClick: () => goToProtoScreen('spo2-overview')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '53.7%', left: '75%', width: '17%', height: '3.15%', rounded: '9999px',
+          label: 'Log Blood oxygen', testId: 'home-spo2-add',
+          onClick: () => goToProtoScreen('spo2-add')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '56.9%', left: '6%', width: '68%', height: '3.15%', rounded: '14px',
+          label: 'View Blood glucose', testId: 'home-glucose',
+          onClick: () => goToProtoScreen('glucose-overview')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '56.9%', left: '75%', width: '17%', height: '3.15%', rounded: '9999px',
+          label: 'Log Blood glucose', testId: 'home-glucose-add',
+          onClick: () => goToProtoScreen('glucose-add')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '68.6%', left: '4%', width: '36%', height: '2.2%', rounded: '8px',
+          label: 'Explore habits', testId: 'home-habits',
+          onClick: () => goToProtoScreen('plan-hub')
+        }));
+      } else if (screenId === 'mode') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '43.0%', left: '4%', width: '14%', height: '6.5%', rounded: '9999px',
+          label: 'Close measurement mode', testId: 'mode-close',
+          onClick: () => goToProtoScreen('home')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '50.0%', left: '6%', width: '88%', height: '14.5%', rounded: '18px',
+          label: 'Select Fast mode', selected: protoState.selectedMode === 'fast', testId: 'mode-fast',
+          onClick: () => { protoState.selectedMode = 'fast'; buildScreenHotspots('mode'); }
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '65.8%', left: '6%', width: '88%', height: '15.5%', rounded: '18px',
+          label: 'Select Advanced Plus mode', selected: protoState.selectedMode === 'advanced', testId: 'mode-advanced',
+          onClick: () => { protoState.selectedMode = 'advanced'; buildScreenHotspots('mode'); }
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '84.2%', left: '26%', width: '48%', height: '4.5%', rounded: '10px',
+          label: 'Explore Plus features', testId: 'mode-plus',
+          onClick: () => goToProtoScreen('paywall')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+          label: 'Continue to camera reading', testId: 'mode-continue',
+          onClick: () => goToProtoScreen('measure')
+        }));
+      } else if (screenId === 'measure') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '7.5%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+          label: 'Back to Home', testId: 'measure-back',
+          onClick: () => goToProtoScreen('home')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '91.0%', left: '5.5%', width: '89%', height: '6.5%', rounded: '18px',
+          label: 'Stop measurement', testId: 'measure-stop',
+          onClick: () => goToProtoScreen('home')
+        }));
+
+        const bpmCard = document.createElement('div');
+        bpmCard.className = 'pointer-events-none absolute z-15 flex flex-col items-center justify-center rounded-xl';
+        bpmCard.style.cssText = 'top:36.8%;left:22%;width:56%;height:11.2%;background:#FFF0F3;';
+        bpmCard.innerHTML = '<span id="proto-live-bpm" style="font-family:Plus Jakarta Sans,sans-serif;font-size:44px;line-height:1;font-weight:800;color:#232D38;letter-spacing:-0.03em;">72</span>';
+        protoHotspotLayer.appendChild(bpmCard);
+
+        const stepCover = document.createElement('div');
+        stepCover.className = 'pointer-events-none absolute z-15 flex items-center justify-center';
+        stepCover.style.cssText = 'top:49.5%;left:14%;width:72%;height:4.2%;background:#FFEFF3;';
+        stepCover.innerHTML = '<span id="proto-live-step" style="font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:#232D38;">Step 1 of 3 · Detecting finger</span>';
+        protoHotspotLayer.appendChild(stepCover);
+
+        const barWrap = document.createElement('div');
+        barWrap.className = 'pointer-events-none absolute z-15 overflow-hidden rounded-full';
+        barWrap.style.cssText = 'top:54.9%;left:11%;width:78%;height:6px;background:rgba(207,37,74,0.16);';
+        barWrap.innerHTML = '<div id="proto-live-bar" style="width:14%;height:100%;background:#FF3860;border-radius:9999px;transition:width 0.3s ease;"></div>';
+        protoHotspotLayer.appendChild(barWrap);
+
+        const waveBox = document.createElement('div');
+        waveBox.className = 'pointer-events-none absolute z-15 flex items-center justify-center rounded-lg';
+        waveBox.style.cssText = 'top:75.8%;left:9%;width:82%;height:6.2%;background:#EDF9F0;';
+        waveBox.innerHTML = '<svg viewBox="0 0 220 34" class="w-full h-full" fill="none"><path class="proto-wave-path" d="M2 20 L34 20 L42 15 L48 20 L55 8 L63 29 L70 16 L76 20 L114 20 L122 14 L128 20 L135 6 L143 30 L150 15 L156 20 L218 20" stroke="#15803D" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        protoHotspotLayer.appendChild(waveBox);
+
+        const beats = [72, 75, 73, 76, 74, 74];
+        const steps = [
+          'Step 1 of 3 · Detecting finger',
+          'Step 2 of 3 · Reading pulse',
+          'Step 2 of 3 · Steady signal',
+          'Step 3 of 3 · Checking HRV',
+          'Step 3 of 3 · Almost done',
+          'Reading complete · 74 BPM'
+        ];
+        let tick = 0;
+        protoState.measureInterval = setInterval(() => {
+          tick++;
+          const bpmEl = document.getElementById('proto-live-bpm');
+          const stepEl = document.getElementById('proto-live-step');
+          const barEl = document.getElementById('proto-live-bar');
+          if (bpmEl && tick < beats.length) bpmEl.textContent = String(beats[tick]);
+          if (stepEl && tick < steps.length) stepEl.textContent = steps[tick];
+          if (barEl) barEl.style.width = `${Math.min(100, 18 + tick * 17)}%`;
+          if (tick >= 5) {
+            clearMeasureTimers();
+            protoState.measureTimeout = setTimeout(() => {
+              if (protoState.screen === 'measure') goToProtoScreen('result');
+            }, 350);
+          }
+        }, 480);
+      } else if (screenId === 'result') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '3.0%', left: '4%', width: '13%', height: '2.6%', rounded: '9999px',
+          label: 'Back to Home', testId: 'result-back',
+          onClick: () => goToProtoScreen('home')
+        }));
+
+        const ctxPills = [
+          { name: 'Everyday', top: '67.97%', left: '11.19%', width: '24.38%', height: '2.06%' },
+          { name: 'Resting', top: '67.97%', left: '37.81%', width: '24.38%', height: '2.06%' },
+          { name: 'Walking', top: '67.97%', left: '64.43%', width: '24.38%', height: '2.06%' },
+          { name: 'Exercise', top: '70.46%', left: '11.19%', width: '24.38%', height: '2.06%' },
+          { name: 'Sleeping', top: '70.46%', left: '37.81%', width: '24.38%', height: '2.06%' },
+          { name: 'Working', top: '70.46%', left: '64.43%', width: '24.38%', height: '2.06%' }
+        ];
+        ctxPills.forEach((p) => {
+          protoHotspotLayer.appendChild(renderHotspot({
+            top: p.top, left: p.left, width: p.width, height: p.height, rounded: '9999px',
+            label: `Tag reading as ${p.name}`,
+            selected: protoState.selectedContext === p.name,
+            testId: `ctx-${p.name.toLowerCase()}`,
+            onClick: () => { protoState.selectedContext = p.name; buildScreenHotspots('result'); }
+          }));
+        });
+
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '78.3%', left: '26%', width: '48%', height: '1.6%', rounded: '10px',
+          label: 'Retake measurement', testId: 'result-retake',
+          onClick: () => goToProtoScreen('measure')
+        }));
+      } else if (screenId === 'history') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '7.5%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+          label: 'Back to Home', testId: 'history-back',
+          onClick: () => goToProtoScreen('home')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+          label: 'Measure heart rate', testId: 'history-measure',
+          onClick: () => goToProtoScreen('mode')
+        }));
+      } else if (screenId === 'care') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '27.8%', left: '10%', width: '54%', height: '4.0%', rounded: '14px',
+          label: 'Start Heart health AI chat', testId: 'care-start-chat',
+          onClick: () => goToProtoScreen('care-chat')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '50.3%', left: '10%', width: '80%', height: '3.9%', rounded: '14px',
+          label: 'Scan meal photo with Your plate', testId: 'care-scan-food',
+          onClick: () => goToProtoScreen('care-plate')
+        }));
+      } else if (screenId === 'care-chat') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '7.5%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+          label: 'Back to Care AI', testId: 'chat-back',
+          onClick: () => goToProtoScreen('care')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '43.5%', left: '30%', width: '40%', height: '4.5%', rounded: '10px',
+          label: 'View my journal', testId: 'chat-journal',
+          onClick: () => goToProtoScreen('history')
+        }));
+      } else if (screenId === 'care-plate') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '7.5%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+          label: 'Back to Care AI', testId: 'plate-back',
+          onClick: () => goToProtoScreen('care')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+          label: 'Save to food journal', testId: 'plate-save',
+          onClick: () => {
+            showProtoToast('Đã lưu bữa ăn (520 kcal)', 'Saved meal estimate (520 kcal)');
+            goToProtoScreen('care');
+          }
+        }));
+      } else if (screenId === 'plan-hub') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '4.6%', left: '75%', width: '20%', height: '2.8%', rounded: '9999px',
+          label: 'Open Pulsera Plus', testId: 'planhub-plus',
+          onClick: () => goToProtoScreen('paywall')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '20.8%', left: '5.5%', width: '63%', height: '17.6%', rounded: '20px',
+          label: 'Open 7-day heart health challenge', testId: 'planhub-challenge',
+          onClick: () => goToProtoScreen('plan')
+        }));
+      } else if (screenId === 'plan') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '7.5%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+          label: 'Back to Plan', testId: 'plan-back',
+          onClick: () => goToProtoScreen('plan-hub')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+          label: 'Start this plan', testId: 'plan-start',
+          onClick: () => goToProtoScreen('plan-tasks')
+        }));
+      } else if (screenId === 'plan-tasks') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '7.5%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+          label: 'Back to Plan details', testId: 'tasks-back',
+          onClick: () => goToProtoScreen('plan')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '79.2%', left: '24%', width: '52%', height: '4.2%', rounded: '10px',
+          label: 'Take a heart-rate reading', testId: 'tasks-measure',
+          onClick: () => goToProtoScreen('mode')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+          label: 'Start today steps', testId: 'tasks-start',
+          onClick: () => showProtoToast('Đã mở bài đọc Ngày 1 (3 phút)', 'Started Day 1 reading (3 min)')
+        }));
+      } else if (screenId === 'settings') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '12.1%', left: '6%', width: '88%', height: '16.8%', rounded: '20px',
+          label: 'Explore Pulsera Plus', testId: 'settings-explore-plus',
+          onClick: () => goToProtoScreen('paywall')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '30.5%', left: '6%', width: '88%', height: '11.7%', rounded: '20px',
+          label: 'Sign in', testId: 'settings-signin',
+          onClick: () => goToProtoScreen('settings-signin')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '47.8%', left: '6%', width: '88%', height: '4.9%', rounded: '12px',
+          label: 'My profile', testId: 'settings-profile',
+          onClick: () => goToProtoScreen('settings-profile')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '52.7%', left: '6%', width: '88%', height: '5.0%', rounded: '12px',
+          label: 'Daily reminders', testId: 'settings-reminders',
+          onClick: () => goToProtoScreen('settings-reminders')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '57.7%', left: '6%', width: '88%', height: '5.0%', rounded: '12px',
+          label: 'Widgets', testId: 'settings-widgets',
+          onClick: () => goToProtoScreen('settings-widgets')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '62.7%', left: '6%', width: '88%', height: '5.0%', rounded: '12px',
+          label: 'Language', testId: 'settings-language',
+          onClick: () => showProtoToast('Ngôn ngữ hiện tại: English', 'Current language: English')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '72.9%', left: '6%', width: '88%', height: '5.0%', rounded: '12px',
+          label: 'Rate Pulsera', testId: 'settings-rate',
+          onClick: () => goToProtoScreen('settings-rate')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '77.9%', left: '6%', width: '88%', height: '5.0%', rounded: '12px',
+          label: 'Send feedback', testId: 'settings-feedback',
+          onClick: () => showProtoToast('Đã mở mẫu góp ý nhanh', 'Feedback composer opened')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '82.9%', left: '6%', width: '88%', height: '5.0%', rounded: '12px',
+          label: 'Help & FAQs', testId: 'settings-help',
+          onClick: () => goToProtoScreen('settings-help')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '87.8%', left: '6%', width: '88%', height: '4.9%', rounded: '12px',
+          label: 'Privacy Policy', testId: 'settings-privacy',
+          onClick: () => goToProtoScreen('settings-privacy')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '92.8%', left: '6%', width: '88%', height: '5.0%', rounded: '12px',
+          label: 'Terms of Use', testId: 'settings-terms',
+          onClick: () => goToProtoScreen('settings-terms')
+        }));
+      } else if (screenId === 'settings-widgets') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '0%', left: '0%', width: '100%', height: '42%', rounded: '0px',
+          label: 'Close widgets sheet', testId: 'widgets-backdrop',
+          onClick: () => goToProtoScreen('settings')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '90.5%', left: '5.5%', width: '43.5%', height: '6.5%', rounded: '16px',
+          label: 'Cancel widget setup', testId: 'widgets-cancel',
+          onClick: () => goToProtoScreen('settings')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '90.5%', left: '51%', width: '43.5%', height: '6.5%', rounded: '16px',
+          label: 'Add widget', testId: 'widgets-add',
+          onClick: () => {
+            showProtoToast('Đã thêm widget 4×2 vào màn hình chính', 'Added 4×2 widget to Home screen');
+            goToProtoScreen('settings');
+          }
+        }));
+      } else if (screenId === 'settings-rate') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '6.4%', left: '5%', width: '13%', height: '4.9%', rounded: '9999px',
+          label: 'Back to Settings', testId: 'settings-sub-back',
+          onClick: () => goToProtoScreen('settings')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+          label: 'Send review', testId: 'rate-send',
+          onClick: () => {
+            showProtoToast('Cảm ơn bạn đã gửi đánh giá', 'Thank you for your review');
+            goToProtoScreen('settings');
+          }
+        }));
+      } else if (screenId.startsWith('settings-')) {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '7.2%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+          label: 'Back to Settings', testId: 'settings-sub-back',
+          onClick: () => goToProtoScreen('settings')
+        }));
+      } else if (screenId === 'paywall') {
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '7.2%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+          label: 'Close paywall', testId: 'paywall-close',
+          onClick: () => goToProtoScreen(protoState.prevScreen && protoState.prevScreen !== 'paywall' ? protoState.prevScreen : 'home')
+        }));
+        protoHotspotLayer.appendChild(renderHotspot({
+          top: '82.8%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+          label: 'Continue with Plus plan', testId: 'paywall-continue',
+          onClick: () => showProtoToast('Bản xem trước tương tác · Chưa gắn thanh toán', 'Interactive preview · No purchase made')
+        }));
+      } else {
+        const vitalMatch = screenId.match(/^(bp|spo2|glucose)-(overview|trends|history|add)$/);
+        if (vitalMatch) {
+          const v = vitalMatch[1];
+          const sub = vitalMatch[2];
+          const savedLabel = {
+            bp: ['Đã lưu chỉ số Huyết áp (120/80 mmHg)', 'Saved Blood pressure (120/80 mmHg)'],
+            spo2: ['Đã lưu chỉ số SpO₂ (98%)', 'Saved Blood oxygen (98%)'],
+            glucose: ['Đã lưu chỉ số Đường huyết (5.2 mmol/L)', 'Saved Blood glucose (5.2 mmol/L)']
+          }[v];
+
+          protoHotspotLayer.appendChild(renderHotspot({
+            top: '7.5%', left: '5%', width: '13%', height: '5.5%', rounded: '9999px',
+            label: 'Back', testId: `${v}-back`,
+            onClick: () => {
+              if (sub === 'overview') goToProtoScreen('home');
+              else if (sub === 'add') goToProtoScreen(protoState.prevScreen === 'home' ? 'home' : `${v}-overview`);
+              else goToProtoScreen(`${v}-overview`);
+            }
+          }));
+
+          if (sub === 'overview' || sub === 'trends') {
+            protoHotspotLayer.appendChild(renderHotspot({
+              top: '15.2%', left: '6%', width: '27%', height: '5.5%', rounded: '9999px',
+              label: '7 days overview', testId: `${v}-tab-7d`,
+              onClick: () => goToProtoScreen(`${v}-overview`)
+            }));
+            protoHotspotLayer.appendChild(renderHotspot({
+              top: '15.2%', left: '36.5%', width: '27%', height: '5.5%', rounded: '9999px',
+              label: '30 days trends', testId: `${v}-tab-30d`,
+              onClick: () => goToProtoScreen(`${v}-trends`)
+            }));
+            protoHotspotLayer.appendChild(renderHotspot({
+              top: '15.2%', left: '66.5%', width: '27.5%', height: '5.5%', rounded: '9999px',
+              label: 'All history', testId: `${v}-tab-all`,
+              onClick: () => goToProtoScreen(`${v}-history`)
+            }));
+          }
+
+          if (sub === 'overview') {
+            protoHotspotLayer.appendChild(renderHotspot({
+              top: '81.5%', left: '34%', width: '32%', height: '4.5%', rounded: '10px',
+              label: 'View history', testId: `${v}-view-history`,
+              onClick: () => goToProtoScreen(`${v}-history`)
+            }));
+            protoHotspotLayer.appendChild(renderHotspot({
+              top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+              label: 'Add reading', testId: `${v}-add-cta`,
+              onClick: () => goToProtoScreen(`${v}-add`)
+            }));
+          } else if (sub === 'trends') {
+            protoHotspotLayer.appendChild(renderHotspot({
+              top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+              label: 'View history', testId: `${v}-trends-history`,
+              onClick: () => goToProtoScreen(`${v}-history`)
+            }));
+          } else if (sub === 'history') {
+            protoHotspotLayer.appendChild(renderHotspot({
+              top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+              label: 'Add reading', testId: `${v}-history-add`,
+              onClick: () => goToProtoScreen(`${v}-add`)
+            }));
+          } else if (sub === 'add') {
+            protoHotspotLayer.appendChild(renderHotspot({
+              top: '91.5%', left: '5.5%', width: '89%', height: '6.2%', rounded: '18px',
+              label: 'Save reading', testId: `${v}-save`,
+              onClick: () => {
+                showProtoToast(savedLabel[0], savedLabel[1]);
+                goToProtoScreen(`${v}-overview`);
+              }
+            }));
+          }
+        }
+      }
+    }
+
+    function goToProtoScreen(targetId) {
+      const cfg = PROTO_SCREENS[targetId];
+      if (!cfg) return;
+      clearMeasureTimers();
+      if (protoState.screen !== targetId) {
+        protoState.prevScreen = protoState.screen;
+      }
+      protoState.screen = targetId;
+
+      if (protoImg) protoImg.src = cfg.img;
+      if (protoStatusbar) protoStatusbar.classList.toggle('is-hidden', targetId === 'mode' || targetId === 'settings-widgets');
+      if (protoViewport) {
+        protoViewport.scrollTop = 0;
+        protoViewport.classList.toggle('has-tabbar', Boolean(cfg.tabbar));
+      }
+
+      if (protoTabbar) {
+        protoTabbar.classList.toggle('hidden', !cfg.tabbar);
+        protoTabbar.querySelectorAll('[data-proto-tab]').forEach((tab) => {
+          tab.setAttribute('aria-current', tab.getAttribute('data-proto-tab') === cfg.activeTab ? 'page' : 'false');
+        });
+      }
+
+      if (protoResultSticky) {
+        protoResultSticky.classList.toggle('hidden', !cfg.resultSticky);
+      }
+
+      document.querySelectorAll('[data-proto-goto]').forEach((btn) => {
+        if (btn.classList.contains('proto-pill')) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-proto-goto') === cfg.group ? 'true' : 'false');
+        }
+      });
+
+      updateProtoLabel();
+      buildScreenHotspots(targetId);
+    }
+
+    document.querySelectorAll('[data-proto-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => goToProtoScreen(btn.getAttribute('data-proto-goto')));
+    });
+    document.querySelectorAll('[data-proto-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => goToProtoScreen(btn.getAttribute('data-proto-tab')));
+    });
+    if (protoSaveBtn) {
+      protoSaveBtn.addEventListener('click', () => {
+        showProtoToast(`Đã lưu 74 BPM (${protoState.selectedContext})`, `Saved 74 BPM (${protoState.selectedContext})`);
+        goToProtoScreen('history');
+      });
+    }
+
+    // Initialize immediately at 0ms, then preload sibling screens in idle time
+    goToProtoScreen('home');
+    setTimeout(() => {
+      Object.values(PROTO_SCREENS).forEach((s) => {
+        const pre = new Image();
+        pre.src = s.img;
+      });
+    }, 350);
+
+    // 3. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollTotal > 0 ? (window.scrollY / scrollTotal) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = `${progress}%`;
+    });
+
+    // 4. GSAP Entrance & Scroll Reveals
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      gsap.from('.case-hero-title', { y: 30, opacity: 0, duration: 0.65, ease: 'power3.out', delay: 0.04 });
+      gsap.from('.case-hero-desc', { y: 22, opacity: 0, duration: 0.65, ease: 'power3.out', delay: 0.12 });
+      gsap.from('.case-hero-img', { scale: 0.985, opacity: 0, duration: 0.75, ease: 'power3.out', delay: 0.18, clearProps: 'transform' });
+
+      gsap.utils.toArray('.gsap-card').forEach(card => {
+        gsap.from(card, {
+          scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' },
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        });
+      });
+    }
+
+    // 5. Magnetic Buttons
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(btn, { x: x * 0.25, y: y * 0.25, duration: 0.3, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.4, ease: 'elastic.out(1, 0.4)' });
+      });
+    });
+
+    // 6. Theme Switcher
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('tru_theme', t);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        if (btn.getAttribute('data-target') === t) {
+          btn.classList.add('bg-[var(--text-primary)]', 'text-[var(--bg-primary)]');
+          btn.classList.remove('text-[var(--text-muted)]');
+        } else {
+          btn.classList.remove('bg-[var(--text-primary)]', 'text-[var(--bg-primary)]');
+          btn.classList.add('text-[var(--text-muted)]');
+        }
+      });
+      const iconEl = document.getElementById('mobile-theme-icon');
+      const textEl = document.getElementById('mobile-theme-text');
+      if (iconEl && textEl) {
+        if (t === 'dark') { iconEl.textContent = '🌙'; textEl.textContent = 'DRK'; }
+        else if (t === 'pink') { iconEl.textContent = '🌸'; textEl.textContent = 'PNK'; }
+        else { iconEl.textContent = '☀️'; textEl.textContent = 'LGT'; }
+      }
+      const favicon = document.getElementById('dynamic-favicon');
+      if (favicon) favicon.href = (t === 'dark') ? 'favicon-dark.png' : 'favicon-light.png';
+    }
+    function cycleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      setTheme(current === 'light' ? 'dark' : (current === 'dark' ? 'pink' : 'light'));
+    }
+    setTheme(localStorage.getItem('tru_theme') || 'light');
+
+    // 7. Bilingual Copy (VI / EN: Human, Specific, Zero Slop)
+    const translations = {
+      vi: {
+        'top-back': 'QUAY LẠI DANH SÁCH DỰ ÁN',
+        'top-back-mobile': 'QUAY LẠI',
+        'top-case-num': 'CASE 01 / 05',
+        'top-case-tag': 'PULSERA · APP &amp; LANDING PAGE',
+        'btn-contact': 'Liên hệ',
+        'toc-heading': '[ MỤC LỤC ]',
+        'toc-intro': 'Giới thiệu',
+        'toc-problem': 'Bài toán &amp; Mục tiêu',
+        'toc-users': 'Người dùng',
+        'toc-process': 'Quá trình 0→1',
+        'toc-app': 'Thiết kế App',
+        'toc-proto': 'Dùng thử 0ms',
+        'toc-lp': 'Landing Page',
+        'toc-sys': 'Hệ thống',
+        'toc-learn': 'Đúc kết',
+        'mob-problem': 'Bài toán',
+        'mob-users': 'Người dùng',
+        'mob-process': 'Quá trình',
+        'mob-app': 'App UI',
+        'mob-proto': 'Dùng thử',
+        'mob-lp': 'Landing Page',
+        'mob-learn': 'Đúc kết',
+        'hero-tag': '<span>[ 01 // SELECTED WORK ]</span><span>·</span><span>HEALTHCARE · APP &amp; LANDING PAGE</span>',
+        'hero-title': 'PULSERA · APP ĐO NHỊP TIM &amp; LANDING PAGE',
+        'hero-desc': 'Pulsera đo nhịp tim trực tiếp qua ống kính sau điện thoại mà không cần đồng hồ đeo tay, đi kèm sổ ghi chỉ số sức khỏe, Care AI và trang giới thiệu web. Tôi thiết kế sản phẩm này từ con số 0 tại Marchi Lab: luồng thao tác, giao diện app, hệ thống component dùng chung và Landing Page 1920px.',
+        'meta-role-lbl': 'Vai trò',
+        'meta-role-val': 'Product Designer',
+        'meta-type-lbl': 'Dự án',
+        'meta-type-val': 'Marchi Lab · 2026 (Chưa phát hành)',
+        'meta-scope-lbl': 'Phạm vi',
+        'meta-scope-val': 'App · Landing Page · Prototype · System',
+        'meta-plat-lbl': 'Nền tảng',
+        'meta-plat-val': 'iOS · Android · Desktop Web',
+        'intro-h2': 'Bối cảnh &amp; vai trò',
+        'intro-p1': 'Không phải ai cũng đeo đồng hồ thông minh hằng ngày, nhưng hầu như ai cũng cầm sẵn điện thoại trên tay. Pulsera được Marchi Lab xây dựng để biến ống kính camera sau và đèn flash thành công cụ theo dõi nhịp tim hằng ngày, kết hợp cùng thói quen ghi nhận sức khỏe.',
+        'intro-p2': 'Với vai trò Product Designer duy nhất của dự án, tôi trực tiếp đối chiếu sản phẩm trên thị trường, vạch ranh giới tính năng từ phần cứng camera, vẽ toàn bộ luồng app iOS/Android, Landing Page 1920px, bản dùng thử tương tác và bộ component dùng chung trước khi chuyển giao cho đội ngũ kỹ thuật.',
+        'prob-tag': '[ 01 // BÀI TOÁN &amp; MỤC TIÊU ]',
+        'prob-title': 'BA RÀO CẢN KHI ĐO NHỊP TIM BẰNG CAMERA',
+        'prob-intro': 'Khi tìm hiểu các ứng dụng đo nhịp tim phổ biến trên App Store, ba vấn đề lặp đi lặp lại khiến người mới dễ bỏ dở ngay trong ngày đầu tiên:',
+        'p1-tag': 'PROBLEM 01 · PHẦN CỨNG',
+        'p1-title': 'Đặt lệch tay là rớt tín hiệu ngay lần đo đầu',
+        'p1-desc': 'Người dùng mới thường che lệch ống kính hoặc ấn ngón tay quá mạnh làm máu dưới da khó lưu thông. Nếu màn hình không phản hồi trạng thái sóng theo thời gian thực, họ dễ nghĩ app bị lỗi rồi thoát ra luôn.',
+        'p2-tag': 'PROBLEM 02 · NIỀM TIN',
+        'p2-title': 'Mập mờ giới hạn đo &amp; cảm giác bệnh án lạnh lẽo',
+        'p2-desc': 'Camera điện thoại không tự đo được huyết áp hay đường huyết. Trộn chung chỉ số ước lượng với số nhập tay hoặc dùng giao diện y tế quá gắt dễ khiến người dùng hiểu lầm và lo lắng không cần thiết.',
+        'p3-tag': 'PROBLEM 03 · THÓI QUEN',
+        'p3-title': 'Chỉ mở lên 30 giây rồi quên',
+        'p3-desc': 'Một con số BPM trơ trọi thiếu ngữ cảnh (đo lúc nghỉ hay vừa đi bộ) sẽ nhanh chóng bị bỏ quên, không tạo được lý do để người dùng quay lại mỗi ngày hay cân nhắc gói Plus.',
+        'hmw-tag': 'HOW MIGHT WE',
+        'hmw-quote': '“Làm sao giúp người không đeo đồng hồ thông minh đo nhịp tim qua camera điện thoại thành công ngay lần đầu, và đủ yên tâm để mở theo dõi sức khỏe mỗi ngày?”',
+        'goal-u-lbl': 'MỤC TIÊU NGƯỜI DÙNG',
+        'goal-u-1': '• Kiểm tra nhịp tim qua camera sau rõ ràng trong 30 giây mà không bối rối.',
+        'goal-u-2': '• Đọc hiểu con số theo bối cảnh sinh hoạt (nghỉ ngơi, đi bộ, làm việc) trên một giao diện dịu mắt.',
+        'goal-p-lbl': 'MỤC TIÊU SẢN PHẨM',
+        'goal-p-1': '• Giữ nhịp quay lại tự nhiên qua Care AI, kế hoạch 7 ngày, nhắc nhở và widget màn hình chính.',
+        'goal-p-2': '• Đặt ranh giới minh bạch giữa dữ liệu camera và phần ghi tay, trình bày gói Plus gọn trên một màn hình.',
+        'users-tag': '[ 02 // NGƯỜI DÙNG ]',
+        'users-title': 'BA NHÓM NGƯỜI DÙNG CHÍNH &amp; JOBS-TO-BE-DONE',
+        'users-intro': 'Thay vì dựng chân dung chung chung, tôi bám sát ba tình huống thực tế mà người dùng tìm đến một ứng dụng đo nhịp tim trên điện thoại:',
+        'u1-tag': '01 / KHÔNG ĐEO ĐỒNG HỒ',
+        'u1-title': 'Người kiểm tra nhanh',
+        'u1-desc': 'Cần đo lại nhịp tim sau khi leo cầu thang, uống cà phê hoặc thấy hơi hồi hộp giữa giờ làm việc.',
+        'u1-jtbd': '“Khi không đeo thiết bị theo dõi, tôi muốn đo xong nhịp tim trong 30 giây bằng camera để biết ngay mình có đang ổn không.”',
+        'u2-tag': '02 / THEO DÕI HẰNG NGÀY',
+        'u2-title': 'Người ghi sổ sức khỏe',
+        'u2-desc': 'Muốn gom nhịp tim cùng huyết áp, SpO₂, đường huyết và bữa ăn vào cùng một nơi để xem lại theo tuần.',
+        'u2-jtbd': '“Khi lưu chỉ số mỗi sáng, tôi muốn gắn kèm hoạt động vừa làm để cuối tuần nhìn lại vẫn hiểu vì sao nhịp tim tăng hay giảm.”',
+        'u3-tag': '03 / CẦN GIẢI THÍCH NHẸ NHÀNG',
+        'u3-title': 'Người dễ lo trước con số',
+        'u3-desc': 'Dễ hoang mang nếu app hiển thị thuật ngữ y khoa dày đặc hoặc cảnh báo mơ hồ sau khi đo.',
+        'u3-jtbd': '“Khi thấy một con số lạ, tôi muốn đọc lời giải thích dễ hiểu và các gợi ý thói quen nhỏ thay vì cảm giác đang xem bệnh án.”',
+        'proc-tag': '[ 03 // QUÁ TRÌNH 0→1 ]',
+        'proc-title': 'ĐỐI CHIẾU 6 ỨNG DỤNG &amp; BẢN ĐỒ LUỒNG ĐO',
+        'proc-intro': 'Trước khi dựng màn hình, tôi kiểm tra cách sáu sản phẩm sức khỏe vận hành gồm Instant Heart Rate, Welltory, Apple Health, Samsung Health, Oura và Polar Flow để chốt ranh giới tính năng cho Pulsera.',
+        'mat-tag': 'RANH GIỚI CHỈ SỐ TỪ 6 APP THAM CHIẾU',
+        'mat-sub': 'Instant Heart Rate · Welltory · Apple Health · Samsung Health · Oura · Polar Flow',
+        'm1-tag': '01 · CAMERA ĐO TRỰC TIẾP',
+        'm1-title': 'Nhịp tim &amp; chỉ số ước lượng',
+        'm1-desc': 'Chế độ Fast trả BPM trong 15–30 giây; Advanced bổ sung HRV, Stress, Energy kèm nhãn ghi rõ đây là ước lượng cá nhân.',
+        'm2-tag': '02 · GHI THỦ CÔNG MINH BẠCH',
+        'm2-title': 'Huyết áp, SpO₂ &amp; Đường huyết',
+        'm2-desc': 'Không giả lập đo qua camera. Nhóm chỉ số này nằm trong thẻ sổ ghi tay có nhãn Manual entry tách biệt hoàn toàn.',
+        'm3-tag': '03 · ĐỒNG HÀNH PHI Y KHOA',
+        'm3-title': 'Care AI &amp; Thói quen 7 ngày',
+        'm3-desc': 'Hỏi đáp theo 4 chủ đề, quét bữa ăn có khung vàng nhắc kiểm tra dị ứng, và kế hoạch nhỏ giữ nhịp sử dụng mỗi ngày.',
+        'flow-tag': 'LUỒNG ĐO NHỊP TIM CỐT LÕI (CORE FLOW)',
+        'flow-sub': 'Bao gồm nhánh khôi phục tín hiệu yếu',
+        'fl-1-t': 'Trang chủ / FAB',
+        'fl-1-d': 'Mở thẳng từ nút Measure heart rate hoặc nút tim giữa thanh đáy.',
+        'fl-2-t': 'Chọn Fast / Advanced',
+        'fl-2-d': 'Chọn đo nhanh BPM hoặc đo kèm HRV, Stress và Energy.',
+        'fl-3-t': 'Xin quyền &amp; đặt tay',
+        'fl-3-d': 'Giải thích không lưu ảnh, hướng dẫn phủ nhẹ lên camera sau.',
+        'fl-4-t': 'Bắt sóng 3 trạng thái',
+        'fl-4-d': 'Xám đang dò, xanh bắt nhịp, vàng cảnh báo giữ ổn định nếu rớt sóng.',
+        'fl-5-t': 'Gắn thẻ &amp; Lưu',
+        'fl-5-d': 'Chọn trạng thái (Resting, Walking, Working) rồi lưu vào Lịch sử.',
+        'app-tag': '[ 04 // THIẾT KẾ ỨNG DỤNG ]',
+        'app-title': 'GIAO DIỆN CHÍNH CỦA PULSERA',
+        'app-intro': 'Toàn bộ giao diện giữ bảng màu sáng #FAFCFD kết hợp đỏ san hô để người dùng mở xem hằng ngày mà không thấy áp lực.',
+        's2-title': '01 · Trang chủ dịu mắt và sổ ghi chỉ số',
+        's2-desc': 'Trang chủ đặt số đo mới nhất cùng nút đo ngay trong tầm với. Ngay bên dưới là biểu đồ trung bình 7 ngày, sổ ghi thủ công (Huyết áp, SpO₂, Đường huyết) và màn hình Lịch sử cho phép lọc theo chế độ Fast hoặc Advanced.',
+        's2-cap1': 'Trang chủ Pulsera · Biểu đồ 7 ngày và sổ ghi chỉ số · Lịch sử lần đo',
+        's2-cap2': 'Nhịp tim · Huyết áp · SpO₂ · Đường huyết',
+        's3-title': '02 · Đặt ngón tay lên ống kính sau và đọc sóng nhịp',
+        's3-desc': 'Màn đo hiển thị đường sóng nhịp tim liên tục theo ba màu rõ rệt (xám đang dò, xanh đã bắt nhịp, vàng tín hiệu yếu) để người dùng biết ngay có cần chỉnh tay không, còn nút Stop measurement đặt ở mức phụ để tránh bấm nhầm giữa chừng.',
+        's3-cap-hand': 'Phủ nhẹ ngón trỏ lên cụm ống kính sau để đọc biến thiên ánh sáng mao mạch',
+        's3-cap-trio1': '01 · Chọn Fast / Advanced',
+        's3-cap-trio2': '02 · Đang đo',
+        's3-cap-trio3': '03 · Kết quả HRV, Stress &amp; Energy',
+        's3-sub-tag': 'HAI CHẾ ĐỘ ĐO &amp; THẺ NGỮ CẢNH',
+        's3-sub-desc': 'Chế độ Fast trả số BPM nhanh khi bận, còn Advanced ước lượng thêm HRV, Stress và Energy. Thẻ hoạt động vừa làm (Resting, Walking, Working) nằm ngay trên nút Save reading để tuần sau mở lịch sử ra, người dùng vẫn nhớ 84 BPM hôm đó là lúc đang ngồi nghỉ hay vừa đi bộ về.',
+        's4-title': '03 · Care AI, kế hoạch 7 ngày và widget',
+        's4-desc': 'Một lần đo chỉ tốn khoảng 30 giây, phần giữ người dùng quay lại nằm ở những tiện ích dùng trong ngày. Care AI chia sẵn bốn trợ lý theo từng nhóm câu hỏi (tim mạch, tinh thần, dinh dưỡng, vận động) và cho phép chụp ảnh bữa ăn để ước lượng calo, macro, luôn đi kèm khung cảnh báo vàng nhắc kiểm tra lại thành phần và dị ứng.',
+        's4-cap1': 'Care AI Chat · Your plate (ước lượng calo, macro &amp; cảnh báo kiểm tra) · 4 trợ lý Soft 3D',
+        's4-cap1-sub': 'Heart · Wellbeing · Nutrition · Fitness',
+        's4-c2-title': 'Thử thách 7 ngày vừa nhịp sống',
+        's4-c2-desc': 'Chia thành từng chặng ngắn (tim mạch, lối sống, vận động, chế độ ăn DASH) gồm bài đọc nhanh và bài tập ngắn, có hộp thoại hỏi xác nhận khi thoát giữa chừng.',
+        's4-c3-title': 'Widget màn hình chính &amp; lịch nhắc đo',
+        's4-c3-desc': 'Widget 4×2 đưa thẳng nhịp tim, huyết áp, SpO₂ và đường huyết ra màn hình chính để xem nhanh không cần mở app, đi kèm luồng tạo, sửa và xóa giờ nhắc hằng ngày.',
+        's5-title': '04 · Gói trả phí gọn và các màn xử lý lỗi',
+        's5-desc': 'Màn Pulsera Plus đặt cả hai gói giá ($39.99/năm và $7.99/tuần đầu) cùng một dòng tóm tắt quyền lợi trong đúng một khung hình không cần cuộn và không nhồi nhãn khuyến mãi ảo. Bên cạnh đó, ba tình huống dễ làm người mới bỏ ngang nhất đều có màn hướng dẫn riêng: xin quyền camera kèm cam kết không lưu ảnh, màn giữ ổn định khi tín hiệu yếu, và trang chủ trống dẫn thẳng vào lần đo đầu.',
+        's5-cap1': 'Màn hình Pulsera Plus (Yearly $39.99 · Weekly $7.99) gói gọn trong một khung nhìn',
+        's5-cap2': 'Xin quyền Camera (không lưu ảnh) · Khôi phục tín hiệu yếu · Trang chủ khi chưa có lần đo',
+        'proto-tag': '[ 05 // DÙNG THỬ TƯƠNG TÁC ]',
+        'proto-title': 'BẤM THỬ TRỰC TIẾP TRÊN MÀN HÌNH PULSERA',
+        'proto-desc': 'Bản tương tác dựng trực tiếp từ các màn hình thật của Pulsera để bấm thử mượt ngay trên trang mà không phải chờ tải file nhúng nặng. Bạn có thể cuộn Trang chủ, bấm đo nhịp tim giả lập, mở Care AI hoặc chuyển nhanh từng luồng bên phải. Khi app lên App Store, khu vực này sẽ gắn thêm đường dẫn tải trực tiếp.',
+        'proto-panel-title': 'CHUYỂN NHANH CÁC LUỒNG CHÍNH',
+        'proto-panel-desc': 'Nhấn trực tiếp vào từng nút hoặc thẻ trên màn hình điện thoại bên cạnh để đi hết một vòng đo nhịp tim, gắn thẻ hoạt động, lưu lịch sử, hỏi Care AI hoặc xem màn Pulsera Plus.',
+        'proto-btn-home': '<span>01 · Trang chủ</span><span>→</span>',
+        'proto-btn-measure': '<span>02 · Đo nhịp tim</span><span>→</span>',
+        'proto-btn-care': '<span>03 · Care AI</span><span>→</span>',
+        'proto-btn-plan': '<span>04 · Kế hoạch 7 ngày</span><span>→</span>',
+        'proto-btn-plus': '<span>05 · Gói Pulsera Plus</span><span>→</span>',
+        's6-tag': '[ 06 // LANDING PAGE 1920PX ]',
+        's6-title': 'TRANG GIỚI THIỆU TRÊN DESKTOP',
+        's6-desc': 'Trang web 1920px giữ bố cục thoáng với ảnh đời thường làm chủ đạo. Các khối giới thiệu đặt trực tiếp widget, thẻ chỉ số Advanced và hội thoại Care AI thật từ trong app để người xem thấy rõ giao diện trước khi cài, khép lại bằng khung cảnh đi bộ buổi sáng ngay trên cụm nút App Store và Google Play.',
+        's6-demo-btn': 'Xem bản demo web tương tác',
+        's6-demo-note': 'Bản web xem trước · Sẽ cập nhật tên miền chính thức khi ra mắt',
+        's7-tag': '[ 07 // HỆ THỐNG THIẾT KẾ ]',
+        's7-title': 'BẢNG MÀU VÀ THANG CHỮ DÙNG CHUNG',
+        's7-desc': 'Cả Mobile App lẫn Desktop Landing Page dùng chung bộ chữ Plus Jakarta Sans theo thang bội 8 (30 kiểu chữ) và hệ màu đã kiểm tra độ tương phản tĩnh: nút đỏ chữ trắng 5.23:1, chữ phụ trên nền 5.48:1 và chữ chính trên thẻ trắng 13.96:1.',
+        'c1-desc': 'Nền chính',
+        'c2-desc': 'Thẻ chỉ số',
+        'c3-desc': 'Khối nhập phụ',
+        'c4-desc': 'Chữ &amp; số BPM',
+        'c5-desc': 'Nút chính · 5.23:1',
+        'c6-desc': 'Nhấn tim &amp; FAB',
+        'learn-tag': '[ 08 // ĐÚC KẾT &amp; HƯỚNG ĐI ]',
+        'learn-title': 'ĐIỀU TÔI RÚT RA SAU DỰ ÁN',
+        'lrn-1-t': 'Trung thực với giới hạn phần cứng giúp giữ niềm tin lâu dài',
+        'lrn-1-d': 'Người dùng sức khỏe rất nhạy cảm với những con số sai lệch. Tách bạch rõ chỉ số camera đo được khỏi phần nhập thủ công và nói thẳng Care AI không thay thế bác sĩ tạo cảm giác tin cậy ngay từ lần mở đầu tiên.',
+        'lrn-2-t': 'Giá trị giữ chân nằm ngoài 30 giây đặt tay lên ống kính',
+        'lrn-2-d': 'Thẻ ngữ cảnh lúc lưu, widget ngay trên màn hình chính và thói quen 7 ngày ngắn giúp việc kiểm tra nhịp tim không chỉ dừng ở một công cụ đo rời rạc mà trở thành một phần gọn nhẹ của sinh hoạt hằng ngày.',
+        'lrn-3-t': 'Gom hệ thống chữ và màu App lẫn Web từ đầu giảm rất nhiều công bàn giao',
+        'lrn-3-d': 'Khi Landing Page 1920px dùng chung thang chữ bội 8 và bảng màu Soft Depth với ứng dụng, trang web tự nhiên mang đúng nhịp của sản phẩm mà không tốn thêm một lớp minh họa tách rời.',
+        'next-title': 'BƯỚC TIẾP THEO KHI RA MẮT',
+        'next-1': '• Bàn giao đầy đủ bản dựng iOS/Android cùng Landing Page để đội kỹ thuật Marchi Lab hoàn thiện phát hành store.',
+        'next-2': '• Theo dõi tỷ lệ đo thành công ngay lần đầu và tần suất gắn thẻ hoạt động khi mở bản thử nghiệm người dùng thật.',
+        'next-3': '• Cập nhật liên kết tải trực tiếp trên App Store ngay tại khu vực dùng thử khi ứng dụng chính thức lên kệ.',
+        'signoff-text': 'Cảm ơn bạn đã dành thời gian đọc đến đây. Hy vọng câu chuyện thiết kế Pulsera mang lại góc nhìn rõ ràng về cách tôi suy nghĩ từ giới hạn phần cứng đến từng điểm chạm sản phẩm.',
+        'cs-contact-tag': '[ HỢP TÁC &amp; TRAO ĐỔI // GET IN TOUCH ]',
+        'cs-contact-title': 'BẠN CẦN PRODUCT DESIGNER CHO DỰ ÁN?',
+        'cs-contact-desc': 'Mình luôn sẵn sàng trao đổi về cơ hội hợp tác, thiết kế sản phẩm hoặc chia sẻ góc nhìn chuyên môn.',
+        'btn-copy-email': 'Sao chép địa chỉ email',
+        'btn-copied-email': '✓ Đã sao chép email!',
+        'btn-send-mail': 'Gửi thư',
+        'foot-back': 'VỀ TRANG CHỦ',
+        'foot-next': 'DỰ ÁN TIẾP THEO: SHORTPEEK'
+      },
+      en: {
+        'top-back': 'BACK TO PROJECT INDEX',
+        'top-back-mobile': 'BACK',
+        'top-case-num': 'CASE 01 / 05',
+        'top-case-tag': 'PULSERA · APP &amp; LANDING PAGE',
+        'btn-contact': 'Get in touch',
+        'toc-heading': '[ CONTENTS ]',
+        'toc-intro': 'Introduction',
+        'toc-problem': 'Problem &amp; Goals',
+        'toc-users': 'Our Users',
+        'toc-process': 'Process',
+        'toc-app': 'Final App UI',
+        'toc-proto': 'Interactive Demo',
+        'toc-lp': 'Landing Page',
+        'toc-sys': 'Design System',
+        'toc-learn': 'Learnings &amp; Next',
+        'mob-problem': 'Problem',
+        'mob-users': 'Users',
+        'mob-process': 'Process',
+        'mob-app': 'App UI',
+        'mob-proto': 'Demo',
+        'mob-lp': 'Landing Page',
+        'mob-learn': 'Learnings',
+        'hero-tag': '<span>[ 01 // SELECTED WORK ]</span><span>·</span><span>HEALTHCARE · APP &amp; LANDING PAGE</span>',
+        'hero-title': 'PULSERA · HEART RATE APP &amp; LANDING PAGE',
+        'hero-desc': 'Pulsera reads your pulse through the rear phone camera with no watch needed, paired with a daily vitals log, Care AI, and a desktop landing page. I designed the product from scratch at Marchi Lab: user flows, mobile UI, shared design system, and the 1920px web page.',
+        'meta-role-lbl': 'Role',
+        'meta-role-val': 'Product Designer',
+        'meta-type-lbl': 'Project',
+        'meta-type-val': 'Marchi Lab · 2026 (Unreleased)',
+        'meta-scope-lbl': 'Scope',
+        'meta-scope-val': 'App · Landing Page · Prototype · System',
+        'meta-plat-lbl': 'Platforms',
+        'meta-plat-val': 'iOS · Android · Desktop Web',
+        'intro-h2': 'Context &amp; my role',
+        'intro-p1': 'Not everyone wears a smartwatch every day, yet almost everyone keeps a phone within reach. Marchi Lab built Pulsera to turn the rear camera lens and flash into a calm daily pulse check paired with gentle habit tracking.',
+        'intro-p2': 'As the sole Product Designer on the project, I benchmarked existing health apps, drew hardware-honest boundaries, designed all iOS and Android screens, the 1920px landing page, the interactive flow prototype, and the unified component system ahead of engineering handoff.',
+        'prob-tag': '[ 01 // PROBLEM &amp; GOALS ]',
+        'prob-title': 'THREE FRICTION POINTS IN CAMERA PULSE CHECKS',
+        'prob-intro': 'Reviewing popular camera heart rate apps on the App Store surfaced three recurring issues that cause first-time users to quit on day one:',
+        'p1-tag': 'PROBLEM 01 · HARDWARE',
+        'p1-title': 'Signal drops if your finger shifts slightly',
+        'p1-desc': 'First-time users often cover only part of the rear lens or press too hard, reducing blood flow. Without live waveform feedback, people assume the app is broken and close it.',
+        'p2-tag': 'PROBLEM 02 · TRUST',
+        'p2-title': 'Blurred hardware limits and cold clinical UI',
+        'p2-desc': 'A phone camera cannot read blood pressure or glucose. Mixing estimated readings with manual entries or dressing the screen in harsh clinical colors creates confusion and unnecessary worry.',
+        'p3-tag': 'PROBLEM 03 · RETENTION',
+        'p3-title': 'Opened for 30 seconds, then forgotten',
+        'p3-desc': 'A bare BPM number without activity context or supportive daily tools gives people no reason to return tomorrow or explore Plus.',
+        'hmw-tag': 'HOW MIGHT WE',
+        'hmw-quote': '“How might we help people without a smartwatch finish their first camera pulse check effortlessly, and feel calm enough to track their health every day?”',
+        'goal-u-lbl': 'USER GOALS',
+        'goal-u-1': '• Finish a clear rear-camera pulse check in 30 seconds without guessing where the signal went.',
+        'goal-u-2': '• Read daily numbers with activity context on a calm interface that never looks like a hospital monitor.',
+        'goal-p-lbl': 'PRODUCT GOALS',
+        'goal-p-1': '• Encourage healthy return visits via Care AI, 7-day plans, reminders, and Home screen widgets.',
+        'goal-p-2': '• Keep hardware limits transparent and fit Pulsera Plus cleanly into one uncrowded viewport.',
+        'users-tag': '[ 02 // OUR USERS ]',
+        'users-title': 'THREE CORE ARCHETYPES &amp; JOBS-TO-BE-DONE',
+        'users-intro': 'Rather than writing generic personas, I focused on three real moments when someone picks up their phone to check their pulse:',
+        'u1-tag': '01 / WATCH-FREE',
+        'u1-title': 'The quick checker',
+        'u1-desc': 'Wants a quick reading after climbing stairs, drinking coffee, or feeling a mid-afternoon flutter.',
+        'u1-jtbd': '“When I am not wearing a watch, I want a 30-second camera reading so I can check my pulse and get right back to my day.”',
+        'u2-tag': '02 / DAILY LOG',
+        'u2-title': 'The daily tracker',
+        'u2-desc': 'Wants heart rate alongside blood pressure, SpO₂, glucose, and meals in one weekly timeline.',
+        'u2-jtbd': '“When logging morning numbers, I want to tag what I was just doing so weekend trends actually make sense.”',
+        'u3-tag': '03 / REASSURANCE FIRST',
+        'u3-title': 'The cautious first-timer',
+        'u3-desc': 'Gets anxious when apps show dense medical jargon or alarming red warnings around normal swings.',
+        'u3-jtbd': '“When a reading surprises me, I want plain-language explanations and small habits instead of feeling like I am reading a chart at a clinic.”',
+        'proc-tag': '[ 03 // DESIGN PROCESS ]',
+        'proc-title': 'SIX-APP BENCHMARK &amp; CORE MEASUREMENT FLOW',
+        'proc-intro': 'Before designing screens, I audited Instant Heart Rate, Welltory, Apple Health, Samsung Health, Oura, and Polar Flow to define what Pulsera measures vs logs manually.',
+        'mat-tag': 'FEATURE BOUNDARY MATRIX ACROSS 6 HEALTH APPS',
+        'mat-sub': 'Instant Heart Rate · Welltory · Apple Health · Samsung Health · Oura · Polar Flow',
+        'm1-tag': '01 · CAMERA ESTIMATE',
+        'm1-title': 'Pulse, HRV, Stress &amp; Energy',
+        'm1-desc': 'Fast returns BPM in 15 to 30 seconds; Advanced adds HRV, Stress, and Energy estimates clearly labeled as wellness approximations.',
+        'm2-tag': '02 · TRANSPARENT MANUAL LOG',
+        'm2-title': 'Blood pressure, SpO₂ &amp; Glucose',
+        'm2-desc': 'Never faked through the camera. These stay inside dedicated log cards tagged with a clear Manual entry label.',
+        'm3-tag': '03 · NON-MEDICAL COMPANION',
+        'm3-title': 'Care AI &amp; 7-Day Habits',
+        'm3-desc': 'Four topic-focused assistants, meal photo scanning with an allergen reminder box, and bite-sized daily plans.',
+        'flow-tag': 'CORE CAMERA MEASUREMENT FLOW',
+        'flow-sub': 'Includes weak-signal recovery branch',
+        'fl-1-t': 'Home / Heart FAB',
+        'fl-1-d': 'Starts from the Measure heart rate card or the center Heart tab button.',
+        'fl-2-t': 'Pick Fast / Advanced',
+        'fl-2-d': 'Choose a quick BPM check or include HRV, Stress, and Energy.',
+        'fl-3-t': 'Permission &amp; Finger Cue',
+        'fl-3-d': 'Explains no photos are saved and shows light placement on the rear lens.',
+        'fl-4-t': '3-State Signal Wave',
+        'fl-4-d': 'Gray detecting, green steady lock, amber recovery prompt if signal weakens.',
+        'fl-5-t': 'Tag &amp; Save Reading',
+        'fl-5-d': 'Pick Resting, Walking, or Working before saving into History.',
+        'app-tag': '[ 04 // FINAL APP UI ]',
+        'app-title': 'INSIDE THE PULSERA MOBILE APP',
+        'app-intro': 'Every screen pairs the #FAFCFD light canvas with coral accents so checking daily numbers feels light and calm.',
+        's2-title': '01 · Calm Home &amp; personal health log',
+        's2-desc': 'Home puts the latest BPM and primary CTA within thumb reach, followed by the 7-day trend chart, manual vitals log (blood pressure, SpO₂, glucose), and a filterable Reading History list.',
+        's2-cap1': 'Pulsera Home · 7-day trend and manual log · Saved readings history',
+        's2-cap2': 'Pulse · Blood pressure · SpO₂ · Blood glucose',
+        's3-title': '02 · Rear camera guidance &amp; live pulse states',
+        's3-desc': 'The measuring screen tracks a continuous pulse wave across three clear color states (gray detecting, green locked, amber weak signal) so people know right away if they need to adjust their finger, while Stop measurement sits as a secondary button to prevent accidental taps.',
+        's3-cap-hand': 'Lightly covering the rear camera lens to read capillary light changes',
+        's3-cap-trio1': '01 · Pick Fast / Advanced',
+        's3-cap-trio2': '02 · Measuring',
+        's3-cap-trio3': '03 · HRV, Stress &amp; Energy results',
+        's3-sub-tag': 'TWO MODES &amp; ACTIVITY CONTEXT',
+        's3-sub-desc': 'Fast returns BPM quickly when you only have seconds; Advanced adds HRV, Stress, and Energy estimates. Activity tags (Resting, Walking, Working) sit directly above Save reading so an 84 BPM entry still makes sense a week later.',
+        's4-title': '03 · Care AI, 7-day plans &amp; Home widgets',
+        's4-desc': 'A pulse check takes about 30 seconds; the tools around it decide whether people come back tomorrow. Care AI groups four focused assistants by topic (heart, wellbeing, nutrition, fitness) and lets users photograph a meal for rough calorie and macro estimates, always paired with a yellow notice to double-check ingredients and allergens.',
+        's4-cap1': 'Care AI Chat · Your plate (calorie &amp; macro estimate with review notice) · 4 Soft 3D guides',
+        's4-cap1-sub': 'Heart · Wellbeing · Nutrition · Fitness',
+        's4-c2-title': 'Short 7-day plans',
+        's4-c2-desc': 'Split into bite-sized tracks (heart health, lifestyle, activity, DASH diet) mixing brief reads with guided movement sessions and an exit confirmation prompt.',
+        's4-c3-title': 'Home screen widgets &amp; reminders',
+        's4-c3-desc': 'The 4×2 widget surfaces pulse, blood pressure, SpO₂, and glucose directly on the iOS Home screen, paired with full add, edit, and delete controls for daily check-in reminders.',
+        's5-title': '04 · Single-screen Paywall &amp; edge states',
+        's5-desc': 'Pulsera Plus fits both plans ($39.99/year and $7.99 first week) plus one summary line inside a single non-scrolling view with no fake promo badges. Alongside it sit the three edge cases where first-time users drop off most often: a camera permission prompt confirming no photos are stored, a weak-signal recovery cue, and an empty Home leading straight into the first reading.',
+        's5-cap1': 'Pulsera Plus paywall (Yearly $39.99 · Weekly $7.99) fitting cleanly in a single viewport',
+        's5-cap2': 'Camera permission (no photos saved) · Weak signal recovery · Empty first-run Home',
+        'proto-tag': '[ 05 // INTERACTIVE PREVIEW ]',
+        'proto-title': 'CLICK THROUGH THE PULSERA APP FLOW',
+        'proto-desc': 'Built directly from the real Pulsera screens so you can scroll Home, run a simulated heart rate check, open Care AI, or jump between flows with zero load delay. Once the app hits the App Store, the store download link will live right alongside this preview.',
+        'proto-panel-title': 'JUMP BETWEEN CORE FLOWS',
+        'proto-panel-desc': 'Tap directly inside the phone on the left to complete a heart rate check, tag an activity, save to history, ask Care AI, or preview Pulsera Plus.',
+        'proto-btn-home': '<span>01 · Home</span><span>→</span>',
+        'proto-btn-measure': '<span>02 · Measure BPM</span><span>→</span>',
+        'proto-btn-care': '<span>03 · Care AI</span><span>→</span>',
+        'proto-btn-plan': '<span>04 · 7-Day Plan</span><span>→</span>',
+        'proto-btn-plus': '<span>05 · Pulsera Plus</span><span>→</span>',
+        's6-tag': '[ 06 // 1920PX LANDING PAGE ]',
+        's6-title': 'THE 1920PX DESKTOP LANDING PAGE',
+        's6-desc': 'The 1920px desktop page pairs generous whitespace with natural photography. Feature sections display the actual app widgets, Advanced metric tiles, and Care AI screens so visitors see the real interface before installing, closing with a morning-walk scene above the store launch slots.',
+        's6-demo-btn': 'Open interactive web demo',
+        's6-demo-note': 'Live web preview · Will switch to the official domain at launch',
+        's7-tag': '[ 07 // DESIGN SYSTEM ]',
+        's7-title': 'SHARED TOKENS AND 8PT TYPE SCALE',
+        's7-desc': 'Both the mobile app and desktop landing page run on one Plus Jakarta Sans 8pt scale (30 styles) and a static-checked palette: 5.23:1 on primary red CTAs, 5.48:1 for secondary copy on canvas, and 13.96:1 for primary text on white cards.',
+        'c1-desc': 'Main canvas',
+        'c2-desc': 'Metric cards',
+        'c3-desc': 'Inset inputs',
+        'c4-desc': 'Headings &amp; BPM',
+        'c5-desc': 'Primary CTA · 5.23:1',
+        'c6-desc': 'Heart accent &amp; FAB',
+        'learn-tag': '[ 08 // LEARNINGS &amp; NEXT STEPS ]',
+        'learn-title': 'WHAT I LEARNED FROM BUILDING PULSERA',
+        'lrn-1-t': 'Being honest about hardware limits builds lasting trust',
+        'lrn-1-d': 'Health users notice overstated claims right away. Separating rear-camera estimates from manual logs and keeping Care AI non-diagnostic set a calm, trustworthy tone from the first screen.',
+        'lrn-2-t': 'Retention lives outside the 30-second pulse reading',
+        'lrn-2-d': 'Activity tags at save time, live Home widgets, and short 7-day plans turn a standalone BPM check into a lightweight daily routine people want to revisit.',
+        'lrn-3-t': 'Sharing App and Web tokens early speeds up everything downstream',
+        'lrn-3-d': 'Running the 1920px landing page on the exact same 8pt Plus Jakarta Sans type scale and Soft Depth palette kept app and web unified with zero extra rework at handoff.',
+        'next-title': 'WHAT COMES NEXT',
+        'next-1': '• Support iOS and Android engineering implementation alongside Marchi Lab toward store release.',
+        'next-2': '• Watch first-attempt camera completion and activity-tag usage once public beta testing opens.',
+        'next-3': '• Add the live App Store download link directly inside the interactive preview upon launch.',
+        'signoff-text': 'Thank you for reading through. Hope you enjoyed seeing how Pulsera moved from camera constraints to a complete daily product.',
+        'cs-contact-tag': '[ GET IN TOUCH // COLLABORATION ]',
+        'cs-contact-title': 'LOOKING FOR A PRODUCT DESIGNER?',
+        'cs-contact-desc': 'I am open to product design opportunities, collaboration, or discussing craft perspectives.',
+        'btn-copy-email': 'Copy Email Address',
+        'btn-copied-email': '✓ Copied to clipboard!',
+        'btn-send-mail': 'Send Email',
+        'foot-back': 'BACK TO HOME',
+        'foot-next': 'NEXT PROJECT: SHORTPEEK'
+      }
+    };
+
+    // 8. Sticky TOC Smooth Scroll & Scroll-Spy
+    const tocLinks = document.querySelectorAll('[data-toc-target]');
+    const tocSectionIds = ['intro', 'problem', 'users', 'process', 'final-app', 'prototype', 'landing-page', 'design-system', 'learnings'];
+
+    function setActiveToc(id) {
+      tocLinks.forEach((link) => {
+        const active = link.getAttribute('data-toc-target') === id;
+        link.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+    }
+
+    tocLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('data-toc-target');
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        setActiveToc(id);
+        if (!prefersReducedMotion && typeof lenis !== 'undefined' && lenis && typeof lenis.scrollTo === 'function') {
+          lenis.scrollTo(target, { offset: -96 });
+        } else {
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const tocObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) setActiveToc(visible[0].target.id);
+      }, { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 });
+
+      tocSectionIds.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec) tocObserver.observe(sec);
+      });
+    }
+
+    function setLang(lang) {
+      lang = lang === 'en' ? 'en' : 'vi';
+      document.documentElement.lang = lang;
+      localStorage.setItem('tru_lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+      if (typeof updateProtoLabel === 'function') updateProtoLabel();
+      const viActive = 'lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
+      const viInactive = 'lang-btn-vi px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
+      const enActive = 'lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all bg-[var(--text-primary)] text-[var(--bg-primary)]';
+      const enInactive = 'lang-btn-en px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase transition-all text-[var(--text-muted)] hover:text-[var(--text-primary)]';
+      document.querySelectorAll('.lang-btn-vi').forEach(btn => { btn.className = (lang === 'vi') ? viActive : viInactive; });
+      document.querySelectorAll('.lang-btn-en').forEach(btn => { btn.className = (lang === 'en') ? enActive : enInactive; });
+      requestAnimationFrame(refreshLayoutEngine);
+    }
+
+    setLang(localStorage.getItem('tru_lang') || 'vi');
+  </script>
+  <script src="assets/js/interactive-fx.js?v=3"></script>
+</body>
+</html>

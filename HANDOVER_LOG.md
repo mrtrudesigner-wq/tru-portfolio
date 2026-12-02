@@ -807,3 +807,21 @@ Bằng chứng đọc từ DOM Framer và kết quả đối chiếu tài nguyê
     - Click `DỰ ÁN TIẾP THEO: YÊN`: rèm ToyFight chuyển tiếp sang `http://localhost:3459/yen` (không có `.html`).
     - Click logo `TRỨ`: rèm ToyFight kéo về trang chủ `http://localhost:3459/`.
 * **Trạng thái:** Đã hoàn tất kiểm thử, sẵn sàng đóng gói và đẩy lên nhánh `main` để Vercel triển khai tự động.
+
+---
+
+## 31. TÁI XÂY DỰNG CASE STUDY PULSERA (BRIGHT SOFT DEPTH, VISUAL-FIRST & FIGMA PROTOTYPE) — 01/12/2026
+* **Mục tiêu & Định hướng mới:**
+  * Đưa **Pulsera (Heart Rate Monitor Mobile App & 1920px Desktop Landing Page)** — sản phẩm thực tế tại **Marchi Lab (2026 · Chưa phát hành)** — lên vị trí đầu tiên **`01/`** trong portfolio, đẩy 4 dự án còn lại sang **`02/` → `05/`** (`Shortpeek`, `Yên`, `IQ Myth`, `MoMo Transfer`).
+  * Hủy hoàn toàn bản nháp v1 có bố cục tối `#11151B` và 5 tab ẩn kiểu workbench; xây dựng lại toàn bộ `pulsera.html` theo hướng **Bright Soft Depth (`#FAFCFD`, `#FFF6F8`, `#CF254A`, `#FF4568`)**, cuộn mở visual-first với 15 ảnh WebP custom studio (`assets/covers/pulsera-mobile.webp` + 14 file trong `assets/pulsera/`), câu chữ tự nhiên không em dash (`—`) và không sáo ngữ AI.
+* **Các hạng mục đã triển khai:**
+  1. **Khởi tạo `pulsera.html` theo bố cục Editorial kiểu Rachel How (9 chương, Sticky TOC) & Bản tương tác 0ms tự dựng:**
+     - Khung đọc 2 vùng trên Desktop: cột trái ghim mục lục 9 chương có Scroll-Spy (`#case-toc`) + dải nhảy mục lục trên Mobile (`#mobile-chapter-nav`); cột phải giới hạn `.editorial-col` (`740px`) cho phần chữ kết hợp khối hình ảnh Soft Depth sáng.
+     - Kể chuyện 0→1 đầy đủ: `Bối cảnh & vai trò` → `3 Rào cản đo qua camera & Coral HMW Banner + Mục tiêu` → `3 Nhóm người dùng & Jobs-to-be-Done` → `Quá trình (Ma trận 6 app tham chiếu + Luồng đo cốt lõi 5 bước)` → `Thiết kế App` (`scene2`..`scene5`, `#paywall-edges` cân bằng chiều cao tuyệt đối) → `Dùng thử 0ms` → `Landing Page 1920px` → `Hệ thống` → `Đúc kết, Bước tiếp theo & Lời cảm ơn`.
+     - Viết lại toàn bộ copy VI/EN tự nhiên, bỏ hoàn toàn dấu `—`, sáo ngữ AI và mọi cách diễn đạt kiểu redesign/bản nháp cũ.
+  2. **Đồng bộ toàn bộ Portfolio theo chuẩn Clean URLs (5 dự án):**
+     - `index.html`: Thêm hàng `CASE 01: PULSERA` (lọc `product`), cover `assets/covers/pulsera-mobile.webp`, lưới chân trang 5 dự án (`/pulsera` → `/momo`), Quick Drawer `drawerData.pulsera` (`01 / 05`), cập nhật `shortpeek..momo` sang `02/`–`05/`.
+     - `shortpeek.html`, `yen.html`, `iq-myth.html`, `momo.html`, `404.html`: Đồng bộ nhãn `02`–`05`, điều hướng trước/sau nối vòng `Momo ↔ Pulsera ↔ Shortpeek`, thêm card `Pulsera` và roulette `404.html`.
+     - `assets/js/interactive-fx.js`: Cập nhật `getPagePillLabels()`, `navigateWithCurtain()` và Menu Overlay `05 CASES`.
+     - `.github/scripts/report_analytics.py`: Bổ sung tracking & nhãn hiển thị cho `/pulsera`.
+* **Lưu ý trước khi deploy Vercel:** Đảm bảo quyền chia sẻ của file Figma Pulsera đang bật **`Anyone with the link can view`** để khách truy cập xem trực tiếp được Prototype mà không cần đăng nhập Figma.

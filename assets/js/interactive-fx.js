@@ -194,10 +194,11 @@
 
   function getPagePillLabels() {
     const file = getCurrentPageFile();
-    if (file === 'shortpeek.html') return ['TRỨ', 'CASE STUDY', '01. SHORTPEEK'];
-    if (file === 'yen.html') return ['TRỨ', 'CASE STUDY', '02. YÊN'];
-    if (file === 'iq-myth.html') return ['TRỨ', 'CASE STUDY', '03. IQ MYTH'];
-    if (file === 'momo.html') return ['TRỨ', 'CASE STUDY', '04. MOMO'];
+    if (file === 'pulsera.html') return ['TRỨ', 'CASE STUDY', '01. PULSERA'];
+    if (file === 'shortpeek.html') return ['TRỨ', 'CASE STUDY', '02. SHORTPEEK'];
+    if (file === 'yen.html') return ['TRỨ', 'CASE STUDY', '03. YÊN'];
+    if (file === 'iq-myth.html') return ['TRỨ', 'CASE STUDY', '04. IQ MYTH'];
+    if (file === 'momo.html') return ['TRỨ', 'CASE STUDY', '05. MOMO'];
     return ['TRỨ', 'PRODUCT DESIGNER', 'PORTFOLIO'];
   }
 
@@ -814,10 +815,11 @@
     document.querySelectorAll('.tru-exit-canvas').forEach((c) => c.remove());
 
     let destLabel = ['TRỨ', 'PRODUCT DESIGNER', 'PORTFOLIO'];
-    if (href.includes('shortpeek')) destLabel = ['TRỨ', 'CASE STUDY', '01. SHORTPEEK'];
-    else if (href.includes('yen')) destLabel = ['TRỨ', 'CASE STUDY', '02. YÊN'];
-    else if (href.includes('iq-myth')) destLabel = ['TRỨ', 'CASE STUDY', '03. IQ MYTH'];
-    else if (href.includes('momo')) destLabel = ['TRỨ', 'CASE STUDY', '04. MOMO'];
+    if (href.includes('pulsera')) destLabel = ['TRỨ', 'CASE STUDY', '01. PULSERA'];
+    else if (href.includes('shortpeek')) destLabel = ['TRỨ', 'CASE STUDY', '02. SHORTPEEK'];
+    else if (href.includes('yen')) destLabel = ['TRỨ', 'CASE STUDY', '03. YÊN'];
+    else if (href.includes('iq-myth')) destLabel = ['TRỨ', 'CASE STUDY', '04. IQ MYTH'];
+    else if (href.includes('momo')) destLabel = ['TRỨ', 'CASE STUDY', '05. MOMO'];
 
     const overlay = getOrCreateToyFightCurtain(destLabel);
     const cols = overlay.querySelectorAll('.tru-curtain-col');
@@ -963,33 +965,40 @@
             <div class="p-6 rounded-2xl hairline-all bg-[var(--bg-secondary)] space-y-4">
               <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] font-bold flex items-center justify-between">
                 <span data-menu-i18n="caseTitle">[ DỰ ÁN CASE STUDY ]</span>
-                <span class="font-mono">04 CASES</span>
+                <span class="font-mono">05 CASES</span>
               </div>
               <div class="space-y-2.5 font-mono text-xs uppercase">
+                <a href="/pulsera" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
+                  <div>
+                    <span class="font-bold text-sm block font-sans">01. PULSERA</span>
+                    <span class="text-[11px] text-[var(--text-muted)] normal-case">Healthcare · Camera HR App & Landing Page</span>
+                  </div>
+                  <span>↗</span>
+                </a>
                 <a href="/shortpeek" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
                   <div>
-                    <span class="font-bold text-sm block font-sans">01. SHORTPEEK</span>
+                    <span class="font-bold text-sm block font-sans">02. SHORTPEEK</span>
                     <span class="text-[11px] text-[var(--text-muted)] normal-case">Mobile App · UX Audit & UI Redesign</span>
                   </div>
                   <span>↗</span>
                 </a>
                 <a href="/yen" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
                   <div>
-                    <span class="font-bold text-sm block font-sans">02. YÊN</span>
+                    <span class="font-bold text-sm block font-sans">03. YÊN</span>
                     <span class="text-[11px] text-[var(--text-muted)] normal-case">Aging-Tech · Healthcare Dual App</span>
                   </div>
                   <span>↗</span>
                 </a>
                 <a href="/iq-myth" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
                   <div>
-                    <span class="font-bold text-sm block font-sans">03. IQ MYTH</span>
+                    <span class="font-bold text-sm block font-sans">04. IQ MYTH</span>
                     <span class="text-[11px] text-[var(--text-muted)] normal-case">EdTech Web App · Conversion Design</span>
                   </div>
                   <span>↗</span>
                 </a>
                 <a href="/momo" class="w-full text-left p-3.5 rounded-xl hairline-all hover:bg-[var(--bg-primary)] transition-all flex items-center justify-between group cursor-pointer block">
                   <div>
-                    <span class="font-bold text-sm block font-sans">04. MOMO TRANSFER</span>
+                    <span class="font-bold text-sm block font-sans">05. MOMO TRANSFER</span>
                     <span class="text-[11px] text-[var(--text-muted)] normal-case">Fintech Concept · User Research & UI Redesign</span>
                   </div>
                   <span>↗</span>
