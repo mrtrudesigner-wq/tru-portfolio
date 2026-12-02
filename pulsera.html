@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PULSERA: Ứng Dụng Đo Nhịp Tim &amp; Landing Page | Case Study · Trứ</title>
-  <meta name="description" content="Case study Pulsera tại Marchi Lab: thiết kế ứng dụng đo nhịp tim qua camera điện thoại, Care AI, kế hoạch 7 ngày, Prototype tương tác và Desktop Landing Page.">
+  <meta name="description" content="Pulsera tại Marchi Lab. Thiết kế ứng dụng đo nhịp tim qua camera và trang giới thiệu cho điện thoại, máy tính.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link id="dynamic-favicon" rel="icon" type="image/png" href="favicon-light.png">
   <script>
@@ -565,7 +565,7 @@
         </h1>
 
         <p class="case-hero-desc text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed" data-i18n="hero-desc">
-          Pulsera đo nhịp tim trực tiếp qua ống kính sau điện thoại mà không cần đồng hồ đeo tay, đi kèm sổ ghi chỉ số sức khỏe, Care AI và trang giới thiệu web. Tôi thiết kế sản phẩm này từ con số 0 tại Marchi Lab: luồng thao tác, giao diện app, hệ thống component dùng chung và Landing Page 1920px.
+          Pulsera đo nhịp tim qua camera sau điện thoại, không cần đồng hồ. Tôi thiết kế app và trang giới thiệu từ đầu tại Marchi Lab.
         </p>
       </div>
 
@@ -592,7 +592,7 @@
         </div>
         <div class="space-y-1.5">
           <dt class="text-[var(--text-muted)] uppercase" data-i18n="meta-plat-lbl">Nền tảng</dt>
-          <dd class="font-bold text-sm pulsera-accent" data-i18n="meta-plat-val">iOS · Android · Desktop Web</dd>
+          <dd class="font-bold text-sm pulsera-accent" data-i18n="meta-plat-val">iOS · Android · Web</dd>
         </div>
       </dl>
 
@@ -611,10 +611,10 @@
       <div class="editorial-col space-y-4 pt-2 gsap-card">
         <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight" data-i18n="intro-h2">Bối cảnh &amp; vai trò</h2>
         <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="intro-p1">
-          Không phải ai cũng đeo đồng hồ thông minh hằng ngày, nhưng hầu như ai cũng cầm sẵn điện thoại trên tay. Pulsera được Marchi Lab xây dựng để biến ống kính camera sau và đèn flash thành công cụ theo dõi nhịp tim hằng ngày, kết hợp cùng thói quen ghi nhận sức khỏe.
+          Nhiều người không đeo đồng hồ thông minh, nhưng lúc nào cũng cầm điện thoại. Marchi Lab làm Pulsera để ai cũng có thể đo nhịp tim nhanh bằng camera sau và ghi lại sức khỏe mỗi ngày.
         </p>
         <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="intro-p2">
-          Với vai trò Product Designer duy nhất của dự án, tôi trực tiếp đối chiếu sản phẩm trên thị trường, vạch ranh giới tính năng từ phần cứng camera, vẽ toàn bộ luồng app iOS/Android, Landing Page 1920px, bản dùng thử tương tác và bộ component dùng chung trước khi chuyển giao cho đội ngũ kỹ thuật.
+          Tôi làm Product Designer cùng một bạn BA: BA phụ trách phạm vi tính năng và nghiệp vụ, còn tôi khảo sát các app cùng loại, chốt cách xử lý giới hạn camera rồi thiết kế app iOS/Android, trang giới thiệu, bản dùng thử và bộ giao diện dùng chung.
         </p>
       </div>
     </section>
@@ -624,35 +624,35 @@
       <div class="editorial-col space-y-3">
         <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="prob-tag">[ 01 // BÀI TOÁN &amp; MỤC TIÊU ]</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="prob-title">
-          BA RÀO CẢN KHI ĐO NHỊP TIM BẰNG CAMERA
+          BA ĐIỂM KHIẾN NGƯỜI MỚI DỄ BỎ DỞ
         </h2>
         <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="prob-intro">
-          Khi tìm hiểu các ứng dụng đo nhịp tim phổ biến trên App Store, ba vấn đề lặp đi lặp lại khiến người mới dễ bỏ dở ngay trong ngày đầu tiên:
+          Khi dùng thử các app đo nhịp tim phổ biến trên App Store, tôi gặp đi gặp lại ba lỗi này:
         </p>
       </div>
 
       <div class="editorial-col hairline-t hairline-b divide-y divide-[var(--border-color)] gsap-card">
         <div class="py-6 space-y-2">
           <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="p1-tag">PROBLEM 01 · PHẦN CỨNG</div>
-          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p1-title">Đặt lệch tay là rớt tín hiệu ngay lần đo đầu</h3>
+          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p1-title">Lệch ngón tay là mất sóng</h3>
           <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="p1-desc">
-            Người dùng mới thường che lệch ống kính hoặc ấn ngón tay quá mạnh làm máu dưới da khó lưu thông. Nếu màn hình không phản hồi trạng thái sóng theo thời gian thực, họ dễ nghĩ app bị lỗi rồi thoát ra luôn.
+            Đặt hở ống kính hoặc ấn quá mạnh là máy không đọc được nhịp. Nếu màn hình không báo rõ nên chờ hay chỉnh tay, người dùng tưởng app lỗi rồi thoát luôn.
           </p>
         </div>
 
         <div class="py-6 space-y-2">
           <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="p2-tag">PROBLEM 02 · NIỀM TIN</div>
-          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p2-title">Mập mờ giới hạn đo &amp; cảm giác bệnh án lạnh lẽo</h3>
+          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p2-title">Nhập nhằng giới hạn đo, giao diện lạnh lẽo</h3>
           <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="p2-desc">
-            Camera điện thoại không tự đo được huyết áp hay đường huyết. Trộn chung chỉ số ước lượng với số nhập tay hoặc dùng giao diện y tế quá gắt dễ khiến người dùng hiểu lầm và lo lắng không cần thiết.
+            Camera điện thoại không đo được huyết áp hay đường huyết. Gộp chung số ước lượng với số tự nhập trên giao diện kiểu bệnh án chỉ khiến người xem hiểu nhầm và lo lắng.
           </p>
         </div>
 
         <div class="py-6 space-y-2">
           <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="p3-tag">PROBLEM 03 · THÓI QUEN</div>
-          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p3-title">Chỉ mở lên 30 giây rồi quên</h3>
+          <h3 class="text-lg sm:text-xl font-bold" data-i18n="p3-title">Đo xong 30 giây rồi quên</h3>
           <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="p3-desc">
-            Một con số BPM trơ trọi thiếu ngữ cảnh (đo lúc nghỉ hay vừa đi bộ) sẽ nhanh chóng bị bỏ quên, không tạo được lý do để người dùng quay lại mỗi ngày hay cân nhắc gói Plus.
+            Chỉ hiện mỗi con số BPM mà không biết lúc đó đang nghỉ hay vừa đi bộ thì xem xong rất dễ quên, chẳng có lý do gì để mở lại hôm sau.
           </p>
         </div>
       </div>
@@ -661,7 +661,7 @@
         <div class="hmw-banner rounded-3xl p-7 sm:p-10 space-y-3">
           <div class="font-mono text-[11px] uppercase tracking-mono text-white/80 font-bold" data-i18n="hmw-tag">HOW MIGHT WE</div>
           <p class="text-xl sm:text-2xl font-bold leading-snug text-white" data-i18n="hmw-quote">
-            “Làm sao giúp người không đeo đồng hồ thông minh đo nhịp tim qua camera điện thoại thành công ngay lần đầu, và đủ yên tâm để mở theo dõi sức khỏe mỗi ngày?”
+            “Làm sao để người không đeo đồng hồ đo nhịp tim bằng camera thành công ngay lần đầu, và thấy thoải mái để mở theo dõi mỗi ngày?”
           </p>
         </div>
       </div>
@@ -670,15 +670,15 @@
         <div class="space-y-3">
           <div class="font-mono text-[11px] uppercase tracking-mono text-[var(--text-muted)] font-bold" data-i18n="goal-u-lbl">MỤC TIÊU NGƯỜI DÙNG</div>
           <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-            <li data-i18n="goal-u-1">• Kiểm tra nhịp tim qua camera sau rõ ràng trong 30 giây mà không bối rối.</li>
-            <li data-i18n="goal-u-2">• Đọc hiểu con số theo bối cảnh sinh hoạt (nghỉ ngơi, đi bộ, làm việc) trên một giao diện dịu mắt.</li>
+            <li data-i18n="goal-u-1">• Đo xong nhịp tim bằng camera sau trong 30 giây mà không phải đoán cách đặt tay.</li>
+            <li data-i18n="goal-u-2">• Xem số đo kèm hoạt động vừa làm trên giao diện nhẹ nhàng, dễ hiểu.</li>
           </ul>
         </div>
         <div class="space-y-3">
           <div class="font-mono text-[11px] uppercase tracking-mono text-[var(--text-muted)] font-bold" data-i18n="goal-p-lbl">MỤC TIÊU SẢN PHẨM</div>
           <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-            <li data-i18n="goal-p-1">• Giữ nhịp quay lại tự nhiên qua Care AI, kế hoạch 7 ngày, nhắc nhở và widget màn hình chính.</li>
-            <li data-i18n="goal-p-2">• Đặt ranh giới minh bạch giữa dữ liệu camera và phần ghi tay, trình bày gói Plus gọn trên một màn hình.</li>
+            <li data-i18n="goal-p-1">• Tạo thói quen mở app hằng ngày qua Care AI, kế hoạch 7 ngày, nhắc giờ và widget.</li>
+            <li data-i18n="goal-p-2">• Tách rõ số đo qua camera với sổ ghi tay, xếp gọn gói Plus trong một màn hình.</li>
           </ul>
         </div>
       </div>
@@ -689,10 +689,10 @@
       <div class="editorial-col space-y-3">
         <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="users-tag">[ 02 // NGƯỜI DÙNG ]</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="users-title">
-          BA NHÓM NGƯỜI DÙNG CHÍNH &amp; JOBS-TO-BE-DONE
+          AI SẼ DÙNG PULSERA?
         </h2>
         <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="users-intro">
-          Thay vì dựng chân dung chung chung, tôi bám sát ba tình huống thực tế mà người dùng tìm đến một ứng dụng đo nhịp tim trên điện thoại:
+          Ba tình huống phổ biến nhất khi một người mở điện thoại để đo nhịp tim:
         </p>
       </div>
 
@@ -700,15 +700,15 @@
         <article class="p-6 rounded-2xl hairline-all bg-[var(--bg-secondary)] flex flex-col justify-between space-y-5">
           <div class="space-y-2.5">
             <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="u1-tag">01 / KHÔNG ĐEO ĐỒNG HỒ</div>
-            <h3 class="text-lg font-bold" data-i18n="u1-title">Người kiểm tra nhanh</h3>
+            <h3 class="text-lg font-bold" data-i18n="u1-title">Người cần đo nhanh</h3>
             <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="u1-desc">
-              Cần đo lại nhịp tim sau khi leo cầu thang, uống cà phê hoặc thấy hơi hồi hộp giữa giờ làm việc.
+              Vừa leo cầu thang, uống cà phê hoặc thấy hơi hồi hộp giữa giờ làm.
             </p>
           </div>
           <div class="pt-4 hairline-t space-y-1.5">
             <div class="font-mono text-[10px] uppercase tracking-mono text-[var(--text-muted)] font-bold">JOBS-TO-BE-DONE</div>
             <p class="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed" data-i18n="u1-jtbd">
-              “Khi không đeo thiết bị theo dõi, tôi muốn đo xong nhịp tim trong 30 giây bằng camera để biết ngay mình có đang ổn không.”
+              “Không đeo đồng hồ thì mở camera đo 30 giây cho yên tâm rồi làm việc tiếp.”
             </p>
           </div>
         </article>
@@ -716,15 +716,15 @@
         <article class="p-6 rounded-2xl hairline-all bg-[var(--bg-secondary)] flex flex-col justify-between space-y-5">
           <div class="space-y-2.5">
             <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="u2-tag">02 / THEO DÕI HẰNG NGÀY</div>
-            <h3 class="text-lg font-bold" data-i18n="u2-title">Người ghi sổ sức khỏe</h3>
+            <h3 class="text-lg font-bold" data-i18n="u2-title">Người ghi sổ mỗi ngày</h3>
             <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="u2-desc">
-              Muốn gom nhịp tim cùng huyết áp, SpO₂, đường huyết và bữa ăn vào cùng một nơi để xem lại theo tuần.
+              Muốn gom nhịp tim, huyết áp, SpO₂, đường huyết và bữa ăn vào cùng một chỗ.
             </p>
           </div>
           <div class="pt-4 hairline-t space-y-1.5">
             <div class="font-mono text-[10px] uppercase tracking-mono text-[var(--text-muted)] font-bold">JOBS-TO-BE-DONE</div>
             <p class="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed" data-i18n="u2-jtbd">
-              “Khi lưu chỉ số mỗi sáng, tôi muốn gắn kèm hoạt động vừa làm để cuối tuần nhìn lại vẫn hiểu vì sao nhịp tim tăng hay giảm.”
+              “Lưu số đo kèm việc vừa làm, để cuối tuần xem lại còn nhớ vì sao nhịp tim tăng hay giảm.”
             </p>
           </div>
         </article>
@@ -734,13 +734,13 @@
             <div class="font-mono text-[11px] uppercase tracking-mono pulsera-accent font-bold" data-i18n="u3-tag">03 / CẦN GIẢI THÍCH NHẸ NHÀNG</div>
             <h3 class="text-lg font-bold" data-i18n="u3-title">Người dễ lo trước con số</h3>
             <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="u3-desc">
-              Dễ hoang mang nếu app hiển thị thuật ngữ y khoa dày đặc hoặc cảnh báo mơ hồ sau khi đo.
+              Ngại các app đầy thuật ngữ y khoa hoặc cảnh báo đỏ gây hoang mang.
             </p>
           </div>
           <div class="pt-4 hairline-t space-y-1.5">
             <div class="font-mono text-[10px] uppercase tracking-mono text-[var(--text-muted)] font-bold">JOBS-TO-BE-DONE</div>
             <p class="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed" data-i18n="u3-jtbd">
-              “Khi thấy một con số lạ, tôi muốn đọc lời giải thích dễ hiểu và các gợi ý thói quen nhỏ thay vì cảm giác đang xem bệnh án.”
+              “Gặp số lạ thì giải thích dễ hiểu kèm vài gợi ý nhẹ, đừng làm tôi thấy như đang đọc bệnh án.”
             </p>
           </div>
         </article>
@@ -752,10 +752,10 @@
       <div class="editorial-col space-y-3">
         <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="proc-tag">[ 03 // QUÁ TRÌNH 0→1 ]</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="proc-title">
-          ĐỐI CHIẾU 6 ỨNG DỤNG &amp; BẢN ĐỒ LUỒNG ĐO
+          SO SÁNH 6 APP &amp; LUỒNG ĐO CHÍNH
         </h2>
         <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="proc-intro">
-          Trước khi dựng màn hình, tôi kiểm tra cách sáu sản phẩm sức khỏe vận hành gồm Instant Heart Rate, Welltory, Apple Health, Samsung Health, Oura và Polar Flow để chốt ranh giới tính năng cho Pulsera.
+          Trước khi vẽ giao diện, tôi xem cách 6 app lớn xử lý dữ liệu sức khỏe để chốt rõ phần nào Pulsera ước lượng qua camera, phần nào cho nhập tay.
         </p>
       </div>
 
@@ -766,24 +766,24 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="space-y-2">
-            <div class="font-mono text-[11px] font-bold uppercase text-[#CF254A]" data-i18n="m1-tag">01 · CAMERA ĐO TRỰC TIẾP</div>
+            <div class="font-mono text-[11px] font-bold uppercase text-[#CF254A]" data-i18n="m1-tag">01 · ĐO BẰNG CAMERA</div>
             <h3 class="text-base font-bold text-[#232D38]" data-i18n="m1-title">Nhịp tim &amp; chỉ số ước lượng</h3>
             <p class="text-sm text-[#5B6976] leading-relaxed" data-i18n="m1-desc">
-              Chế độ Fast trả BPM trong 15–30 giây; Advanced bổ sung HRV, Stress, Energy kèm nhãn ghi rõ đây là ước lượng cá nhân.
+              Fast ước lượng nhịp tim (BPM) và HRV. Advanced · Plus bổ sung Stress, Energy và Heart score.
             </p>
           </div>
           <div class="space-y-2">
-            <div class="font-mono text-[11px] font-bold uppercase text-[#232D38]" data-i18n="m2-tag">02 · GHI THỦ CÔNG MINH BẠCH</div>
+            <div class="font-mono text-[11px] font-bold uppercase text-[#232D38]" data-i18n="m2-tag">02 · GHI TAY RÕ RÀNG</div>
             <h3 class="text-base font-bold text-[#232D38]" data-i18n="m2-title">Huyết áp, SpO₂ &amp; Đường huyết</h3>
             <p class="text-sm text-[#5B6976] leading-relaxed" data-i18n="m2-desc">
-              Không giả lập đo qua camera. Nhóm chỉ số này nằm trong thẻ sổ ghi tay có nhãn Manual entry tách biệt hoàn toàn.
+              Không giả đo bằng camera. Ba chỉ số này nằm riêng trong sổ tay có nhãn Manual entry.
             </p>
           </div>
           <div class="space-y-2">
-            <div class="font-mono text-[11px] font-bold uppercase text-[#232D38]" data-i18n="m3-tag">03 · ĐỒNG HÀNH PHI Y KHOA</div>
+            <div class="font-mono text-[11px] font-bold uppercase text-[#232D38]" data-i18n="m3-tag">03 · ĐỒNG HÀNH MỖI NGÀY</div>
             <h3 class="text-base font-bold text-[#232D38]" data-i18n="m3-title">Care AI &amp; Thói quen 7 ngày</h3>
             <p class="text-sm text-[#5B6976] leading-relaxed" data-i18n="m3-desc">
-              Hỏi đáp theo 4 chủ đề, quét bữa ăn có khung vàng nhắc kiểm tra dị ứng, và kế hoạch nhỏ giữ nhịp sử dụng mỗi ngày.
+              Hỏi đáp theo 4 chủ đề, chụp bữa ăn kèm khung vàng nhắc kiểm tra dị ứng, cùng các kế hoạch ngắn.
             </p>
           </div>
         </div>
@@ -791,34 +791,34 @@
 
       <div class="rounded-3xl soft-plate-blush p-6 sm:p-8 space-y-5 text-[#232D38] gsap-card">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-4">
-          <span class="font-mono text-xs uppercase font-bold text-[#CF254A]" data-i18n="flow-tag">LUỒNG ĐO NHỊP TIM CỐT LÕI (CORE FLOW)</span>
-          <span class="font-mono text-[11px] text-[#5B6976]" data-i18n="flow-sub">Bao gồm nhánh khôi phục tín hiệu yếu</span>
+          <span class="font-mono text-xs uppercase font-bold text-[#CF254A]" data-i18n="flow-tag">LUỒNG ĐO NHỊP TIM CHÍNH</span>
+          <span class="font-mono text-[11px] text-[#5B6976]" data-i18n="flow-sub">Kèm nhánh xử lý khi tín hiệu yếu</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div class="p-4 rounded-2xl bg-white border border-black/10 space-y-1.5">
             <span class="font-mono text-[10px] font-bold text-[#CF254A] block">01</span>
-            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-1-t">Trang chủ / FAB</div>
-            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-1-d">Mở thẳng từ nút Measure heart rate hoặc nút tim giữa thanh đáy.</p>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-1-t">Trang chủ / Nút đo</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-1-d">Bấm Measure heart rate hoặc nút tim giữa thanh đáy.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-black/10 space-y-1.5">
             <span class="font-mono text-[10px] font-bold text-[#CF254A] block">02</span>
-            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-2-t">Chọn Fast / Advanced</div>
-            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-2-d">Chọn đo nhanh BPM hoặc đo kèm HRV, Stress và Energy.</p>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-2-t">Chọn chế độ đo</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-2-d">Fast để đo nhanh; Advanced · Plus để xem thêm chỉ số.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-black/10 space-y-1.5">
             <span class="font-mono text-[10px] font-bold text-[#CF254A] block">03</span>
-            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-3-t">Xin quyền &amp; đặt tay</div>
-            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-3-d">Giải thích không lưu ảnh, hướng dẫn phủ nhẹ lên camera sau.</p>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-3-t">Cấp quyền &amp; đặt tay</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-3-d">Cam kết không lưu ảnh, hướng dẫn đặt nhẹ ngón tay lên ống kính.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-[#F59E0B]/45 space-y-1.5">
             <span class="font-mono text-[10px] font-bold text-[#B45309] block">04</span>
-            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-4-t">Bắt sóng 3 trạng thái</div>
-            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-4-d">Xám đang dò, xanh bắt nhịp, vàng cảnh báo giữ ổn định nếu rớt sóng.</p>
+            <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-4-t">Đọc sóng 3 trạng thái</div>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-4-d">Xám đang dò, xanh đã bắt nhịp, vàng tạm dừng và nhắc chỉnh tay.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-[#CF254A]/35 space-y-1.5">
             <span class="font-mono text-[10px] font-bold text-[#CF254A] block">05</span>
             <div class="font-bold text-sm text-[#232D38]" data-i18n="fl-5-t">Gắn thẻ &amp; Lưu</div>
-            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-5-d">Chọn trạng thái (Resting, Walking, Working) rồi lưu vào Lịch sử.</p>
+            <p class="text-xs text-[#5B6976] leading-relaxed" data-i18n="fl-5-d">Chọn trạng thái (Resting, Walking, Working...) rồi lưu vào Lịch sử.</p>
           </div>
         </div>
       </div>
@@ -832,7 +832,7 @@
           GIAO DIỆN CHÍNH CỦA PULSERA
         </h2>
         <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="app-intro">
-          Toàn bộ giao diện giữ bảng màu sáng #FAFCFD kết hợp đỏ san hô để người dùng mở xem hằng ngày mà không thấy áp lực.
+          Nền sáng #FAFCFD kết hợp điểm nhấn đỏ san hô giữ cảm giác nhẹ nhàng, dễ nhìn mỗi ngày.
         </p>
       </div>
 
@@ -840,10 +840,10 @@
       <div class="space-y-6">
         <div class="editorial-col space-y-2.5">
           <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight" data-i18n="s2-title">
-            01 · Trang chủ dịu mắt và sổ ghi chỉ số
+            01 · Trang chủ gọn và sổ sức khỏe
           </h3>
           <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s2-desc">
-            Trang chủ đặt số đo mới nhất cùng nút đo ngay trong tầm với. Ngay bên dưới là biểu đồ trung bình 7 ngày, sổ ghi thủ công (Huyết áp, SpO₂, Đường huyết) và màn hình Lịch sử cho phép lọc theo chế độ Fast hoặc Advanced.
+            Số đo mới nhất và nút đo nằm ngay tầm ngón cái. Bên dưới là biểu đồ 7 ngày, sổ ghi tay (Huyết áp, SpO₂, Đường huyết) và Lịch sử lọc được theo Fast hoặc Advanced.
           </p>
         </div>
 
@@ -862,10 +862,10 @@
       <div class="space-y-8 pt-10 hairline-t">
         <div class="editorial-col space-y-2.5">
           <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight" data-i18n="s3-title">
-            02 · Đặt ngón tay lên ống kính sau và đọc sóng nhịp
+            02 · Đặt tay lên camera và đọc sóng nhịp
           </h3>
           <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s3-desc">
-            Màn đo hiển thị đường sóng nhịp tim liên tục theo ba màu rõ rệt (xám đang dò, xanh đã bắt nhịp, vàng tín hiệu yếu) để người dùng biết ngay có cần chỉnh tay không, còn nút Stop measurement đặt ở mức phụ để tránh bấm nhầm giữa chừng.
+            Màu và nhãn trên đường sóng báo rõ lúc nào nên chờ, lúc nào cần chỉnh tay. Nếu tín hiệu yếu, máy tạm dừng, hiện dấu gạch thay số BPM và nhắc phủ kín ống kính, giữ tay yên.
           </p>
         </div>
 
@@ -876,18 +876,18 @@
             <img src="assets/pulsera/scene3-camera-hand.webp" alt="Ảnh bàn tay đặt ngón trỏ lên cụm camera sau iPhone" loading="lazy" decoding="async" class="w-full h-auto lg:absolute lg:inset-0 lg:w-full lg:h-full object-cover object-bottom block">
           </div>
           <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] self-start" data-i18n="s3-cap-hand">
-            Phủ nhẹ ngón trỏ lên cụm ống kính sau để đọc biến thiên ánh sáng mao mạch
+            Đặt nhẹ ngón trỏ phủ kín ống kính sau để camera đọc nhịp mạch
           </figcaption>
         </figure>
 
         <figure class="lg:col-span-7 flex flex-col gap-3">
           <div class="rounded-3xl overflow-hidden soft-plate h-full flex items-center">
-            <img src="assets/pulsera/scene3-measure-trio.webp" alt="Ba bước đo nhịp tim: chọn chế độ Fast hoặc Advanced, đang đo qua camera và kết quả chi tiết" loading="lazy" decoding="async" class="w-full h-auto block">
+            <img src="assets/pulsera/scene3-measure-trio.webp" alt="Ba bước đo nhịp tim: chọn Fast hoặc Advanced · Plus, đang đo qua camera và xem kết quả Advanced · Plus" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
           <figcaption class="font-mono text-[11px] uppercase text-[var(--text-muted)] flex flex-wrap justify-between gap-2 self-start w-full">
-            <span data-i18n="s3-cap-trio1">01 · Chọn Fast / Advanced</span>
+            <span data-i18n="s3-cap-trio1">01 · Chọn Fast hoặc Advanced · Plus</span>
             <span data-i18n="s3-cap-trio2">02 · Đang đo</span>
-            <span class="pulsera-accent" data-i18n="s3-cap-trio3">03 · Kết quả HRV, Stress &amp; Energy</span>
+            <span class="pulsera-accent" data-i18n="s3-cap-trio3">03 · Kết quả Advanced · Plus</span>
           </figcaption>
         </figure>
       </div>
@@ -900,9 +900,9 @@
           </div>
         </figure>
         <div class="lg:col-span-4 space-y-3">
-          <span class="font-mono text-xs font-bold uppercase pulsera-accent block" data-i18n="s3-sub-tag">HAI CHẾ ĐỘ ĐO &amp; THẺ NGỮ CẢNH</span>
+          <span class="font-mono text-xs font-bold uppercase pulsera-accent block" data-i18n="s3-sub-tag">GẮN NGỮ CẢNH TRƯỚC KHI LƯU</span>
           <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s3-sub-desc">
-            Chế độ Fast trả số BPM nhanh khi bận, còn Advanced ước lượng thêm HRV, Stress và Energy. Thẻ hoạt động vừa làm (Resting, Walking, Working) nằm ngay trên nút Save reading để tuần sau mở lịch sử ra, người dùng vẫn nhớ 84 BPM hôm đó là lúc đang ngồi nghỉ hay vừa đi bộ về.
+            Thẻ hoạt động đặt ngay trên nút lưu. Sau này xem lại 84 BPM, bạn biết ngay lúc đó mình đang nghỉ hay vừa đi bộ.
           </p>
         </div>
       </div>
@@ -914,7 +914,7 @@
             03 · Care AI, kế hoạch 7 ngày và widget
           </h3>
           <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s4-desc">
-            Một lần đo chỉ tốn khoảng 30 giây, phần giữ người dùng quay lại nằm ở những tiện ích dùng trong ngày. Care AI chia sẵn bốn trợ lý theo từng nhóm câu hỏi (tim mạch, tinh thần, dinh dưỡng, vận động) và cho phép chụp ảnh bữa ăn để ước lượng calo, macro, luôn đi kèm khung cảnh báo vàng nhắc kiểm tra lại thành phần và dị ứng.
+            Một lần đo chỉ mất 30 giây, nên tôi mở rộng thêm các tiện ích dùng hằng ngày. Care AI chia bốn chủ đề hỏi đáp (tim mạch, tinh thần, dinh dưỡng, vận động) và cho chụp bữa ăn ước lượng calo, macro kèm khung vàng nhắc kiểm tra lại dị ứng.
           </p>
         </div>
 
@@ -936,9 +936,9 @@
             <img src="assets/pulsera/scene4-plan-habits.webp" alt="Thử thách tim mạch 7 ngày và danh sách thói quen nhỏ hằng ngày trên Pulsera" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
           <div class="space-y-1.5">
-            <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="s4-c2-title">Thử thách 7 ngày vừa nhịp sống</h3>
+            <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="s4-c2-title">Kế hoạch 7 ngày dễ theo</h3>
             <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="s4-c2-desc">
-              Chia thành từng chặng ngắn (tim mạch, lối sống, vận động, chế độ ăn DASH) gồm bài đọc nhanh và bài tập ngắn, có hộp thoại hỏi xác nhận khi thoát giữa chừng.
+              Các chặng ngắn (tim mạch, lối sống, vận động, ăn DASH) gồm bài đọc nhanh, bài tập nhẹ và hộp thoại xác nhận khi thoát giữa chừng.
             </p>
           </div>
         </figure>
@@ -948,9 +948,9 @@
             <img src="assets/pulsera/scene4-widgets-reminders.webp" alt="Widget 4x2 hiển thị 4 chỉ số sức khỏe, Widget 2x2 và màn hình chỉnh sửa xóa nhắc nhở" loading="lazy" decoding="async" class="w-full h-auto block">
           </div>
           <div class="space-y-1.5">
-            <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="s4-c3-title">Widget màn hình chính &amp; lịch nhắc đo</h3>
+            <h3 class="text-base font-bold uppercase tracking-tight" data-i18n="s4-c3-title">Widget màn hình chính &amp; nhắc giờ đo</h3>
             <p class="text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="s4-c3-desc">
-              Widget 4×2 đưa thẳng nhịp tim, huyết áp, SpO₂ và đường huyết ra màn hình chính để xem nhanh không cần mở app, đi kèm luồng tạo, sửa và xóa giờ nhắc hằng ngày.
+              Widget 4×2 hiện luôn nhịp tim, huyết áp, SpO₂ và đường huyết ngoài màn hình chính, đi kèm phần tạo, sửa và xóa giờ nhắc đo mỗi ngày.
             </p>
           </div>
         </figure>
@@ -961,10 +961,10 @@
       <div id="paywall-edges" class="space-y-8 pt-10 hairline-t">
         <div class="editorial-col space-y-2.5">
           <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight" data-i18n="s5-title">
-            04 · Gói trả phí gọn và các màn xử lý lỗi
+            04 · Gói Plus một màn hình &amp; xử lý lỗi
           </h3>
           <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s5-desc">
-          Màn Pulsera Plus đặt cả hai gói giá ($39.99/năm và $7.99/tuần đầu) cùng một dòng tóm tắt quyền lợi trong đúng một khung hình không cần cuộn và không nhồi nhãn khuyến mãi ảo. Bên cạnh đó, ba tình huống dễ làm người mới bỏ ngang nhất đều có màn hướng dẫn riêng: xin quyền camera kèm cam kết không lưu ảnh, màn giữ ổn định khi tín hiệu yếu, và trang chủ trống dẫn thẳng vào lần đo đầu.
+          Pulsera Plus xếp gọn cả hai gói giá và quyền lợi trong một khung nhìn. Các tình huống dễ làm người mới khựng lại đều có màn hướng dẫn riêng: xin quyền camera, chỉnh tay khi yếu sóng và Trang chủ trống.
           </p>
         </div>
 
@@ -995,10 +995,10 @@
       <div class="editorial-col space-y-2.5">
         <div class="font-mono text-xs uppercase tracking-mono pulsera-accent font-bold" data-i18n="proto-tag">[ 05 // DÙNG THỬ TƯƠNG TÁC ]</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="proto-title">
-          BẤM THỬ TRỰC TIẾP TRÊN MÀN HÌNH PULSERA
+          BẤM THỬ TRỰC TIẾP TRÊN PULSERA
         </h2>
         <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="proto-desc">
-          Bản tương tác dựng trực tiếp từ các màn hình thật của Pulsera để bấm thử mượt ngay trên trang mà không phải chờ tải file nhúng nặng. Bạn có thể cuộn Trang chủ, bấm đo nhịp tim giả lập, mở Care AI hoặc chuyển nhanh từng luồng bên phải. Khi app lên App Store, khu vực này sẽ gắn thêm đường dẫn tải trực tiếp.
+          Bấm thẳng vào điện thoại để thử đo nhịp tim hoặc nhảy nhanh sang từng luồng. Cả Fast và Advanced đều mở cùng màn kết quả mẫu Advanced · Plus.
         </p>
       </div>
 
@@ -1071,9 +1071,9 @@
           <div class="lg:col-span-6 space-y-6 text-[#232D38]">
             <div class="space-y-2">
               <span class="font-mono text-[11px] uppercase font-bold tracking-mono text-[#CF254A] block" id="proto-current-label">Đang xem · Trang chủ Pulsera</span>
-              <h3 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#232D38]" data-i18n="proto-panel-title">CHUYỂN NHANH CÁC LUỒNG CHÍNH</h3>
+              <h3 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#232D38]" data-i18n="proto-panel-title">CHUYỂN NHANH CÁC LUỒNG</h3>
               <p class="text-sm sm:text-base text-[#5B6976] leading-relaxed" data-i18n="proto-panel-desc">
-                Nhấn trực tiếp vào từng nút hoặc thẻ trên màn hình điện thoại bên cạnh để đi hết một vòng đo nhịp tim, gắn thẻ hoạt động, lưu lịch sử, hỏi Care AI hoặc xem màn Pulsera Plus.
+                Bấm trực tiếp trên màn hình bên cạnh để đo nhịp tim, gắn thẻ hoạt động, lưu lịch sử, hỏi Care AI, xem sổ ghi tay hoặc mở Cài đặt.
               </p>
             </div>
 
@@ -1099,23 +1099,23 @@
       </div>
     </section>
 
-    <!-- CHAPTER 7 / DESKTOP LANDING PAGE (1920PX) -->
+    <!-- CHAPTER 7 / LANDING PAGE -->
     <section id="landing-page" class="space-y-10 md:space-y-12 pt-14 md:pt-16 hairline-t gsap-reveal">
       <div class="editorial-col space-y-2.5">
-        <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="s6-tag">[ 06 // LANDING PAGE 1920PX ]</div>
+        <div class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)]" data-i18n="s6-tag">[ 06 // WEB ]</div>
         <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="s6-title">
-          TRANG GIỚI THIỆU TRÊN DESKTOP
+          TRANG GIỚI THIỆU
         </h2>
         <p class="text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s6-desc">
-          Trang web 1920px giữ bố cục thoáng với ảnh đời thường làm chủ đạo. Các khối giới thiệu đặt trực tiếp widget, thẻ chỉ số Advanced và hội thoại Care AI thật từ trong app để người xem thấy rõ giao diện trước khi cài, khép lại bằng khung cảnh đi bộ buổi sáng ngay trên cụm nút App Store và Google Play.
+          Tôi thiết kế bản web cho cả điện thoại lẫn máy tính, đưa thẳng màn hình và widget thật lên trang để người xem hình dung rõ app trước khi tải.
         </p>
         <div class="pt-2 flex flex-wrap items-center gap-3">
           <a id="lp-demo-cta" href="https://emoji-mono-02941453.figma.site" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#CF254A] hover:bg-[#B81E40] text-white font-mono text-xs uppercase tracking-mono font-bold transition-colors shadow-sm">
-            <span data-i18n="s6-demo-btn">Xem bản demo web tương tác</span>
+            <span data-i18n="s6-demo-btn">Xem bản web demo</span>
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
           </a>
           <span class="font-mono text-[11px] uppercase text-[var(--text-muted)]" data-i18n="s6-demo-note">
-            Bản web xem trước · Sẽ cập nhật tên miền chính thức khi ra mắt
+            Bản xem trước · Sẽ gắn tên miền chính thức khi ra mắt
           </span>
         </div>
       </div>
@@ -1125,9 +1125,9 @@
     <section id="design-system" class="space-y-8 pt-14 md:pt-16 hairline-t gsap-reveal">
       <div class="editorial-col space-y-2.5">
         <span class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] block" data-i18n="s7-tag">[ 07 // HỆ THỐNG THIẾT KẾ ]</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight" data-i18n="s7-title">BẢNG MÀU VÀ THANG CHỮ DÙNG CHUNG</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight" data-i18n="s7-title">BẢNG MÀU &amp; CHỮ DÙNG CHUNG</h2>
         <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="s7-desc">
-          Cả Mobile App lẫn Desktop Landing Page dùng chung bộ chữ Plus Jakarta Sans theo thang bội 8 (30 kiểu chữ) và hệ màu đã kiểm tra độ tương phản tĩnh: nút đỏ chữ trắng 5.23:1, chữ phụ trên nền 5.48:1 và chữ chính trên thẻ trắng 13.96:1.
+          App và web dùng chung bảng màu cùng 30 kiểu chữ Plus Jakarta Sans. Độ tương phản đã kiểm tra đạt 5.23:1 (nút chính), 5.48:1 (chữ phụ) và 13.96:1 (chữ chính trên thẻ trắng).
         </p>
       </div>
 
@@ -1164,44 +1164,44 @@
       <div class="editorial-col space-y-8">
         <div class="space-y-2.5">
           <span class="font-mono text-xs uppercase tracking-mono text-[var(--text-muted)] block" data-i18n="learn-tag">[ 08 // ĐÚC KẾT &amp; HƯỚNG ĐI ]</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="learn-title">ĐIỀU TÔI RÚT RA SAU DỰ ÁN</h2>
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight" data-i18n="learn-title">ĐIỀU RÚT RA SAU DỰ ÁN</h2>
         </div>
 
         <div class="space-y-6">
           <div class="space-y-1.5">
-            <h3 class="text-lg font-bold" data-i18n="lrn-1-t">Trung thực với giới hạn phần cứng giúp giữ niềm tin lâu dài</h3>
+            <h3 class="text-lg font-bold" data-i18n="lrn-1-t">Nói thẳng giới hạn camera giúp người dùng yên tâm hơn</h3>
             <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="lrn-1-d">
-              Người dùng sức khỏe rất nhạy cảm với những con số sai lệch. Tách bạch rõ chỉ số camera đo được khỏi phần nhập thủ công và nói thẳng Care AI không thay thế bác sĩ tạo cảm giác tin cậy ngay từ lần mở đầu tiên.
+              Tách rõ số camera ước lượng khỏi sổ nhập tay và ghi chú Care AI không thay thế bác sĩ giúp tránh hiểu nhầm ngay từ đầu.
             </p>
           </div>
           <div class="space-y-1.5">
-            <h3 class="text-lg font-bold" data-i18n="lrn-2-t">Giá trị giữ chân nằm ngoài 30 giây đặt tay lên ống kính</h3>
+            <h3 class="text-lg font-bold" data-i18n="lrn-2-t">Lý do quay lại nằm ở những thứ xung quanh lần đo</h3>
             <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="lrn-2-d">
-              Thẻ ngữ cảnh lúc lưu, widget ngay trên màn hình chính và thói quen 7 ngày ngắn giúp việc kiểm tra nhịp tim không chỉ dừng ở một công cụ đo rời rạc mà trở thành một phần gọn nhẹ của sinh hoạt hằng ngày.
+              Gắn thẻ hoạt động khi lưu, xem nhanh qua widget và các kế hoạch 7 ngày giúp việc kiểm tra nhịp tim dễ thành thói quen hơn.
             </p>
           </div>
           <div class="space-y-1.5">
-            <h3 class="text-lg font-bold" data-i18n="lrn-3-t">Gom hệ thống chữ và màu App lẫn Web từ đầu giảm rất nhiều công bàn giao</h3>
+            <h3 class="text-lg font-bold" data-i18n="lrn-3-t">Dùng chung màu và chữ từ đầu đỡ rất nhiều việc</h3>
             <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="lrn-3-d">
-              Khi Landing Page 1920px dùng chung thang chữ bội 8 và bảng màu Soft Depth với ứng dụng, trang web tự nhiên mang đúng nhịp của sản phẩm mà không tốn thêm một lớp minh họa tách rời.
+              App và trang giới thiệu dùng chung một hệ màu và thang chữ, nên nhìn liền mạch mà không phải duy trì hai bộ quy chuẩn rời.
             </p>
           </div>
         </div>
 
         <!-- What's Next -->
         <div class="pt-8 hairline-t space-y-4">
-          <h3 class="text-xl font-bold uppercase tracking-tight" data-i18n="next-title">BƯỚC TIẾP THEO KHI RA MẮT</h3>
+          <h3 class="text-xl font-bold uppercase tracking-tight" data-i18n="next-title">VIỆC TIẾP THEO KHI RA MẮT</h3>
           <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-            <li data-i18n="next-1">• Bàn giao đầy đủ bản dựng iOS/Android cùng Landing Page để đội kỹ thuật Marchi Lab hoàn thiện phát hành store.</li>
-            <li data-i18n="next-2">• Theo dõi tỷ lệ đo thành công ngay lần đầu và tần suất gắn thẻ hoạt động khi mở bản thử nghiệm người dùng thật.</li>
-            <li data-i18n="next-3">• Cập nhật liên kết tải trực tiếp trên App Store ngay tại khu vực dùng thử khi ứng dụng chính thức lên kệ.</li>
+            <li data-i18n="next-1">• Phối hợp với đội kỹ thuật Marchi Lab hoàn thiện bản dựng iOS, Android và web trước khi lên store.</li>
+            <li data-i18n="next-2">• Theo dõi tỷ lệ đo thành công ngay lần đầu và tần suất gắn thẻ hoạt động khi có người dùng thật.</li>
+            <li data-i18n="next-3">• Gắn link tải App Store trực tiếp vào khu vực dùng thử ngay khi ứng dụng phát hành.</li>
           </ul>
         </div>
 
         <!-- Personal Sign-Off -->
         <div class="pt-8 hairline-t">
           <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed" data-i18n="signoff-text">
-            Cảm ơn bạn đã dành thời gian đọc đến đây. Hy vọng câu chuyện thiết kế Pulsera mang lại góc nhìn rõ ràng về cách tôi suy nghĩ từ giới hạn phần cứng đến từng điểm chạm sản phẩm.
+            Cảm ơn bạn đã đọc hết bài. Mong rằng những chi tiết trên giúp bạn thấy rõ cách tôi giải bài toán từ giới hạn camera đến từng màn hình của Pulsera.
           </p>
         </div>
       </div>
@@ -2178,7 +2178,7 @@
         'mob-learn': 'Đúc kết',
         'hero-tag': '<span>[ 01 // SELECTED WORK ]</span><span>·</span><span>HEALTHCARE · APP &amp; LANDING PAGE</span>',
         'hero-title': 'PULSERA · APP ĐO NHỊP TIM &amp; LANDING PAGE',
-        'hero-desc': 'Pulsera đo nhịp tim trực tiếp qua ống kính sau điện thoại mà không cần đồng hồ đeo tay, đi kèm sổ ghi chỉ số sức khỏe, Care AI và trang giới thiệu web. Tôi thiết kế sản phẩm này từ con số 0 tại Marchi Lab: luồng thao tác, giao diện app, hệ thống component dùng chung và Landing Page 1920px.',
+        'hero-desc': 'Pulsera đo nhịp tim qua camera sau điện thoại, không cần đồng hồ. Tôi thiết kế app và trang giới thiệu từ đầu tại Marchi Lab.',
         'meta-role-lbl': 'Vai trò',
         'meta-role-val': 'Product Designer',
         'meta-type-lbl': 'Dự án',
@@ -2186,116 +2186,116 @@
         'meta-scope-lbl': 'Phạm vi',
         'meta-scope-val': 'App · Landing Page · Prototype · System',
         'meta-plat-lbl': 'Nền tảng',
-        'meta-plat-val': 'iOS · Android · Desktop Web',
+        'meta-plat-val': 'iOS · Android · Web',
         'intro-h2': 'Bối cảnh &amp; vai trò',
-        'intro-p1': 'Không phải ai cũng đeo đồng hồ thông minh hằng ngày, nhưng hầu như ai cũng cầm sẵn điện thoại trên tay. Pulsera được Marchi Lab xây dựng để biến ống kính camera sau và đèn flash thành công cụ theo dõi nhịp tim hằng ngày, kết hợp cùng thói quen ghi nhận sức khỏe.',
-        'intro-p2': 'Với vai trò Product Designer duy nhất của dự án, tôi trực tiếp đối chiếu sản phẩm trên thị trường, vạch ranh giới tính năng từ phần cứng camera, vẽ toàn bộ luồng app iOS/Android, Landing Page 1920px, bản dùng thử tương tác và bộ component dùng chung trước khi chuyển giao cho đội ngũ kỹ thuật.',
+        'intro-p1': 'Nhiều người không đeo đồng hồ thông minh, nhưng lúc nào cũng cầm điện thoại. Marchi Lab làm Pulsera để ai cũng có thể đo nhịp tim nhanh bằng camera sau và ghi lại sức khỏe mỗi ngày.',
+        'intro-p2': 'Tôi làm Product Designer cùng một bạn BA: BA phụ trách phạm vi tính năng và nghiệp vụ, còn tôi khảo sát các app cùng loại, chốt cách xử lý giới hạn camera rồi thiết kế app iOS/Android, trang giới thiệu, bản dùng thử và bộ giao diện dùng chung.',
         'prob-tag': '[ 01 // BÀI TOÁN &amp; MỤC TIÊU ]',
-        'prob-title': 'BA RÀO CẢN KHI ĐO NHỊP TIM BẰNG CAMERA',
-        'prob-intro': 'Khi tìm hiểu các ứng dụng đo nhịp tim phổ biến trên App Store, ba vấn đề lặp đi lặp lại khiến người mới dễ bỏ dở ngay trong ngày đầu tiên:',
+        'prob-title': 'BA ĐIỂM KHIẾN NGƯỜI MỚI DỄ BỎ DỞ',
+        'prob-intro': 'Khi dùng thử các app đo nhịp tim phổ biến trên App Store, tôi gặp đi gặp lại ba lỗi này:',
         'p1-tag': 'PROBLEM 01 · PHẦN CỨNG',
-        'p1-title': 'Đặt lệch tay là rớt tín hiệu ngay lần đo đầu',
-        'p1-desc': 'Người dùng mới thường che lệch ống kính hoặc ấn ngón tay quá mạnh làm máu dưới da khó lưu thông. Nếu màn hình không phản hồi trạng thái sóng theo thời gian thực, họ dễ nghĩ app bị lỗi rồi thoát ra luôn.',
+        'p1-title': 'Lệch ngón tay là mất sóng',
+        'p1-desc': 'Đặt hở ống kính hoặc ấn quá mạnh là máy không đọc được nhịp. Nếu màn hình không báo rõ nên chờ hay chỉnh tay, người dùng tưởng app lỗi rồi thoát luôn.',
         'p2-tag': 'PROBLEM 02 · NIỀM TIN',
-        'p2-title': 'Mập mờ giới hạn đo &amp; cảm giác bệnh án lạnh lẽo',
-        'p2-desc': 'Camera điện thoại không tự đo được huyết áp hay đường huyết. Trộn chung chỉ số ước lượng với số nhập tay hoặc dùng giao diện y tế quá gắt dễ khiến người dùng hiểu lầm và lo lắng không cần thiết.',
+        'p2-title': 'Nhập nhằng giới hạn đo, giao diện lạnh lẽo',
+        'p2-desc': 'Camera điện thoại không đo được huyết áp hay đường huyết. Gộp chung số ước lượng với số tự nhập trên giao diện kiểu bệnh án chỉ khiến người xem hiểu nhầm và lo lắng.',
         'p3-tag': 'PROBLEM 03 · THÓI QUEN',
-        'p3-title': 'Chỉ mở lên 30 giây rồi quên',
-        'p3-desc': 'Một con số BPM trơ trọi thiếu ngữ cảnh (đo lúc nghỉ hay vừa đi bộ) sẽ nhanh chóng bị bỏ quên, không tạo được lý do để người dùng quay lại mỗi ngày hay cân nhắc gói Plus.',
+        'p3-title': 'Đo xong 30 giây rồi quên',
+        'p3-desc': 'Chỉ hiện mỗi con số BPM mà không biết lúc đó đang nghỉ hay vừa đi bộ thì xem xong rất dễ quên, chẳng có lý do gì để mở lại hôm sau.',
         'hmw-tag': 'HOW MIGHT WE',
-        'hmw-quote': '“Làm sao giúp người không đeo đồng hồ thông minh đo nhịp tim qua camera điện thoại thành công ngay lần đầu, và đủ yên tâm để mở theo dõi sức khỏe mỗi ngày?”',
+        'hmw-quote': '“Làm sao để người không đeo đồng hồ đo nhịp tim bằng camera thành công ngay lần đầu, và thấy thoải mái để mở theo dõi mỗi ngày?”',
         'goal-u-lbl': 'MỤC TIÊU NGƯỜI DÙNG',
-        'goal-u-1': '• Kiểm tra nhịp tim qua camera sau rõ ràng trong 30 giây mà không bối rối.',
-        'goal-u-2': '• Đọc hiểu con số theo bối cảnh sinh hoạt (nghỉ ngơi, đi bộ, làm việc) trên một giao diện dịu mắt.',
+        'goal-u-1': '• Đo xong nhịp tim bằng camera sau trong 30 giây mà không phải đoán cách đặt tay.',
+        'goal-u-2': '• Xem số đo kèm hoạt động vừa làm trên giao diện nhẹ nhàng, dễ hiểu.',
         'goal-p-lbl': 'MỤC TIÊU SẢN PHẨM',
-        'goal-p-1': '• Giữ nhịp quay lại tự nhiên qua Care AI, kế hoạch 7 ngày, nhắc nhở và widget màn hình chính.',
-        'goal-p-2': '• Đặt ranh giới minh bạch giữa dữ liệu camera và phần ghi tay, trình bày gói Plus gọn trên một màn hình.',
+        'goal-p-1': '• Tạo thói quen mở app hằng ngày qua Care AI, kế hoạch 7 ngày, nhắc giờ và widget.',
+        'goal-p-2': '• Tách rõ số đo qua camera với sổ ghi tay, xếp gọn gói Plus trong một màn hình.',
         'users-tag': '[ 02 // NGƯỜI DÙNG ]',
-        'users-title': 'BA NHÓM NGƯỜI DÙNG CHÍNH &amp; JOBS-TO-BE-DONE',
-        'users-intro': 'Thay vì dựng chân dung chung chung, tôi bám sát ba tình huống thực tế mà người dùng tìm đến một ứng dụng đo nhịp tim trên điện thoại:',
+        'users-title': 'AI SẼ DÙNG PULSERA?',
+        'users-intro': 'Ba tình huống phổ biến nhất khi một người mở điện thoại để đo nhịp tim:',
         'u1-tag': '01 / KHÔNG ĐEO ĐỒNG HỒ',
-        'u1-title': 'Người kiểm tra nhanh',
-        'u1-desc': 'Cần đo lại nhịp tim sau khi leo cầu thang, uống cà phê hoặc thấy hơi hồi hộp giữa giờ làm việc.',
-        'u1-jtbd': '“Khi không đeo thiết bị theo dõi, tôi muốn đo xong nhịp tim trong 30 giây bằng camera để biết ngay mình có đang ổn không.”',
+        'u1-title': 'Người cần đo nhanh',
+        'u1-desc': 'Vừa leo cầu thang, uống cà phê hoặc thấy hơi hồi hộp giữa giờ làm.',
+        'u1-jtbd': '“Không đeo đồng hồ thì mở camera đo 30 giây cho yên tâm rồi làm việc tiếp.”',
         'u2-tag': '02 / THEO DÕI HẰNG NGÀY',
-        'u2-title': 'Người ghi sổ sức khỏe',
-        'u2-desc': 'Muốn gom nhịp tim cùng huyết áp, SpO₂, đường huyết và bữa ăn vào cùng một nơi để xem lại theo tuần.',
-        'u2-jtbd': '“Khi lưu chỉ số mỗi sáng, tôi muốn gắn kèm hoạt động vừa làm để cuối tuần nhìn lại vẫn hiểu vì sao nhịp tim tăng hay giảm.”',
+        'u2-title': 'Người ghi sổ mỗi ngày',
+        'u2-desc': 'Muốn gom nhịp tim, huyết áp, SpO₂, đường huyết và bữa ăn vào cùng một chỗ.',
+        'u2-jtbd': '“Lưu số đo kèm việc vừa làm, để cuối tuần xem lại còn nhớ vì sao nhịp tim tăng hay giảm.”',
         'u3-tag': '03 / CẦN GIẢI THÍCH NHẸ NHÀNG',
         'u3-title': 'Người dễ lo trước con số',
-        'u3-desc': 'Dễ hoang mang nếu app hiển thị thuật ngữ y khoa dày đặc hoặc cảnh báo mơ hồ sau khi đo.',
-        'u3-jtbd': '“Khi thấy một con số lạ, tôi muốn đọc lời giải thích dễ hiểu và các gợi ý thói quen nhỏ thay vì cảm giác đang xem bệnh án.”',
+        'u3-desc': 'Ngại các app đầy thuật ngữ y khoa hoặc cảnh báo đỏ gây hoang mang.',
+        'u3-jtbd': '“Gặp số lạ thì giải thích dễ hiểu kèm vài gợi ý nhẹ, đừng làm tôi thấy như đang đọc bệnh án.”',
         'proc-tag': '[ 03 // QUÁ TRÌNH 0→1 ]',
-        'proc-title': 'ĐỐI CHIẾU 6 ỨNG DỤNG &amp; BẢN ĐỒ LUỒNG ĐO',
-        'proc-intro': 'Trước khi dựng màn hình, tôi kiểm tra cách sáu sản phẩm sức khỏe vận hành gồm Instant Heart Rate, Welltory, Apple Health, Samsung Health, Oura và Polar Flow để chốt ranh giới tính năng cho Pulsera.',
+        'proc-title': 'SO SÁNH 6 APP &amp; LUỒNG ĐO CHÍNH',
+        'proc-intro': 'Trước khi vẽ giao diện, tôi xem cách 6 app lớn xử lý dữ liệu sức khỏe để chốt rõ phần nào Pulsera ước lượng qua camera, phần nào cho nhập tay.',
         'mat-tag': 'RANH GIỚI CHỈ SỐ TỪ 6 APP THAM CHIẾU',
         'mat-sub': 'Instant Heart Rate · Welltory · Apple Health · Samsung Health · Oura · Polar Flow',
-        'm1-tag': '01 · CAMERA ĐO TRỰC TIẾP',
+        'm1-tag': '01 · ĐO BẰNG CAMERA',
         'm1-title': 'Nhịp tim &amp; chỉ số ước lượng',
-        'm1-desc': 'Chế độ Fast trả BPM trong 15–30 giây; Advanced bổ sung HRV, Stress, Energy kèm nhãn ghi rõ đây là ước lượng cá nhân.',
-        'm2-tag': '02 · GHI THỦ CÔNG MINH BẠCH',
+        'm1-desc': 'Fast ước lượng nhịp tim (BPM) và HRV. Advanced · Plus bổ sung Stress, Energy và Heart score.',
+        'm2-tag': '02 · GHI TAY RÕ RÀNG',
         'm2-title': 'Huyết áp, SpO₂ &amp; Đường huyết',
-        'm2-desc': 'Không giả lập đo qua camera. Nhóm chỉ số này nằm trong thẻ sổ ghi tay có nhãn Manual entry tách biệt hoàn toàn.',
-        'm3-tag': '03 · ĐỒNG HÀNH PHI Y KHOA',
+        'm2-desc': 'Không giả đo bằng camera. Ba chỉ số này nằm riêng trong sổ tay có nhãn Manual entry.',
+        'm3-tag': '03 · ĐỒNG HÀNH MỖI NGÀY',
         'm3-title': 'Care AI &amp; Thói quen 7 ngày',
-        'm3-desc': 'Hỏi đáp theo 4 chủ đề, quét bữa ăn có khung vàng nhắc kiểm tra dị ứng, và kế hoạch nhỏ giữ nhịp sử dụng mỗi ngày.',
-        'flow-tag': 'LUỒNG ĐO NHỊP TIM CỐT LÕI (CORE FLOW)',
-        'flow-sub': 'Bao gồm nhánh khôi phục tín hiệu yếu',
-        'fl-1-t': 'Trang chủ / FAB',
-        'fl-1-d': 'Mở thẳng từ nút Measure heart rate hoặc nút tim giữa thanh đáy.',
-        'fl-2-t': 'Chọn Fast / Advanced',
-        'fl-2-d': 'Chọn đo nhanh BPM hoặc đo kèm HRV, Stress và Energy.',
-        'fl-3-t': 'Xin quyền &amp; đặt tay',
-        'fl-3-d': 'Giải thích không lưu ảnh, hướng dẫn phủ nhẹ lên camera sau.',
-        'fl-4-t': 'Bắt sóng 3 trạng thái',
-        'fl-4-d': 'Xám đang dò, xanh bắt nhịp, vàng cảnh báo giữ ổn định nếu rớt sóng.',
+        'm3-desc': 'Hỏi đáp theo 4 chủ đề, chụp bữa ăn kèm khung vàng nhắc kiểm tra dị ứng, cùng các kế hoạch ngắn.',
+        'flow-tag': 'LUỒNG ĐO NHỊP TIM CHÍNH',
+        'flow-sub': 'Kèm nhánh xử lý khi tín hiệu yếu',
+        'fl-1-t': 'Trang chủ / Nút đo',
+        'fl-1-d': 'Bấm Measure heart rate hoặc nút tim giữa thanh đáy.',
+        'fl-2-t': 'Chọn chế độ đo',
+        'fl-2-d': 'Fast để đo nhanh; Advanced · Plus để xem thêm chỉ số.',
+        'fl-3-t': 'Cấp quyền &amp; đặt tay',
+        'fl-3-d': 'Cam kết không lưu ảnh, hướng dẫn đặt nhẹ ngón tay lên ống kính.',
+        'fl-4-t': 'Đọc sóng 3 trạng thái',
+        'fl-4-d': 'Xám đang dò, xanh đã bắt nhịp, vàng tạm dừng và nhắc chỉnh tay.',
         'fl-5-t': 'Gắn thẻ &amp; Lưu',
-        'fl-5-d': 'Chọn trạng thái (Resting, Walking, Working) rồi lưu vào Lịch sử.',
+        'fl-5-d': 'Chọn trạng thái (Resting, Walking, Working...) rồi lưu vào Lịch sử.',
         'app-tag': '[ 04 // THIẾT KẾ ỨNG DỤNG ]',
         'app-title': 'GIAO DIỆN CHÍNH CỦA PULSERA',
-        'app-intro': 'Toàn bộ giao diện giữ bảng màu sáng #FAFCFD kết hợp đỏ san hô để người dùng mở xem hằng ngày mà không thấy áp lực.',
-        's2-title': '01 · Trang chủ dịu mắt và sổ ghi chỉ số',
-        's2-desc': 'Trang chủ đặt số đo mới nhất cùng nút đo ngay trong tầm với. Ngay bên dưới là biểu đồ trung bình 7 ngày, sổ ghi thủ công (Huyết áp, SpO₂, Đường huyết) và màn hình Lịch sử cho phép lọc theo chế độ Fast hoặc Advanced.',
+        'app-intro': 'Nền sáng #FAFCFD kết hợp điểm nhấn đỏ san hô giữ cảm giác nhẹ nhàng, dễ nhìn mỗi ngày.',
+        's2-title': '01 · Trang chủ gọn và sổ sức khỏe',
+        's2-desc': 'Số đo mới nhất và nút đo nằm ngay tầm ngón cái. Bên dưới là biểu đồ 7 ngày, sổ ghi tay (Huyết áp, SpO₂, Đường huyết) và Lịch sử lọc được theo Fast hoặc Advanced.',
         's2-cap1': 'Trang chủ Pulsera · Biểu đồ 7 ngày và sổ ghi chỉ số · Lịch sử lần đo',
         's2-cap2': 'Nhịp tim · Huyết áp · SpO₂ · Đường huyết',
-        's3-title': '02 · Đặt ngón tay lên ống kính sau và đọc sóng nhịp',
-        's3-desc': 'Màn đo hiển thị đường sóng nhịp tim liên tục theo ba màu rõ rệt (xám đang dò, xanh đã bắt nhịp, vàng tín hiệu yếu) để người dùng biết ngay có cần chỉnh tay không, còn nút Stop measurement đặt ở mức phụ để tránh bấm nhầm giữa chừng.',
-        's3-cap-hand': 'Phủ nhẹ ngón trỏ lên cụm ống kính sau để đọc biến thiên ánh sáng mao mạch',
-        's3-cap-trio1': '01 · Chọn Fast / Advanced',
+        's3-title': '02 · Đặt tay lên camera và đọc sóng nhịp',
+        's3-desc': 'Màu và nhãn trên đường sóng báo rõ lúc nào nên chờ, lúc nào cần chỉnh tay. Nếu tín hiệu yếu, máy tạm dừng, hiện dấu gạch thay số BPM và nhắc phủ kín ống kính, giữ tay yên.',
+        's3-cap-hand': 'Đặt nhẹ ngón trỏ phủ kín ống kính sau để camera đọc nhịp mạch',
+        's3-cap-trio1': '01 · Chọn Fast hoặc Advanced · Plus',
         's3-cap-trio2': '02 · Đang đo',
-        's3-cap-trio3': '03 · Kết quả HRV, Stress &amp; Energy',
-        's3-sub-tag': 'HAI CHẾ ĐỘ ĐO &amp; THẺ NGỮ CẢNH',
-        's3-sub-desc': 'Chế độ Fast trả số BPM nhanh khi bận, còn Advanced ước lượng thêm HRV, Stress và Energy. Thẻ hoạt động vừa làm (Resting, Walking, Working) nằm ngay trên nút Save reading để tuần sau mở lịch sử ra, người dùng vẫn nhớ 84 BPM hôm đó là lúc đang ngồi nghỉ hay vừa đi bộ về.',
+        's3-cap-trio3': '03 · Kết quả Advanced · Plus',
+        's3-sub-tag': 'GẮN NGỮ CẢNH TRƯỚC KHI LƯU',
+        's3-sub-desc': 'Thẻ hoạt động đặt ngay trên nút lưu. Sau này xem lại 84 BPM, bạn biết ngay lúc đó mình đang nghỉ hay vừa đi bộ.',
         's4-title': '03 · Care AI, kế hoạch 7 ngày và widget',
-        's4-desc': 'Một lần đo chỉ tốn khoảng 30 giây, phần giữ người dùng quay lại nằm ở những tiện ích dùng trong ngày. Care AI chia sẵn bốn trợ lý theo từng nhóm câu hỏi (tim mạch, tinh thần, dinh dưỡng, vận động) và cho phép chụp ảnh bữa ăn để ước lượng calo, macro, luôn đi kèm khung cảnh báo vàng nhắc kiểm tra lại thành phần và dị ứng.',
+        's4-desc': 'Một lần đo chỉ mất 30 giây, nên tôi mở rộng thêm các tiện ích dùng hằng ngày. Care AI chia bốn chủ đề hỏi đáp (tim mạch, tinh thần, dinh dưỡng, vận động) và cho chụp bữa ăn ước lượng calo, macro kèm khung vàng nhắc kiểm tra lại dị ứng.',
         's4-cap1': 'Care AI Chat · Your plate (ước lượng calo, macro &amp; cảnh báo kiểm tra) · 4 trợ lý Soft 3D',
         's4-cap1-sub': 'Heart · Wellbeing · Nutrition · Fitness',
-        's4-c2-title': 'Thử thách 7 ngày vừa nhịp sống',
-        's4-c2-desc': 'Chia thành từng chặng ngắn (tim mạch, lối sống, vận động, chế độ ăn DASH) gồm bài đọc nhanh và bài tập ngắn, có hộp thoại hỏi xác nhận khi thoát giữa chừng.',
-        's4-c3-title': 'Widget màn hình chính &amp; lịch nhắc đo',
-        's4-c3-desc': 'Widget 4×2 đưa thẳng nhịp tim, huyết áp, SpO₂ và đường huyết ra màn hình chính để xem nhanh không cần mở app, đi kèm luồng tạo, sửa và xóa giờ nhắc hằng ngày.',
-        's5-title': '04 · Gói trả phí gọn và các màn xử lý lỗi',
-        's5-desc': 'Màn Pulsera Plus đặt cả hai gói giá ($39.99/năm và $7.99/tuần đầu) cùng một dòng tóm tắt quyền lợi trong đúng một khung hình không cần cuộn và không nhồi nhãn khuyến mãi ảo. Bên cạnh đó, ba tình huống dễ làm người mới bỏ ngang nhất đều có màn hướng dẫn riêng: xin quyền camera kèm cam kết không lưu ảnh, màn giữ ổn định khi tín hiệu yếu, và trang chủ trống dẫn thẳng vào lần đo đầu.',
+        's4-c2-title': 'Kế hoạch 7 ngày dễ theo',
+        's4-c2-desc': 'Các chặng ngắn (tim mạch, lối sống, vận động, ăn DASH) gồm bài đọc nhanh, bài tập nhẹ và hộp thoại xác nhận khi thoát giữa chừng.',
+        's4-c3-title': 'Widget màn hình chính &amp; nhắc giờ đo',
+        's4-c3-desc': 'Widget 4×2 hiện luôn nhịp tim, huyết áp, SpO₂ và đường huyết ngoài màn hình chính, đi kèm phần tạo, sửa và xóa giờ nhắc đo mỗi ngày.',
+        's5-title': '04 · Gói Plus một màn hình &amp; xử lý lỗi',
+        's5-desc': 'Pulsera Plus xếp gọn cả hai gói giá và quyền lợi trong một khung nhìn. Các tình huống dễ làm người mới khựng lại đều có màn hướng dẫn riêng: xin quyền camera, chỉnh tay khi yếu sóng và Trang chủ trống.',
         's5-cap1': 'Màn hình Pulsera Plus (Yearly $39.99 · Weekly $7.99) gói gọn trong một khung nhìn',
         's5-cap2': 'Xin quyền Camera (không lưu ảnh) · Khôi phục tín hiệu yếu · Trang chủ khi chưa có lần đo',
         'proto-tag': '[ 05 // DÙNG THỬ TƯƠNG TÁC ]',
-        'proto-title': 'BẤM THỬ TRỰC TIẾP TRÊN MÀN HÌNH PULSERA',
-        'proto-desc': 'Bản tương tác dựng trực tiếp từ các màn hình thật của Pulsera để bấm thử mượt ngay trên trang mà không phải chờ tải file nhúng nặng. Bạn có thể cuộn Trang chủ, bấm đo nhịp tim giả lập, mở Care AI hoặc chuyển nhanh từng luồng bên phải. Khi app lên App Store, khu vực này sẽ gắn thêm đường dẫn tải trực tiếp.',
-        'proto-panel-title': 'CHUYỂN NHANH CÁC LUỒNG CHÍNH',
-        'proto-panel-desc': 'Nhấn trực tiếp vào từng nút hoặc thẻ trên màn hình điện thoại bên cạnh để đi hết một vòng đo nhịp tim, gắn thẻ hoạt động, lưu lịch sử, hỏi Care AI hoặc xem màn Pulsera Plus.',
+        'proto-title': 'BẤM THỬ TRỰC TIẾP TRÊN PULSERA',
+        'proto-desc': 'Bấm thẳng vào điện thoại để thử đo nhịp tim hoặc nhảy nhanh sang từng luồng. Cả Fast và Advanced đều mở cùng màn kết quả mẫu Advanced · Plus.',
+        'proto-panel-title': 'CHUYỂN NHANH CÁC LUỒNG',
+        'proto-panel-desc': 'Bấm trực tiếp trên màn hình bên cạnh để đo nhịp tim, gắn thẻ hoạt động, lưu lịch sử, hỏi Care AI, xem sổ ghi tay hoặc mở Cài đặt.',
         'proto-btn-home': '<span>01 · Trang chủ</span><span>→</span>',
         'proto-btn-measure': '<span>02 · Đo nhịp tim</span><span>→</span>',
         'proto-btn-care': '<span>03 · Care AI</span><span>→</span>',
         'proto-btn-plan': '<span>04 · Kế hoạch 7 ngày</span><span>→</span>',
         'proto-btn-plus': '<span>05 · Gói Pulsera Plus</span><span>→</span>',
-        's6-tag': '[ 06 // LANDING PAGE 1920PX ]',
-        's6-title': 'TRANG GIỚI THIỆU TRÊN DESKTOP',
-        's6-desc': 'Trang web 1920px giữ bố cục thoáng với ảnh đời thường làm chủ đạo. Các khối giới thiệu đặt trực tiếp widget, thẻ chỉ số Advanced và hội thoại Care AI thật từ trong app để người xem thấy rõ giao diện trước khi cài, khép lại bằng khung cảnh đi bộ buổi sáng ngay trên cụm nút App Store và Google Play.',
-        's6-demo-btn': 'Xem bản demo web tương tác',
-        's6-demo-note': 'Bản web xem trước · Sẽ cập nhật tên miền chính thức khi ra mắt',
+        's6-tag': '[ 06 // WEB ]',
+        's6-title': 'TRANG GIỚI THIỆU',
+        's6-desc': 'Tôi thiết kế bản web cho cả điện thoại lẫn máy tính, đưa thẳng màn hình và widget thật lên trang để người xem hình dung rõ app trước khi tải.',
+        's6-demo-btn': 'Xem bản web demo',
+        's6-demo-note': 'Bản xem trước · Sẽ gắn tên miền chính thức khi ra mắt',
         's7-tag': '[ 07 // HỆ THỐNG THIẾT KẾ ]',
-        's7-title': 'BẢNG MÀU VÀ THANG CHỮ DÙNG CHUNG',
-        's7-desc': 'Cả Mobile App lẫn Desktop Landing Page dùng chung bộ chữ Plus Jakarta Sans theo thang bội 8 (30 kiểu chữ) và hệ màu đã kiểm tra độ tương phản tĩnh: nút đỏ chữ trắng 5.23:1, chữ phụ trên nền 5.48:1 và chữ chính trên thẻ trắng 13.96:1.',
+        's7-title': 'BẢNG MÀU &amp; CHỮ DÙNG CHUNG',
+        's7-desc': 'App và web dùng chung bảng màu cùng 30 kiểu chữ Plus Jakarta Sans. Độ tương phản đã kiểm tra đạt 5.23:1 (nút chính), 5.48:1 (chữ phụ) và 13.96:1 (chữ chính trên thẻ trắng).',
         'c1-desc': 'Nền chính',
         'c2-desc': 'Thẻ chỉ số',
         'c3-desc': 'Khối nhập phụ',
@@ -2303,18 +2303,18 @@
         'c5-desc': 'Nút chính · 5.23:1',
         'c6-desc': 'Nhấn tim &amp; FAB',
         'learn-tag': '[ 08 // ĐÚC KẾT &amp; HƯỚNG ĐI ]',
-        'learn-title': 'ĐIỀU TÔI RÚT RA SAU DỰ ÁN',
-        'lrn-1-t': 'Trung thực với giới hạn phần cứng giúp giữ niềm tin lâu dài',
-        'lrn-1-d': 'Người dùng sức khỏe rất nhạy cảm với những con số sai lệch. Tách bạch rõ chỉ số camera đo được khỏi phần nhập thủ công và nói thẳng Care AI không thay thế bác sĩ tạo cảm giác tin cậy ngay từ lần mở đầu tiên.',
-        'lrn-2-t': 'Giá trị giữ chân nằm ngoài 30 giây đặt tay lên ống kính',
-        'lrn-2-d': 'Thẻ ngữ cảnh lúc lưu, widget ngay trên màn hình chính và thói quen 7 ngày ngắn giúp việc kiểm tra nhịp tim không chỉ dừng ở một công cụ đo rời rạc mà trở thành một phần gọn nhẹ của sinh hoạt hằng ngày.',
-        'lrn-3-t': 'Gom hệ thống chữ và màu App lẫn Web từ đầu giảm rất nhiều công bàn giao',
-        'lrn-3-d': 'Khi Landing Page 1920px dùng chung thang chữ bội 8 và bảng màu Soft Depth với ứng dụng, trang web tự nhiên mang đúng nhịp của sản phẩm mà không tốn thêm một lớp minh họa tách rời.',
-        'next-title': 'BƯỚC TIẾP THEO KHI RA MẮT',
-        'next-1': '• Bàn giao đầy đủ bản dựng iOS/Android cùng Landing Page để đội kỹ thuật Marchi Lab hoàn thiện phát hành store.',
-        'next-2': '• Theo dõi tỷ lệ đo thành công ngay lần đầu và tần suất gắn thẻ hoạt động khi mở bản thử nghiệm người dùng thật.',
-        'next-3': '• Cập nhật liên kết tải trực tiếp trên App Store ngay tại khu vực dùng thử khi ứng dụng chính thức lên kệ.',
-        'signoff-text': 'Cảm ơn bạn đã dành thời gian đọc đến đây. Hy vọng câu chuyện thiết kế Pulsera mang lại góc nhìn rõ ràng về cách tôi suy nghĩ từ giới hạn phần cứng đến từng điểm chạm sản phẩm.',
+        'learn-title': 'ĐIỀU RÚT RA SAU DỰ ÁN',
+        'lrn-1-t': 'Nói thẳng giới hạn camera giúp người dùng yên tâm hơn',
+        'lrn-1-d': 'Tách rõ số camera ước lượng khỏi sổ nhập tay và ghi chú Care AI không thay thế bác sĩ giúp tránh hiểu nhầm ngay từ đầu.',
+        'lrn-2-t': 'Lý do quay lại nằm ở những thứ xung quanh lần đo',
+        'lrn-2-d': 'Gắn thẻ hoạt động khi lưu, xem nhanh qua widget và các kế hoạch 7 ngày giúp việc kiểm tra nhịp tim dễ thành thói quen hơn.',
+        'lrn-3-t': 'Dùng chung màu và chữ từ đầu đỡ rất nhiều việc',
+        'lrn-3-d': 'App và trang giới thiệu dùng chung một hệ màu và thang chữ, nên nhìn liền mạch mà không phải duy trì hai bộ quy chuẩn rời.',
+        'next-title': 'VIỆC TIẾP THEO KHI RA MẮT',
+        'next-1': '• Phối hợp với đội kỹ thuật Marchi Lab hoàn thiện bản dựng iOS, Android và web trước khi lên store.',
+        'next-2': '• Theo dõi tỷ lệ đo thành công ngay lần đầu và tần suất gắn thẻ hoạt động khi có người dùng thật.',
+        'next-3': '• Gắn link tải App Store trực tiếp vào khu vực dùng thử ngay khi ứng dụng phát hành.',
+        'signoff-text': 'Cảm ơn bạn đã đọc hết bài. Mong rằng những chi tiết trên giúp bạn thấy rõ cách tôi giải bài toán từ giới hạn camera đến từng màn hình của Pulsera.',
         'cs-contact-tag': '[ HỢP TÁC &amp; TRAO ĐỔI // GET IN TOUCH ]',
         'cs-contact-title': 'BẠN CẦN PRODUCT DESIGNER CHO DỰ ÁN?',
         'cs-contact-desc': 'Mình luôn sẵn sàng trao đổi về cơ hội hợp tác, thiết kế sản phẩm hoặc chia sẻ góc nhìn chuyên môn.',
@@ -2349,7 +2349,7 @@
         'mob-learn': 'Learnings',
         'hero-tag': '<span>[ 01 // SELECTED WORK ]</span><span>·</span><span>HEALTHCARE · APP &amp; LANDING PAGE</span>',
         'hero-title': 'PULSERA · HEART RATE APP &amp; LANDING PAGE',
-        'hero-desc': 'Pulsera reads your pulse through the rear phone camera with no watch needed, paired with a daily vitals log, Care AI, and a desktop landing page. I designed the product from scratch at Marchi Lab: user flows, mobile UI, shared design system, and the 1920px web page.',
+        'hero-desc': "Pulsera estimates heart rate with your phone's rear camera, no watch needed. I designed the app and landing page from scratch at Marchi Lab.",
         'meta-role-lbl': 'Role',
         'meta-role-val': 'Product Designer',
         'meta-type-lbl': 'Project',
@@ -2357,116 +2357,116 @@
         'meta-scope-lbl': 'Scope',
         'meta-scope-val': 'App · Landing Page · Prototype · System',
         'meta-plat-lbl': 'Platforms',
-        'meta-plat-val': 'iOS · Android · Desktop Web',
-        'intro-h2': 'Context &amp; my role',
-        'intro-p1': 'Not everyone wears a smartwatch every day, yet almost everyone keeps a phone within reach. Marchi Lab built Pulsera to turn the rear camera lens and flash into a calm daily pulse check paired with gentle habit tracking.',
-        'intro-p2': 'As the sole Product Designer on the project, I benchmarked existing health apps, drew hardware-honest boundaries, designed all iOS and Android screens, the 1920px landing page, the interactive flow prototype, and the unified component system ahead of engineering handoff.',
+        'meta-plat-val': 'iOS · Android · Web',
+        'intro-h2': 'Context &amp; role',
+        'intro-p1': "Most people don't wear a smartwatch, yet their phone is always in hand. Marchi Lab built Pulsera so anyone can check their pulse with the rear camera and keep a simple daily health log.",
+        'intro-p2': 'I worked as the Product Designer alongside a BA: the BA handled feature scope and business rules, while I audited similar apps, mapped out camera constraints, and designed the iOS/Android app, landing page, interactive prototype, and shared UI kit.',
         'prob-tag': '[ 01 // PROBLEM &amp; GOALS ]',
-        'prob-title': 'THREE FRICTION POINTS IN CAMERA PULSE CHECKS',
-        'prob-intro': 'Reviewing popular camera heart rate apps on the App Store surfaced three recurring issues that cause first-time users to quit on day one:',
+        'prob-title': 'THREE REASONS NEW USERS DROP OFF',
+        'prob-intro': 'Testing popular camera heart rate apps on the App Store surfaced three repeat issues:',
         'p1-tag': 'PROBLEM 01 · HARDWARE',
-        'p1-title': 'Signal drops if your finger shifts slightly',
-        'p1-desc': 'First-time users often cover only part of the rear lens or press too hard, reducing blood flow. Without live waveform feedback, people assume the app is broken and close it.',
+        'p1-title': 'Slight finger shifts break the reading',
+        'p1-desc': 'Cover only part of the lens or press too hard, and the reading stalls. Without live feedback showing whether to wait or adjust, people assume the app is broken and leave.',
         'p2-tag': 'PROBLEM 02 · TRUST',
-        'p2-title': 'Blurred hardware limits and cold clinical UI',
-        'p2-desc': 'A phone camera cannot read blood pressure or glucose. Mixing estimated readings with manual entries or dressing the screen in harsh clinical colors creates confusion and unnecessary worry.',
+        'p2-title': 'Unclear camera limits and a cold clinical feel',
+        'p2-desc': 'A phone camera cannot measure blood pressure or glucose. Mixing estimates with manual logs on a harsh clinical screen only confuses and worries people.',
         'p3-tag': 'PROBLEM 03 · RETENTION',
-        'p3-title': 'Opened for 30 seconds, then forgotten',
-        'p3-desc': 'A bare BPM number without activity context or supportive daily tools gives people no reason to return tomorrow or explore Plus.',
+        'p3-title': 'Checked once, then forgotten',
+        'p3-desc': 'A bare BPM number without context (resting or just walked?) means very little, giving people no reason to come back the next day.',
         'hmw-tag': 'HOW MIGHT WE',
-        'hmw-quote': '“How might we help people without a smartwatch finish their first camera pulse check effortlessly, and feel calm enough to track their health every day?”',
+        'hmw-quote': '“How might we help people without a smartwatch finish their first camera pulse check easily, and feel comfortable checking in every day?”',
         'goal-u-lbl': 'USER GOALS',
-        'goal-u-1': '• Finish a clear rear-camera pulse check in 30 seconds without guessing where the signal went.',
-        'goal-u-2': '• Read daily numbers with activity context on a calm interface that never looks like a hospital monitor.',
+        'goal-u-1': '• Finish a rear-camera pulse check in 30 seconds without guessing where to place your finger.',
+        'goal-u-2': '• Read numbers alongside daily activity on a calm, plain-language screen.',
         'goal-p-lbl': 'PRODUCT GOALS',
-        'goal-p-1': '• Encourage healthy return visits via Care AI, 7-day plans, reminders, and Home screen widgets.',
-        'goal-p-2': '• Keep hardware limits transparent and fit Pulsera Plus cleanly into one uncrowded viewport.',
+        'goal-p-1': '• Build a light daily habit with Care AI, 7-day plans, reminders, and Home widgets.',
+        'goal-p-2': '• Separate camera estimates from manual logs and fit Pulsera Plus cleanly on one screen.',
         'users-tag': '[ 02 // OUR USERS ]',
-        'users-title': 'THREE CORE ARCHETYPES &amp; JOBS-TO-BE-DONE',
-        'users-intro': 'Rather than writing generic personas, I focused on three real moments when someone picks up their phone to check their pulse:',
+        'users-title': 'WHO PULSERA IS FOR',
+        'users-intro': 'Three everyday moments when someone grabs their phone to check their pulse:',
         'u1-tag': '01 / WATCH-FREE',
-        'u1-title': 'The quick checker',
-        'u1-desc': 'Wants a quick reading after climbing stairs, drinking coffee, or feeling a mid-afternoon flutter.',
-        'u1-jtbd': '“When I am not wearing a watch, I want a 30-second camera reading so I can check my pulse and get right back to my day.”',
+        'u1-title': 'Quick checker',
+        'u1-desc': 'Just climbed stairs, had coffee, or felt a brief flutter at work.',
+        'u1-jtbd': '“No watch on, just give me a 30-second camera check so I can get back to my day.”',
         'u2-tag': '02 / DAILY LOG',
-        'u2-title': 'The daily tracker',
-        'u2-desc': 'Wants heart rate alongside blood pressure, SpO₂, glucose, and meals in one weekly timeline.',
-        'u2-jtbd': '“When logging morning numbers, I want to tag what I was just doing so weekend trends actually make sense.”',
+        'u2-title': 'Daily tracker',
+        'u2-desc': 'Keeps heart rate, blood pressure, SpO₂, glucose, and meals in one log.',
+        'u2-jtbd': '“Tag what I was doing when I save a reading, so weekly trends actually make sense.”',
         'u3-tag': '03 / REASSURANCE FIRST',
-        'u3-title': 'The cautious first-timer',
-        'u3-desc': 'Gets anxious when apps show dense medical jargon or alarming red warnings around normal swings.',
-        'u3-jtbd': '“When a reading surprises me, I want plain-language explanations and small habits instead of feeling like I am reading a chart at a clinic.”',
+        'u3-title': 'Cautious first-timer',
+        'u3-desc': 'Gets stressed by dense medical terms or alarming red warnings.',
+        'u3-jtbd': '“Explain an unusual number in plain words with simple next steps, not like a hospital chart.”',
         'proc-tag': '[ 03 // DESIGN PROCESS ]',
-        'proc-title': 'SIX-APP BENCHMARK &amp; CORE MEASUREMENT FLOW',
-        'proc-intro': 'Before designing screens, I audited Instant Heart Rate, Welltory, Apple Health, Samsung Health, Oura, and Polar Flow to define what Pulsera measures vs logs manually.',
+        'proc-title': '6-APP AUDIT &amp; CORE FLOW',
+        'proc-intro': 'Before sketching screens, I reviewed six health apps to draw a clear line between what Pulsera estimates via camera and what users log by hand.',
         'mat-tag': 'FEATURE BOUNDARY MATRIX ACROSS 6 HEALTH APPS',
         'mat-sub': 'Instant Heart Rate · Welltory · Apple Health · Samsung Health · Oura · Polar Flow',
         'm1-tag': '01 · CAMERA ESTIMATE',
-        'm1-title': 'Pulse, HRV, Stress &amp; Energy',
-        'm1-desc': 'Fast returns BPM in 15 to 30 seconds; Advanced adds HRV, Stress, and Energy estimates clearly labeled as wellness approximations.',
-        'm2-tag': '02 · TRANSPARENT MANUAL LOG',
+        'm1-title': 'Pulse &amp; wellness estimates',
+        'm1-desc': 'Fast estimates pulse (BPM) and HRV. Advanced · Plus adds Stress, Energy, and Heart score.',
+        'm2-tag': '02 · MANUAL LOG',
         'm2-title': 'Blood pressure, SpO₂ &amp; Glucose',
-        'm2-desc': 'Never faked through the camera. These stay inside dedicated log cards tagged with a clear Manual entry label.',
-        'm3-tag': '03 · NON-MEDICAL COMPANION',
-        'm3-title': 'Care AI &amp; 7-Day Habits',
-        'm3-desc': 'Four topic-focused assistants, meal photo scanning with an allergen reminder box, and bite-sized daily plans.',
-        'flow-tag': 'CORE CAMERA MEASUREMENT FLOW',
-        'flow-sub': 'Includes weak-signal recovery branch',
+        'm2-desc': 'Never faked with the camera. These live in dedicated cards marked Manual entry.',
+        'm3-tag': '03 · DAILY SUPPORT',
+        'm3-title': 'Care AI &amp; 7-Day Plans',
+        'm3-desc': 'Four topic assistants, meal photo estimates with an allergen check notice, and short daily plans.',
+        'flow-tag': 'CORE MEASUREMENT FLOW',
+        'flow-sub': 'Includes weak-signal recovery',
         'fl-1-t': 'Home / Heart FAB',
-        'fl-1-d': 'Starts from the Measure heart rate card or the center Heart tab button.',
-        'fl-2-t': 'Pick Fast / Advanced',
-        'fl-2-d': 'Choose a quick BPM check or include HRV, Stress, and Energy.',
-        'fl-3-t': 'Permission &amp; Finger Cue',
-        'fl-3-d': 'Explains no photos are saved and shows light placement on the rear lens.',
-        'fl-4-t': '3-State Signal Wave',
-        'fl-4-d': 'Gray detecting, green steady lock, amber recovery prompt if signal weakens.',
-        'fl-5-t': 'Tag &amp; Save Reading',
-        'fl-5-d': 'Pick Resting, Walking, or Working before saving into History.',
+        'fl-1-d': 'Tap Measure heart rate or the center heart button.',
+        'fl-2-t': 'Pick a mode',
+        'fl-2-d': 'Fast for a quick check; Advanced · Plus for extra estimates.',
+        'fl-3-t': 'Permission &amp; placement',
+        'fl-3-d': 'States no photos are saved and shows light placement on the rear lens.',
+        'fl-4-t': '3-state live wave',
+        'fl-4-d': 'Gray while detecting, green on lock, amber pauses and asks to adjust.',
+        'fl-5-t': 'Tag &amp; Save',
+        'fl-5-d': 'Pick Resting, Walking, or Working before saving to History.',
         'app-tag': '[ 04 // FINAL APP UI ]',
-        'app-title': 'INSIDE THE PULSERA MOBILE APP',
-        'app-intro': 'Every screen pairs the #FAFCFD light canvas with coral accents so checking daily numbers feels light and calm.',
-        's2-title': '01 · Calm Home &amp; personal health log',
-        's2-desc': 'Home puts the latest BPM and primary CTA within thumb reach, followed by the 7-day trend chart, manual vitals log (blood pressure, SpO₂, glucose), and a filterable Reading History list.',
+        'app-title': 'INSIDE THE PULSERA APP',
+        'app-intro': 'A light #FAFCFD canvas with coral accents keeps daily check-ins calm and readable.',
+        's2-title': '01 · Calm Home &amp; health log',
+        's2-desc': 'The latest BPM and measure button sit within thumb reach, followed by the 7-day trend, manual vitals log (blood pressure, SpO₂, glucose), and History filterable by Fast or Advanced.',
         's2-cap1': 'Pulsera Home · 7-day trend and manual log · Saved readings history',
         's2-cap2': 'Pulse · Blood pressure · SpO₂ · Blood glucose',
-        's3-title': '02 · Rear camera guidance &amp; live pulse states',
-        's3-desc': 'The measuring screen tracks a continuous pulse wave across three clear color states (gray detecting, green locked, amber weak signal) so people know right away if they need to adjust their finger, while Stop measurement sits as a secondary button to prevent accidental taps.',
-        's3-cap-hand': 'Lightly covering the rear camera lens to read capillary light changes',
-        's3-cap-trio1': '01 · Pick Fast / Advanced',
+        's3-title': '02 · Finger guidance &amp; live pulse states',
+        's3-desc': 'Waveform color and labels show when to wait or adjust. If the signal drops, measuring pauses, a dash replaces BPM, and the screen prompts you to cover the lens and hold still.',
+        's3-cap-hand': 'Rest your fingertip lightly over the rear camera lens to read the pulse',
+        's3-cap-trio1': '01 · Pick Fast or Advanced · Plus',
         's3-cap-trio2': '02 · Measuring',
-        's3-cap-trio3': '03 · HRV, Stress &amp; Energy results',
-        's3-sub-tag': 'TWO MODES &amp; ACTIVITY CONTEXT',
-        's3-sub-desc': 'Fast returns BPM quickly when you only have seconds; Advanced adds HRV, Stress, and Energy estimates. Activity tags (Resting, Walking, Working) sit directly above Save reading so an 84 BPM entry still makes sense a week later.',
-        's4-title': '03 · Care AI, 7-day plans &amp; Home widgets',
-        's4-desc': 'A pulse check takes about 30 seconds; the tools around it decide whether people come back tomorrow. Care AI groups four focused assistants by topic (heart, wellbeing, nutrition, fitness) and lets users photograph a meal for rough calorie and macro estimates, always paired with a yellow notice to double-check ingredients and allergens.',
+        's3-cap-trio3': '03 · Advanced · Plus results',
+        's3-sub-tag': 'TAG BEFORE SAVING',
+        's3-sub-desc': 'Activity tags sit right above Save reading, so looking back at 84 BPM tells you whether you were resting or walking.',
+        's4-title': '03 · Care AI, 7-day plans &amp; widgets',
+        's4-desc': 'A pulse check takes 30 seconds, so daily tools carry the habit. Care AI splits into four topic assistants (heart, wellbeing, nutrition, fitness) and estimates meal calories and macros from a photo, always paired with a yellow notice to double-check allergens.',
         's4-cap1': 'Care AI Chat · Your plate (calorie &amp; macro estimate with review notice) · 4 Soft 3D guides',
         's4-cap1-sub': 'Heart · Wellbeing · Nutrition · Fitness',
         's4-c2-title': 'Short 7-day plans',
-        's4-c2-desc': 'Split into bite-sized tracks (heart health, lifestyle, activity, DASH diet) mixing brief reads with guided movement sessions and an exit confirmation prompt.',
-        's4-c3-title': 'Home screen widgets &amp; reminders',
-        's4-c3-desc': 'The 4×2 widget surfaces pulse, blood pressure, SpO₂, and glucose directly on the iOS Home screen, paired with full add, edit, and delete controls for daily check-in reminders.',
-        's5-title': '04 · Single-screen Paywall &amp; edge states',
-        's5-desc': 'Pulsera Plus fits both plans ($39.99/year and $7.99 first week) plus one summary line inside a single non-scrolling view with no fake promo badges. Alongside it sit the three edge cases where first-time users drop off most often: a camera permission prompt confirming no photos are stored, a weak-signal recovery cue, and an empty Home leading straight into the first reading.',
+        's4-c2-desc': 'Bite-sized tracks (heart health, lifestyle, activity, DASH) mixing quick reads, light movement, and an exit check if you leave early.',
+        's4-c3-title': 'Home widgets &amp; daily reminders',
+        's4-c3-desc': 'The 4×2 widget puts pulse, blood pressure, SpO₂, and glucose on your Home screen, paired with full add, edit, and delete reminder controls.',
+        's5-title': '04 · One-screen Paywall &amp; edge states',
+        's5-desc': 'Pulsera Plus fits both plans and benefits into one screen without scrolling. Key friction moments each get their own screen: camera permission, weak-signal recovery, and an empty first-run Home.',
         's5-cap1': 'Pulsera Plus paywall (Yearly $39.99 · Weekly $7.99) fitting cleanly in a single viewport',
         's5-cap2': 'Camera permission (no photos saved) · Weak signal recovery · Empty first-run Home',
         'proto-tag': '[ 05 // INTERACTIVE PREVIEW ]',
-        'proto-title': 'CLICK THROUGH THE PULSERA APP FLOW',
-        'proto-desc': 'Built directly from the real Pulsera screens so you can scroll Home, run a simulated heart rate check, open Care AI, or jump between flows with zero load delay. Once the app hits the App Store, the store download link will live right alongside this preview.',
-        'proto-panel-title': 'JUMP BETWEEN CORE FLOWS',
-        'proto-panel-desc': 'Tap directly inside the phone on the left to complete a heart rate check, tag an activity, save to history, ask Care AI, or preview Pulsera Plus.',
+        'proto-title': 'TRY THE PULSERA FLOW',
+        'proto-desc': 'Tap inside the phone to try a reading or jump to any flow. Both Fast and Advanced open the same Advanced · Plus sample result.',
+        'proto-panel-title': 'JUMP TO A FLOW',
+        'proto-panel-desc': 'Tap directly on the screen to run a pulse check, tag an activity, save to history, try Care AI, open manual logs, or browse Settings.',
         'proto-btn-home': '<span>01 · Home</span><span>→</span>',
         'proto-btn-measure': '<span>02 · Measure BPM</span><span>→</span>',
         'proto-btn-care': '<span>03 · Care AI</span><span>→</span>',
         'proto-btn-plan': '<span>04 · 7-Day Plan</span><span>→</span>',
         'proto-btn-plus': '<span>05 · Pulsera Plus</span><span>→</span>',
-        's6-tag': '[ 06 // 1920PX LANDING PAGE ]',
-        's6-title': 'THE 1920PX DESKTOP LANDING PAGE',
-        's6-desc': 'The 1920px desktop page pairs generous whitespace with natural photography. Feature sections display the actual app widgets, Advanced metric tiles, and Care AI screens so visitors see the real interface before installing, closing with a morning-walk scene above the store launch slots.',
-        's6-demo-btn': 'Open interactive web demo',
-        's6-demo-note': 'Live web preview · Will switch to the official domain at launch',
+        's6-tag': '[ 06 // WEB ]',
+        's6-title': 'LANDING PAGE',
+        's6-desc': 'I designed the web page for both mobile and desktop, placing real app screens and widgets upfront so visitors know what to expect before downloading.',
+        's6-demo-btn': 'Open live web preview',
+        's6-demo-note': 'Preview build · Official domain coming at launch',
         's7-tag': '[ 07 // DESIGN SYSTEM ]',
-        's7-title': 'SHARED TOKENS AND 8PT TYPE SCALE',
-        's7-desc': 'Both the mobile app and desktop landing page run on one Plus Jakarta Sans 8pt scale (30 styles) and a static-checked palette: 5.23:1 on primary red CTAs, 5.48:1 for secondary copy on canvas, and 13.96:1 for primary text on white cards.',
+        's7-title': 'SHARED COLORS &amp; TYPE',
+        's7-desc': 'The app and web share one palette and 30 Plus Jakarta Sans text styles. Verified contrast ratios: 5.23:1 on primary buttons, 5.48:1 on secondary text, and 13.96:1 on primary text on white cards.',
         'c1-desc': 'Main canvas',
         'c2-desc': 'Metric cards',
         'c3-desc': 'Inset inputs',
@@ -2474,18 +2474,18 @@
         'c5-desc': 'Primary CTA · 5.23:1',
         'c6-desc': 'Heart accent &amp; FAB',
         'learn-tag': '[ 08 // LEARNINGS &amp; NEXT STEPS ]',
-        'learn-title': 'WHAT I LEARNED FROM BUILDING PULSERA',
-        'lrn-1-t': 'Being honest about hardware limits builds lasting trust',
-        'lrn-1-d': 'Health users notice overstated claims right away. Separating rear-camera estimates from manual logs and keeping Care AI non-diagnostic set a calm, trustworthy tone from the first screen.',
-        'lrn-2-t': 'Retention lives outside the 30-second pulse reading',
-        'lrn-2-d': 'Activity tags at save time, live Home widgets, and short 7-day plans turn a standalone BPM check into a lightweight daily routine people want to revisit.',
-        'lrn-3-t': 'Sharing App and Web tokens early speeds up everything downstream',
-        'lrn-3-d': 'Running the 1920px landing page on the exact same 8pt Plus Jakarta Sans type scale and Soft Depth palette kept app and web unified with zero extra rework at handoff.',
-        'next-title': 'WHAT COMES NEXT',
-        'next-1': '• Support iOS and Android engineering implementation alongside Marchi Lab toward store release.',
-        'next-2': '• Watch first-attempt camera completion and activity-tag usage once public beta testing opens.',
-        'next-3': '• Add the live App Store download link directly inside the interactive preview upon launch.',
-        'signoff-text': 'Thank you for reading through. Hope you enjoyed seeing how Pulsera moved from camera constraints to a complete daily product.',
+        'learn-title': 'WHAT I LEARNED',
+        'lrn-1-t': 'Honest camera limits earn trust',
+        'lrn-1-d': 'Keeping camera estimates separate from manual logs and stating Care AI is not medical advice prevents false expectations from screen one.',
+        'lrn-2-t': 'Retention happens around the 30-second check',
+        'lrn-2-d': 'Activity tags, Home widgets, and short 7-day plans make checking your pulse part of a routine instead of a one-off tool.',
+        'lrn-3-t': 'One color and type system for app and web',
+        'lrn-3-d': 'Sharing the same palette and type scale across mobile and web kept both consistent without maintaining two separate sets of rules.',
+        'next-title': 'NEXT STEPS AT LAUNCH',
+        'next-1': '• Work with Marchi Lab engineers to finalize the iOS, Android, and web builds for store launch.',
+        'next-2': '• Track first-attempt measurement completion and activity-tag usage once real users come in.',
+        'next-3': '• Add the live App Store download link directly to the preview section at launch.',
+        'signoff-text': 'Thanks for reading through. I hope this gives a clear look at how I worked from camera constraints down to every screen in Pulsera.',
         'cs-contact-tag': '[ GET IN TOUCH // COLLABORATION ]',
         'cs-contact-title': 'LOOKING FOR A PRODUCT DESIGNER?',
         'cs-contact-desc': 'I am open to product design opportunities, collaboration, or discussing craft perspectives.',
